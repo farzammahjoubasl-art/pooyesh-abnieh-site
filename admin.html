@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101d2b">
 <title>پنل مدیریت | پویش ابنیه تبریز</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -221,6 +223,14 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
   font-size:11px;
   margin-top:25px
 }
+.turnstile-wrap{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:65px;
+  overflow:hidden;
+  direction:ltr
+}
 @media(max-width:650px){
   .field-grid,.item-fields{grid-template-columns:1fr}
   .panel{padding:16px}
@@ -273,7 +283,14 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
         <input id="password" name="password" type="password" autocomplete="current-password" required>
       </div>
 
-      <div id="loginNotice" class="notice"></div>
+      <div class="field" style="margin-top:16px">
+        <label>تأیید هویت انسانی</label>
+        <div class="turnstile-wrap">
+          <div id="turnstileWidget"></div>
+        </div>
+      </div>
+
+      <div id="loginNotice" class="notice" role="alert"></div>
 
       <div class="actions">
         <button class="btn btn-primary" id="loginBtn" type="submit" style="width:100%">ورود به پنل</button>
@@ -300,7 +317,6 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
   </div>
 
   <section class="tab-content active" id="tab-general">
-
     <div class="panel">
       <h2>مشخصات شرکت</h2>
       <div class="field-grid">
@@ -308,27 +324,22 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
           <label for="companyTitle">عنوان شرکت</label>
           <input id="companyTitle" data-field="companyTitle" placeholder="شرکت راه و ساختمانی">
         </div>
-
         <div class="field">
           <label for="brandName">نام برند</label>
           <input id="brandName" data-field="brandName" placeholder="پویش ابنیه تبریز">
         </div>
-
         <div class="field full">
           <label for="slogan">شعار شرکت</label>
           <input id="slogan" data-field="slogan" placeholder="مهندسی . ساخت . توسعه">
         </div>
-
         <div class="field">
           <label for="phone">شماره تماس</label>
           <input id="phone" data-field="phone" inputmode="tel">
         </div>
-
         <div class="field">
           <label for="email">ایمیل</label>
           <input id="email" data-field="email" type="email" dir="ltr">
         </div>
-
         <div class="field full">
           <label for="address">نشانی</label>
           <input id="address" data-field="address">
@@ -343,7 +354,6 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
           <label for="heroTitle">عنوان اصلی</label>
           <input id="heroTitle" data-field="heroTitle">
         </div>
-
         <div class="field full">
           <label for="heroDescription">توضیحات صفحه اول</label>
           <textarea id="heroDescription" data-field="heroDescription"></textarea>
@@ -358,23 +368,19 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
           <label for="aboutTitle">عنوان درباره ما</label>
           <input id="aboutTitle" data-field="aboutTitle">
         </div>
-
         <div class="field full">
           <label for="aboutText">متن درباره ما</label>
           <textarea id="aboutText" data-field="aboutText"></textarea>
         </div>
       </div>
     </div>
-
   </section>
 
   <section class="tab-content" id="tab-services">
     <div class="panel">
       <h2>مدیریت خدمات</h2>
       <p class="muted">برای هر خدمت عنوان، توضیحات و تصویر انتخاب کن. تصاویر پیش از ذخیره فشرده می‌شوند.</p>
-
       <div id="servicesList"></div>
-
       <div class="actions">
         <button class="btn btn-dark" id="addServiceBtn" type="button">+ افزودن خدمت جدید</button>
       </div>
@@ -385,9 +391,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
     <div class="panel">
       <h2>مدیریت پروژه‌ها</h2>
       <p class="muted">برای هر پروژه عنوان، توضیحات و تصویر وارد کن. تصاویر پیش از ذخیره فشرده می‌شوند.</p>
-
       <div id="projectsList"></div>
-
       <div class="actions">
         <button class="btn btn-dark" id="addProjectBtn" type="button">+ افزودن پروژه جدید</button>
       </div>
@@ -398,14 +402,11 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
     <div class="panel">
       <h2>لوگوی شرکت</h2>
       <p class="muted">تصویر لوگو را انتخاب کن. تصویر در سایت اصلی و پایین صفحه جایگزین می‌شود.</p>
-
       <div class="image-row">
         <img id="logoPreview" class="preview" alt="پیش‌نمایش لوگو">
-
         <label class="file-label">انتخاب لوگو
-          <input id="logoFile" type="file" accept="image/*">
+          <input id="logoFile" type="file" accept="image/jpeg,image/png,image/webp">
         </label>
-
         <button class="btn btn-danger btn-small" id="removeLogoBtn" type="button">حذف لوگو</button>
       </div>
     </div>
@@ -414,31 +415,25 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
   <section class="tab-content" id="tab-ceo">
     <div class="panel">
       <h2>معرفی مدیرعامل</h2>
-
       <div class="field-grid">
         <div class="field">
           <label for="ceoName">نام مدیرعامل</label>
           <input id="ceoName" data-field="ceoName">
         </div>
-
         <div class="field">
           <label for="ceoRole">سمت</label>
           <input id="ceoRole" data-field="ceoRole" placeholder="مدیرعامل شرکت پویش ابنیه تبریز">
         </div>
-
         <div class="field full">
           <label for="ceoMessage">متن معرفی</label>
           <textarea id="ceoMessage" data-field="ceoMessage"></textarea>
         </div>
       </div>
-
       <div class="image-row">
         <img id="ceoPreview" class="preview wide" alt="پیش‌نمایش تصویر مدیرعامل">
-
         <label class="file-label">انتخاب تصویر مدیرعامل
-          <input id="ceoFile" type="file" accept="image/*">
+          <input id="ceoFile" type="file" accept="image/jpeg,image/png,image/webp">
         </label>
-
         <button class="btn btn-danger btn-small" id="removeCeoBtn" type="button">حذف تصویر</button>
       </div>
     </div>
@@ -449,7 +444,6 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
       <button class="btn btn-primary" id="saveBtn" type="button">ذخیره همه تغییرات</button>
       <button class="btn btn-light" id="reloadBtn" type="button">بارگذاری دوباره اطلاعات</button>
     </div>
-
     <p class="muted" style="margin:12px 0 0">
       پس از ذخیره موفق، تغییرات در فضای ذخیره‌سازی سایت ثبت می‌شوند.
     </p>
@@ -458,7 +452,6 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
 </section>
 
 <p class="footer-note">پویش ابنیه تبریز | سامانه مدیریت محتوای وب‌سایت</p>
-
 </main>
 
 <script>
@@ -472,6 +465,8 @@ const API = {
   content: '/api/admin/content'
 };
 
+const TURNSTILE_SITE_KEY = '0x4AAAAAAGbhibHJKRVZattD';
+
 const $ = (selector, root=document) => root.querySelector(selector);
 const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
 
@@ -483,6 +478,8 @@ const state = {
   ceoImageDataUrl: '',
   saving: false
 };
+
+let turnstileWidgetId = null;
 
 const defaults = {
   companyTitle: 'شرکت راه و ساختمانی',
@@ -507,7 +504,6 @@ const defaults = {
 function showNotice(target, message, type='info') {
   const el = typeof target === 'string' ? $(target) : target;
   if (!el) return;
-
   el.textContent = message;
   el.className = 'notice show ' + type;
 }
@@ -515,7 +511,6 @@ function showNotice(target, message, type='info') {
 function clearNotice(target) {
   const el = typeof target === 'string' ? $(target) : target;
   if (!el) return;
-
   el.textContent = '';
   el.className = 'notice';
 }
@@ -551,11 +546,75 @@ async function request(url, options={}) {
   return result;
 }
 
+/* Cloudflare Turnstile */
+
+function renderTurnstile() {
+  const container = $('#turnstileWidget');
+
+  if (
+    !container ||
+    !window.turnstile ||
+    turnstileWidgetId !== null ||
+    $('#loginSection').classList.contains('hidden')
+  ) {
+    return;
+  }
+
+  try {
+    turnstileWidgetId = window.turnstile.render(container, {
+      sitekey: TURNSTILE_SITE_KEY,
+      theme: 'light',
+      action: 'admin_login',
+      callback: function() {
+        clearNotice('#loginNotice');
+      },
+      'expired-callback': function() {
+        showNotice(
+          '#loginNotice',
+          'تأیید امنیتی منقضی شد. لطفاً دوباره تأیید کنید.',
+          'error'
+        );
+      },
+      'error-callback': function() {
+        showNotice(
+          '#loginNotice',
+          'بارگذاری تأیید امنیتی ناموفق بود. صفحه را دوباره بارگذاری کنید.',
+          'error'
+        );
+      }
+    });
+  } catch (error) {
+    showNotice(
+      '#loginNotice',
+      'بارگذاری کپچا ناموفق بود. صفحه را دوباره بارگذاری کنید.',
+      'error'
+    );
+  }
+}
+
+window.onTurnstileLoad = function() {
+  renderTurnstile();
+};
+
+function resetTurnstile() {
+  if (window.turnstile && turnstileWidgetId !== null) {
+    try {
+      window.turnstile.reset(turnstileWidgetId);
+    } catch (error) {
+      turnstileWidgetId = null;
+      $('#turnstileWidget').replaceChildren();
+      renderTurnstile();
+    }
+  }
+}
+
 function showLogin() {
   $('#loginSection').classList.remove('hidden');
   $('#dashboard').classList.add('hidden');
   $('#logoutBtn').classList.add('hidden');
   $('#loginStatus').textContent = 'وارد نشده‌اید';
+
+  renderTurnstile();
 }
 
 function showDashboard() {
@@ -586,6 +645,8 @@ async function checkSession() {
   }
 }
 
+/* Login */
+
 $('#loginForm').addEventListener('submit', async event => {
   event.preventDefault();
   clearNotice('#loginNotice');
@@ -598,9 +659,23 @@ $('#loginForm').addEventListener('submit', async event => {
     const username = $('#username').value.trim();
     const password = $('#password').value;
 
+    if (!window.turnstile || turnstileWidgetId === null) {
+      throw new Error('کپچا هنوز بارگذاری نشده است. چند لحظه صبر کنید.');
+    }
+
+    const turnstileToken = window.turnstile.getResponse(turnstileWidgetId);
+
+    if (!turnstileToken) {
+      throw new Error('لطفاً تأیید کنید که ربات نیستید.');
+    }
+
     const result = await request(API.login, {
       method: 'POST',
-      body: JSON.stringify({username,password})
+      body: JSON.stringify({
+        username,
+        password,
+        turnstileToken
+      })
     });
 
     if (result.ok === false || result.authenticated === false) {
@@ -612,7 +687,13 @@ $('#loginForm').addEventListener('submit', async event => {
     await loadContent();
 
   } catch (error) {
-    showNotice('#loginNotice', error.message || 'ورود انجام نشد.', 'error');
+    showNotice(
+      '#loginNotice',
+      error.message || 'ورود انجام نشد.',
+      'error'
+    );
+
+    resetTurnstile();
 
   } finally {
     button.disabled = false;
@@ -628,7 +709,10 @@ $('#logoutBtn').addEventListener('click', async () => {
   }
 
   showLogin();
+  resetTurnstile();
 });
+
+/* Tabs */
 
 $$('.tab').forEach(button => {
   button.addEventListener('click', () => {
@@ -659,13 +743,11 @@ function updatePreviews() {
 
 async function loadContent() {
   clearNotice('#mainNotice');
-
   $('#saveBtn').disabled = true;
   $('#saveBtn').textContent = 'در حال دریافت اطلاعات...';
 
   try {
     const data = await request(API.content);
-
     state.data = {...defaults, ...(data || {})};
 
     state.services = Array.isArray(state.data.services)
@@ -742,7 +824,7 @@ function createImageControls(item, labelText, altText, onChange, onRemove) {
 
   const file = document.createElement('input');
   file.type = 'file';
-  file.accept = 'image/jpeg,image/png,image/webp,image/gif';
+  file.accept = 'image/jpeg,image/png,image/webp';
 
   file.addEventListener('change', async () => {
     const selected = file.files && file.files[0];
@@ -750,9 +832,7 @@ function createImageControls(item, labelText, altText, onChange, onRemove) {
 
     try {
       preview.style.opacity = '.5';
-
       const image = await compressImage(selected);
-
       onChange(image);
       preview.src = image;
 
@@ -761,10 +841,8 @@ function createImageControls(item, labelText, altText, onChange, onRemove) {
         'تصویر انتخاب شد. برای ثبت نهایی، ذخیره تغییرات را بزن.',
         'success'
       );
-
     } catch (error) {
       showNotice('#mainNotice', error.message, 'error');
-
     } finally {
       preview.style.opacity = '1';
       file.value = '';
@@ -790,7 +868,6 @@ function createImageControls(item, labelText, altText, onChange, onRemove) {
   });
 
   imageRow.append(preview, label, removeButton);
-
   return imageRow;
 }
 
@@ -803,7 +880,6 @@ function renderServices() {
     empty.className = 'empty';
     empty.textContent =
       'هنوز خدمتی ثبت نشده است. از دکمه افزودن خدمت جدید استفاده کن.';
-
     list.append(empty);
     return;
   }
@@ -839,7 +915,6 @@ function renderServices() {
         service.title,
         value => state.services[index].title = value
       ),
-
       makeField(
         'توضیحات خدمت',
         service.description,
@@ -870,7 +945,6 @@ function renderProjects() {
     empty.className = 'empty';
     empty.textContent =
       'هنوز پروژه‌ای ثبت نشده است. از دکمه افزودن پروژه جدید استفاده کن.';
-
     list.append(empty);
     return;
   }
@@ -906,7 +980,6 @@ function renderProjects() {
         project.title,
         value => state.projects[index].title = value
       ),
-
       makeField(
         'توضیحات پروژه',
         project.description,
@@ -934,7 +1007,6 @@ $('#addServiceBtn').addEventListener('click', () => {
     description:'',
     image:''
   });
-
   renderServices();
 });
 
@@ -944,26 +1016,23 @@ $('#addProjectBtn').addEventListener('click', () => {
     description:'',
     image:''
   });
-
   renderProjects();
 });
 
 function readImage(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-
     reader.onload = () => resolve(reader.result);
     reader.onerror = () => reject(
       new Error('خواندن تصویر ناموفق بود.')
     );
-
     reader.readAsDataURL(file);
   });
 }
 
 async function compressImage(file) {
-  if (!file || !file.type.startsWith('image/')) {
-    throw new Error('لطفاً یک فایل تصویری انتخاب کن.');
+  if (!file || !['image/jpeg','image/png','image/webp'].includes(file.type)) {
+    throw new Error('فقط تصاویر JPG، PNG یا WebP مجاز هستند.');
   }
 
   if (file.size > 12 * 1024 * 1024) {
@@ -978,28 +1047,18 @@ async function compressImage(file) {
     image.onerror = () => reject(
       new Error('بازکردن تصویر ناموفق بود.')
     );
-
     image.src = dataUrl;
   });
 
   const maxSide = 1100;
-
   const scale = Math.min(
     1,
     maxSide / Math.max(image.width, image.height)
   );
 
   const canvas = document.createElement('canvas');
-
-  canvas.width = Math.max(
-    1,
-    Math.round(image.width * scale)
-  );
-
-  canvas.height = Math.max(
-    1,
-    Math.round(image.height * scale)
-  );
+  canvas.width = Math.max(1, Math.round(image.width * scale));
+  canvas.height = Math.max(1, Math.round(image.height * scale));
 
   const context = canvas.getContext('2d');
 
@@ -1009,14 +1068,7 @@ async function compressImage(file) {
 
   context.fillStyle = '#ffffff';
   context.fillRect(0, 0, canvas.width, canvas.height);
-
-  context.drawImage(
-    image,
-    0,
-    0,
-    canvas.width,
-    canvas.height
-  );
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
 
   let quality = 0.78;
   let output = canvas.toDataURL('image/jpeg', quality);
@@ -1048,10 +1100,8 @@ $('#logoFile').addEventListener('change', async event => {
       'لوگو انتخاب شد. برای ثبت نهایی، ذخیره تغییرات را بزن.',
       'success'
     );
-
   } catch (error) {
     showNotice('#mainNotice', error.message, 'error');
-
   } finally {
     event.target.value = '';
   }
@@ -1070,10 +1120,8 @@ $('#ceoFile').addEventListener('change', async event => {
       'تصویر مدیرعامل انتخاب شد. برای ثبت نهایی، ذخیره تغییرات را بزن.',
       'success'
     );
-
   } catch (error) {
     showNotice('#mainNotice', error.message, 'error');
-
   } finally {
     event.target.value = '';
   }
@@ -1134,7 +1182,6 @@ $('#saveBtn').addEventListener('click', async () => {
   const button = $('#saveBtn');
   button.disabled = true;
   button.textContent = 'در حال ذخیره...';
-
   clearNotice('#mainNotice');
 
   try {
@@ -1182,6 +1229,12 @@ $('#reloadBtn').addEventListener('click', async () => {
 checkSession();
 
 })();
+</script>
+
+<script
+  src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad"
+  async
+  defer>
 </script>
 
 </body>
