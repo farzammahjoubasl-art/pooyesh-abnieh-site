@@ -40,15 +40,31 @@ const defaults = {
 
 const imagePattern = /^data:image\/(png|jpeg|webp);base64,/;
 
+function storageError(error) {
+  return json({
+    error: "خطا در دسترسی به فضای ذخیره‌سازی.",
+    detail: String(error?.message || error || "Unknown error")
+  }, 503);
+}
+
 export async function onRequestGet({ request, env }) {
   if (!await isAdmin(request, env)) {
     return json({ error: "ابتدا وارد پنل مدیریت شوید." }, 401);
   }
 
-  if (!env.POOYESH_KV) return json(defaults);
+  if (!env.POOYESH_KV) {
+    return json({
+      error: "اتصال POOYESH_KV تنظیم نشده است.",
+      diagnostic: "binding_missing"
+    }, 503);
+  }
 
-  const data = await env.POOYESH_KV.get(KEY, "json").catch(() => null);
-  return json(data || defaults);
+  try {
+    const data = await env.POOYESH_KV.get(KEY, "json");
+    return json(data || defaults);
+  } catch (error) {
+    return storageError(error);
+  }
 }
 
 export async function onRequestPut({ request, env }) {
@@ -61,7 +77,10 @@ export async function onRequestPut({ request, env }) {
   }
 
   if (!env.POOYESH_KV) {
-    return json({ error: "اتصال POOYESH_KV تنظیم نشده است." }, 503);
+    return json({
+      error: "اتصال POOYESH_KV تنظیم نشده است.",
+      diagnostic: "binding_missing"
+    }, 503);
   }
 
   const raw = await request.text();
@@ -94,8 +113,8 @@ export async function onRequestPut({ request, env }) {
 
   const clean = {};
 
-  for (const k of allowed) {
-    if (data[k] !== undefined) clean[k] = data[k];
+  for (const key of allowed) {
+    if (data[key] !== undefined) clean[key] = data[key];
   }
 
   const textFields = [
@@ -106,48 +125,43 @@ export async function onRequestPut({ request, env }) {
     "ceoName", "ceoRole", "ceoMessage"
   ];
 
-  for (const k of textFields) {
+  for (const key of textFields) {
     if (
-      clean[k] !== undefined &&
-      (typeof clean[k] !== "string" || clean[k].length > 12000)
+      clean[key] !== undefined &&
+      (typeof clean[key] !== "string" || clean[key].length > 12000)
     ) {
       return json({ error: "یکی از فیلدهای متنی نامعتبر یا بیش از حد طولانی است." }, 400);
     }
   }
 
-  for (const k of ["services", "projects"]) {
+  for (const key of ["services", "projects"]) {
     if (
-      clean[k] !== undefined &&
+      clean[key] !== undefined &&
       (
-        !Array.isArray(clean[k]) ||
-        clean[k].length > 100 ||
-        clean[k].some(x => !x || typeof x !== "object" || Array.isArray(x))
+        !Array.isArray(clean[key]) ||
+        clean[key].length > 100 ||
+        clean[key].some(item => !item || typeof item !== "object" || Array.isArray(item))
       )
     ) {
       return json({ error: "فهرست خدمات یا پروژه‌ها نامعتبر است." }, 400);
     }
   }
 
-  if (
-    clean.logoDataUrl &&
-    (
-      typeof clean.logoDataUrl !== "string" ||
-      clean.logoDataUrl.length > 700000 ||
-      !imagePattern.test(clean.logoDataUrl)
-    )
-  ) {
-    return json({ error: "فرمت یا حجم لوگو نامعتبر است." }, 400);
-  }
+  for (const key of ["logoDataUrl", "ceoImageDataUrl"]) {
+    const value = clean[key];
+    const maxLength = key === "logoDataUrl" ? 700000 : 560000;
 
-  if (
-    clean.ceoImageDataUrl &&
-    (
-      typeof clean.ceoImageDataUrl !== "string" ||
-      clean.ceoImageDataUrl.length > 560000 ||
-      !imagePattern.test(clean.ceoImageDataUrl)
-    )
-  ) {
-    return json({ error: "فرمت یا حجم عکس مدیرعامل نامعتبر است؛ حداکثر ۴۰۰ کیلوبایت." }, 400);
+    if (
+      value !== undefined &&
+      value !== "" &&
+      (
+        typeof value !== "string" ||
+        value.length > maxLength ||
+        !imagePattern.test(value)
+      )
+    ) {
+      return json({ error: "فرمت یا حجم تصویر نامعتبر است." }, 400);
+    }
   }
 
   let newImagesSize = 0;
@@ -159,7 +173,7 @@ export async function onRequestPut({ request, env }) {
       if (item.image === undefined || item.image === "") continue;
 
       if (typeof item.image !== "string" || item.image.length > 160000) {
-        return json({ error: "حجم یا ساختار یکی از عکس‌های خدمات یا پروژه‌ها نامعتبر است." }, 400);
+        return json({ error: "حجم یا ساختار یکی از عکس‌ها نامعتبر است." }, 400);
       }
 
       if (item.image.startsWith("data:")) {
@@ -174,19 +188,23 @@ export async function onRequestPut({ request, env }) {
 
   if (newImagesSize > 350000) {
     return json({
-      error: "حجم مجموع عکس‌های جدید زیاد است. لطفاً تعداد عکس‌ها را کمتر یا آن‌ها را فشرده‌تر کنید."
+      error: "حجم مجموع عکس‌های جدید زیاد است. عکس‌ها را فشرده کنید."
     }, 413);
   }
 
-  const previous = await env.POOYESH_KV.get(KEY, "json").catch(() => null) || defaults;
+  try {
+    const previous = await env.POOYESH_KV.get(KEY, "json") || defaults;
 
-  await env.POOYESH_KV.put(
-    KEY,
-    JSON.stringify({ ...previous, ...clean })
-  );
+    await env.POOYESH_KV.put(
+      KEY,
+      JSON.stringify({ ...previous, ...clean })
+    );
 
-  return json({
-    ok: true,
-    savedAt: new Date().toISOString()
-  });
+    return json({
+      ok: true,
+      savedAt: new Date().toISOString()
+    });
+  } catch (error) {
+    return storageError(error);
+  }
 }
