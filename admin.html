@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -9,33 +8,106 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--navy:#101d2b;--navy2:#172839;--gold:#d9aa56;--gold2:#f0cb83;--paper:#f5f4f0;--white:#fff;--ink:#1d2935;--muted:#75808b;--line:#e4e6e8;--red:#b64040;--green:#287b55}
+:root{
+  --navy:#101d2b;
+  --navy2:#172839;
+  --gold:#d9aa56;
+  --gold2:#f0cb83;
+  --paper:#f5f4f0;
+  --white:#fff;
+  --ink:#1d2935;
+  --muted:#75808b;
+  --line:#e4e6e8;
+  --red:#b64040;
+  --green:#287b55
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Vazirmatn,Tahoma,sans-serif
+}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
-.topbar{background:var(--navy);color:#fff;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topbar{
+  background:var(--navy);
+  color:#fff;
+  padding:18px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap
+}
 .brand{display:flex;align-items:center;gap:12px}
-.brand-mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:20px}
+.brand-mark{
+  width:42px;height:42px;
+  border:1px solid var(--gold);
+  border-radius:12px;
+  display:grid;place-items:center;
+  color:var(--gold);
+  font-weight:800;font-size:20px
+}
 .brand strong{display:block;font-size:16px}
-.brand small{display:block;color:#c5cbd0;font-size:11px;margin-top:3px}
+.brand small{
+  display:block;color:#c5cbd0;
+  font-size:11px;margin-top:3px
+}
 .top-actions{display:flex;gap:8px;align-items:center}
-.container{width:min(1100px,calc(100% - 28px));margin:26px auto 60px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 5px 22px #1728390a}
+.container{
+  width:min(1100px,calc(100% - 28px));
+  margin:26px auto 60px
+}
+.panel{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:22px;
+  margin-bottom:18px;
+  box-shadow:0 5px 22px #1728390a
+}
 h1,h2,h3,p{margin-top:0}
 h1{font-size:22px;margin-bottom:8px}
 h2{font-size:18px;margin-bottom:18px}
 h3{font-size:15px}
 .muted{color:var(--muted);font-size:13px;line-height:1.9}
-.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px
+}
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  min-width:0
+}
 .field.full{grid-column:1/-1}
 label{font-size:13px;font-weight:600;color:#34414d}
-input,textarea{width:100%;border:1px solid #dfe3e6;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);outline:none;min-width:0}
-input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d9aa5620}
+input,textarea{
+  width:100%;
+  border:1px solid #dfe3e6;
+  border-radius:10px;
+  padding:11px 12px;
+  background:#fff;
+  color:var(--ink);
+  outline:none;
+  min-width:0
+}
+input:focus,textarea:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px #d9aa5620
+}
 textarea{min-height:100px;resize:vertical;line-height:1.9}
-.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:600;font-size:13px;transition:.2s}
+.btn{
+  border:0;border-radius:10px;
+  padding:10px 16px;
+  font-weight:600;font-size:13px;
+  transition:.2s
+}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn-primary{background:var(--gold);color:var(--navy)}
 .btn-primary:hover{background:var(--gold2)}
@@ -46,34 +118,124 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
 .login-wrap{max-width:430px;margin:55px auto}
 .login-wrap .panel{padding:28px}
 .login-title{text-align:center;margin-bottom:22px}
-.login-title .brand-mark{margin:0 auto 12px;width:55px;height:55px}
-.notice{padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.8;margin:12px 0;display:none}
+.login-title .brand-mark{
+  margin:0 auto 12px;
+  width:55px;height:55px
+}
+.notice{
+  padding:12px 14px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.8;
+  margin:12px 0;
+  display:none
+}
 .notice.show{display:block}
 .notice.error{background:#fff0f0;color:#a52e2e}
 .notice.success{background:#eaf7ef;color:#246b47}
 .notice.info{background:#eef4fa;color:#34546f}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:3px 0 14px;margin-bottom:15px}
-.tab{border:1px solid var(--line);background:#fff;color:#53606b;padding:9px 15px;border-radius:10px;white-space:nowrap;font-size:13px}
-.tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs{
+  display:flex;gap:8px;
+  overflow-x:auto;
+  padding:3px 0 14px;
+  margin-bottom:15px
+}
+.tab{
+  border:1px solid var(--line);
+  background:#fff;color:#53606b;
+  padding:9px 15px;
+  border-radius:10px;
+  white-space:nowrap;font-size:13px
+}
+.tab.active{
+  background:var(--navy);
+  border-color:var(--navy);
+  color:#fff
+}
 .tab-content{display:none}
 .tab-content.active{display:block}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-.item-card{border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:12px;background:#fff}
-.item-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.actions{
+  display:flex;gap:9px;
+  flex-wrap:wrap;margin-top:18px
+}
+.item-card{
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+  margin-bottom:12px;
+  background:#fff
+}
+.item-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px
+}
 .item-head strong{font-size:14px}
-.item-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.image-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px}
-.preview{width:100px;height:82px;border:1px dashed #cbd1d6;border-radius:10px;object-fit:contain;background:#f7f8f9}
+.item-fields{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px
+}
+.image-row{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:12px
+}
+.preview{
+  width:100px;height:82px;
+  border:1px dashed #cbd1d6;
+  border-radius:10px;
+  object-fit:contain;
+  background:#f7f8f9
+}
 .preview.wide{width:150px;height:100px}
-.file-label{display:inline-flex;align-items:center;gap:7px;background:#eef0f2;color:#34414d;border-radius:9px;padding:9px 13px;font-size:12px;cursor:pointer}
+.file-label{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:#eef0f2;
+  color:#34414d;
+  border-radius:9px;
+  padding:9px 13px;
+  font-size:12px;
+  cursor:pointer
+}
 .file-label input{display:none}
-.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px;background:#f7f8f9;border-radius:10px}
+.empty{
+  padding:18px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  background:#f7f8f9;
+  border-radius:10px
+}
 .status{font-size:12px;color:#c8d1d8}
 .hidden{display:none!important}
-.footer-note{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
-@media(max-width:650px){.field-grid,.item-fields{grid-template-columns:1fr}.panel{padding:16px}.topbar{padding:15px}.container{width:calc(100% - 20px);margin-top:15px}.login-wrap{margin:25px auto}.top-actions{width:100%}.top-actions .btn{flex:1}}
+.footer-note{
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:25px
+}
+@media(max-width:650px){
+  .field-grid,.item-fields{grid-template-columns:1fr}
+  .panel{padding:16px}
+  .topbar{padding:15px}
+  .container{
+    width:calc(100% - 20px);
+    margin-top:15px
+  }
+  .login-wrap{margin:25px auto}
+  .top-actions{width:100%}
+  .top-actions .btn{flex:1}
+}
 </style>
 </head>
+
 <body>
 
 <header class="topbar">
@@ -99,16 +261,20 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
       <h1>ورود به مدیریت سایت</h1>
       <p class="muted">برای مدیریت محتوای وب‌سایت وارد شوید.</p>
     </div>
+
     <form id="loginForm">
       <div class="field">
         <label for="username">نام کاربری</label>
         <input id="username" name="username" autocomplete="username" required>
       </div>
+
       <div class="field" style="margin-top:14px">
         <label for="password">رمز عبور</label>
         <input id="password" name="password" type="password" autocomplete="current-password" required>
       </div>
+
       <div id="loginNotice" class="notice"></div>
+
       <div class="actions">
         <button class="btn btn-primary" id="loginBtn" type="submit" style="width:100%">ورود به پنل</button>
       </div>
@@ -117,10 +283,13 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
 </section>
 
 <section id="dashboard" class="hidden">
+
   <div class="panel">
     <h1>مدیریت وب‌سایت</h1>
     <p class="muted">اطلاعات را ویرایش کن و در پایان روی دکمه ذخیره تغییرات بزن.</p>
+
     <div id="mainNotice" class="notice"></div>
+
     <div class="tabs">
       <button class="tab active" data-tab="general" type="button">مشخصات و متن‌ها</button>
       <button class="tab" data-tab="services" type="button">خدمات</button>
@@ -131,6 +300,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
   </div>
 
   <section class="tab-content active" id="tab-general">
+
     <div class="panel">
       <h2>مشخصات شرکت</h2>
       <div class="field-grid">
@@ -138,22 +308,27 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
           <label for="companyTitle">عنوان شرکت</label>
           <input id="companyTitle" data-field="companyTitle" placeholder="شرکت راه و ساختمانی">
         </div>
+
         <div class="field">
           <label for="brandName">نام برند</label>
           <input id="brandName" data-field="brandName" placeholder="پویش ابنیه تبریز">
         </div>
+
         <div class="field full">
           <label for="slogan">شعار شرکت</label>
           <input id="slogan" data-field="slogan" placeholder="مهندسی . ساخت . توسعه">
         </div>
+
         <div class="field">
           <label for="phone">شماره تماس</label>
           <input id="phone" data-field="phone" inputmode="tel">
         </div>
+
         <div class="field">
           <label for="email">ایمیل</label>
           <input id="email" data-field="email" type="email" dir="ltr">
         </div>
+
         <div class="field full">
           <label for="address">نشانی</label>
           <input id="address" data-field="address">
@@ -168,6 +343,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
           <label for="heroTitle">عنوان اصلی</label>
           <input id="heroTitle" data-field="heroTitle">
         </div>
+
         <div class="field full">
           <label for="heroDescription">توضیحات صفحه اول</label>
           <textarea id="heroDescription" data-field="heroDescription"></textarea>
@@ -182,19 +358,23 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
           <label for="aboutTitle">عنوان درباره ما</label>
           <input id="aboutTitle" data-field="aboutTitle">
         </div>
+
         <div class="field full">
           <label for="aboutText">متن درباره ما</label>
           <textarea id="aboutText" data-field="aboutText"></textarea>
         </div>
       </div>
     </div>
+
   </section>
 
   <section class="tab-content" id="tab-services">
     <div class="panel">
       <h2>مدیریت خدمات</h2>
-      <p class="muted">خدمات موردنظر را اضافه یا ویرایش کن. برای حذف هر مورد از دکمه حذف همان کارت استفاده کن.</p>
+      <p class="muted">برای هر خدمت عنوان، توضیحات و تصویر انتخاب کن. تصاویر پیش از ذخیره فشرده می‌شوند.</p>
+
       <div id="servicesList"></div>
+
       <div class="actions">
         <button class="btn btn-dark" id="addServiceBtn" type="button">+ افزودن خدمت جدید</button>
       </div>
@@ -205,7 +385,9 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
     <div class="panel">
       <h2>مدیریت پروژه‌ها</h2>
       <p class="muted">برای هر پروژه عنوان، توضیحات و تصویر وارد کن. تصاویر پیش از ذخیره فشرده می‌شوند.</p>
+
       <div id="projectsList"></div>
+
       <div class="actions">
         <button class="btn btn-dark" id="addProjectBtn" type="button">+ افزودن پروژه جدید</button>
       </div>
@@ -216,11 +398,14 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
     <div class="panel">
       <h2>لوگوی شرکت</h2>
       <p class="muted">تصویر لوگو را انتخاب کن. تصویر در سایت اصلی و پایین صفحه جایگزین می‌شود.</p>
+
       <div class="image-row">
         <img id="logoPreview" class="preview" alt="پیش‌نمایش لوگو">
+
         <label class="file-label">انتخاب لوگو
           <input id="logoFile" type="file" accept="image/*">
         </label>
+
         <button class="btn btn-danger btn-small" id="removeLogoBtn" type="button">حذف لوگو</button>
       </div>
     </div>
@@ -229,25 +414,31 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
   <section class="tab-content" id="tab-ceo">
     <div class="panel">
       <h2>معرفی مدیرعامل</h2>
+
       <div class="field-grid">
         <div class="field">
           <label for="ceoName">نام مدیرعامل</label>
           <input id="ceoName" data-field="ceoName">
         </div>
+
         <div class="field">
           <label for="ceoRole">سمت</label>
           <input id="ceoRole" data-field="ceoRole" placeholder="مدیرعامل شرکت پویش ابنیه تبریز">
         </div>
+
         <div class="field full">
           <label for="ceoMessage">متن معرفی</label>
           <textarea id="ceoMessage" data-field="ceoMessage"></textarea>
         </div>
       </div>
+
       <div class="image-row">
         <img id="ceoPreview" class="preview wide" alt="پیش‌نمایش تصویر مدیرعامل">
+
         <label class="file-label">انتخاب تصویر مدیرعامل
           <input id="ceoFile" type="file" accept="image/*">
         </label>
+
         <button class="btn btn-danger btn-small" id="removeCeoBtn" type="button">حذف تصویر</button>
       </div>
     </div>
@@ -258,11 +449,16 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
       <button class="btn btn-primary" id="saveBtn" type="button">ذخیره همه تغییرات</button>
       <button class="btn btn-light" id="reloadBtn" type="button">بارگذاری دوباره اطلاعات</button>
     </div>
-    <p class="muted" style="margin:12px 0 0">پس از ذخیره موفق، تغییرات در فضای ذخیره‌سازی سایت ثبت می‌شوند.</p>
+
+    <p class="muted" style="margin:12px 0 0">
+      پس از ذخیره موفق، تغییرات در فضای ذخیره‌سازی سایت ثبت می‌شوند.
+    </p>
   </div>
+
 </section>
 
 <p class="footer-note">پویش ابنیه تبریز | سامانه مدیریت محتوای وب‌سایت</p>
+
 </main>
 
 <script>
@@ -311,6 +507,7 @@ const defaults = {
 function showNotice(target, message, type='info') {
   const el = typeof target === 'string' ? $(target) : target;
   if (!el) return;
+
   el.textContent = message;
   el.className = 'notice show ' + type;
 }
@@ -318,6 +515,7 @@ function showNotice(target, message, type='info') {
 function clearNotice(target) {
   const el = typeof target === 'string' ? $(target) : target;
   if (!el) return;
+
   el.textContent = '';
   el.className = 'notice';
 }
@@ -335,12 +533,21 @@ async function request(url, options={}) {
 
   const text = await response.text();
   let result = {};
-  try { result = text ? JSON.parse(text) : {}; }
-  catch { result = { message: text }; }
+
+  try {
+    result = text ? JSON.parse(text) : {};
+  } catch {
+    result = {message:text};
+  }
 
   if (!response.ok) {
-    throw new Error(result.error || result.message || 'ارتباط با سرور ناموفق بود. (' + response.status + ')');
+    throw new Error(
+      result.error ||
+      result.message ||
+      'ارتباط با سرور ناموفق بود. (' + response.status + ')'
+    );
   }
+
   return result;
 }
 
@@ -361,9 +568,13 @@ function showDashboard() {
 async function checkSession() {
   try {
     const result = await request(API.session);
-    const authenticated = result.authenticated === true ||
-      result.loggedIn === true || result.isAdmin === true ||
+
+    const authenticated =
+      result.authenticated === true ||
+      result.loggedIn === true ||
+      result.isAdmin === true ||
       result.ok === true;
+
     if (authenticated) {
       showDashboard();
       await loadContent();
@@ -386,9 +597,10 @@ $('#loginForm').addEventListener('submit', async event => {
   try {
     const username = $('#username').value.trim();
     const password = $('#password').value;
+
     const result = await request(API.login, {
       method: 'POST',
-      body: JSON.stringify({username, password})
+      body: JSON.stringify({username,password})
     });
 
     if (result.ok === false || result.authenticated === false) {
@@ -398,8 +610,10 @@ $('#loginForm').addEventListener('submit', async event => {
     $('#password').value = '';
     showDashboard();
     await loadContent();
+
   } catch (error) {
     showNotice('#loginNotice', error.message || 'ورود انجام نشد.', 'error');
+
   } finally {
     button.disabled = false;
     button.textContent = 'ورود به پنل';
@@ -412,13 +626,22 @@ $('#logoutBtn').addEventListener('click', async () => {
   } catch (error) {
     showNotice('#mainNotice', error.message, 'error');
   }
+
   showLogin();
 });
 
 $$('.tab').forEach(button => {
   button.addEventListener('click', () => {
-    $$('.tab').forEach(item => item.classList.toggle('active', item === button));
-    $$('.tab-content').forEach(item => item.classList.toggle('active', item.id === 'tab-' + button.dataset.tab));
+    $$('.tab').forEach(item => {
+      item.classList.toggle('active', item === button);
+    });
+
+    $$('.tab-content').forEach(item => {
+      item.classList.toggle(
+        'active',
+        item.id === 'tab-' + button.dataset.tab
+      );
+    });
   });
 });
 
@@ -436,14 +659,29 @@ function updatePreviews() {
 
 async function loadContent() {
   clearNotice('#mainNotice');
+
   $('#saveBtn').disabled = true;
   $('#saveBtn').textContent = 'در حال دریافت اطلاعات...';
 
   try {
     const data = await request(API.content);
+
     state.data = {...defaults, ...(data || {})};
-    state.services = Array.isArray(state.data.services) ? state.data.services.map(item => ({...item})) : [];
-    state.projects = Array.isArray(state.data.projects) ? state.data.projects.map(item => ({...item})) : [];
+
+    state.services = Array.isArray(state.data.services)
+      ? state.data.services.map(item => ({
+          ...item,
+          image: item.image || ''
+        }))
+      : [];
+
+    state.projects = Array.isArray(state.data.projects)
+      ? state.data.projects.map(item => ({
+          ...item,
+          image: item.image || ''
+        }))
+      : [];
+
     state.logoDataUrl = state.data.logoDataUrl || '';
     state.ceoImageDataUrl = state.data.ceoImageDataUrl || '';
 
@@ -452,9 +690,19 @@ async function loadContent() {
     renderProjects();
     updatePreviews();
 
-    showNotice('#mainNotice', 'اطلاعات سایت با موفقیت بارگذاری شد.', 'success');
+    showNotice(
+      '#mainNotice',
+      'اطلاعات سایت با موفقیت بارگذاری شد.',
+      'success'
+    );
+
   } catch (error) {
-    showNotice('#mainNotice', error.message || 'دریافت اطلاعات ناموفق بود.', 'error');
+    showNotice(
+      '#mainNotice',
+      error.message || 'دریافت اطلاعات ناموفق بود.',
+      'error'
+    );
+
   } finally {
     $('#saveBtn').disabled = false;
     $('#saveBtn').textContent = 'ذخیره همه تغییرات';
@@ -464,13 +712,86 @@ async function loadContent() {
 function makeField(labelText, value, onInput, multiline=false) {
   const wrapper = document.createElement('div');
   wrapper.className = 'field';
+
   const label = document.createElement('label');
   label.textContent = labelText;
-  const input = document.createElement(multiline ? 'textarea' : 'input');
+
+  const input = document.createElement(
+    multiline ? 'textarea' : 'input'
+  );
+
   input.value = value || '';
   input.addEventListener('input', () => onInput(input.value));
+
   wrapper.append(label, input);
   return wrapper;
+}
+
+function createImageControls(item, labelText, altText, onChange, onRemove) {
+  const imageRow = document.createElement('div');
+  imageRow.className = 'image-row';
+
+  const preview = document.createElement('img');
+  preview.className = 'preview wide';
+  preview.alt = altText;
+  preview.src = item.image || '';
+
+  const label = document.createElement('label');
+  label.className = 'file-label';
+  label.append(document.createTextNode(labelText + ' '));
+
+  const file = document.createElement('input');
+  file.type = 'file';
+  file.accept = 'image/jpeg,image/png,image/webp,image/gif';
+
+  file.addEventListener('change', async () => {
+    const selected = file.files && file.files[0];
+    if (!selected) return;
+
+    try {
+      preview.style.opacity = '.5';
+
+      const image = await compressImage(selected);
+
+      onChange(image);
+      preview.src = image;
+
+      showNotice(
+        '#mainNotice',
+        'تصویر انتخاب شد. برای ثبت نهایی، ذخیره تغییرات را بزن.',
+        'success'
+      );
+
+    } catch (error) {
+      showNotice('#mainNotice', error.message, 'error');
+
+    } finally {
+      preview.style.opacity = '1';
+      file.value = '';
+    }
+  });
+
+  label.append(file);
+
+  const removeButton = document.createElement('button');
+  removeButton.type = 'button';
+  removeButton.className = 'btn btn-light btn-small';
+  removeButton.textContent = 'حذف تصویر';
+
+  removeButton.addEventListener('click', () => {
+    onRemove();
+    preview.removeAttribute('src');
+
+    showNotice(
+      '#mainNotice',
+      'تصویر حذف شد. برای ثبت نهایی ذخیره تغییرات را بزن.',
+      'info'
+    );
+  });
+
+  imageRow.append(preview, label, removeButton);
+
+  return imageRow;
 }
 
 function renderServices() {
@@ -480,7 +801,9 @@ function renderServices() {
   if (!state.services.length) {
     const empty = document.createElement('div');
     empty.className = 'empty';
-    empty.textContent = 'هنوز خدمتی ثبت نشده است. از دکمه افزودن خدمت جدید استفاده کن.';
+    empty.textContent =
+      'هنوز خدمتی ثبت نشده است. از دکمه افزودن خدمت جدید استفاده کن.';
+
     list.append(empty);
     return;
   }
@@ -488,27 +811,52 @@ function renderServices() {
   state.services.forEach((service, index) => {
     const card = document.createElement('div');
     card.className = 'item-card';
+
     const head = document.createElement('div');
     head.className = 'item-head';
+
     const title = document.createElement('strong');
     title.textContent = 'خدمت شماره ' + (index + 1);
+
     const remove = document.createElement('button');
     remove.type = 'button';
     remove.className = 'btn btn-danger btn-small';
     remove.textContent = 'حذف خدمت';
+
     remove.addEventListener('click', () => {
       state.services.splice(index, 1);
       renderServices();
     });
+
     head.append(title, remove);
 
     const fields = document.createElement('div');
     fields.className = 'item-fields';
+
     fields.append(
-      makeField('عنوان خدمت', service.title, value => state.services[index].title = value),
-      makeField('توضیحات خدمت', service.description, value => state.services[index].description = value, true)
+      makeField(
+        'عنوان خدمت',
+        service.title,
+        value => state.services[index].title = value
+      ),
+
+      makeField(
+        'توضیحات خدمت',
+        service.description,
+        value => state.services[index].description = value,
+        true
+      )
     );
-    card.append(head, fields);
+
+    const imageRow = createImageControls(
+      service,
+      'انتخاب تصویر خدمت',
+      'تصویر خدمت',
+      image => state.services[index].image = image,
+      () => state.services[index].image = ''
+    );
+
+    card.append(head, fields, imageRow);
     list.append(card);
   });
 }
@@ -520,7 +868,9 @@ function renderProjects() {
   if (!state.projects.length) {
     const empty = document.createElement('div');
     empty.className = 'empty';
-    empty.textContent = 'هنوز پروژه‌ای ثبت نشده است. از دکمه افزودن پروژه جدید استفاده کن.';
+    empty.textContent =
+      'هنوز پروژه‌ای ثبت نشده است. از دکمه افزودن پروژه جدید استفاده کن.';
+
     list.append(empty);
     return;
   }
@@ -531,85 +881,82 @@ function renderProjects() {
 
     const head = document.createElement('div');
     head.className = 'item-head';
+
     const title = document.createElement('strong');
     title.textContent = 'پروژه شماره ' + (index + 1);
+
     const remove = document.createElement('button');
     remove.type = 'button';
     remove.className = 'btn btn-danger btn-small';
     remove.textContent = 'حذف پروژه';
+
     remove.addEventListener('click', () => {
       state.projects.splice(index, 1);
       renderProjects();
     });
+
     head.append(title, remove);
 
     const fields = document.createElement('div');
     fields.className = 'item-fields';
+
     fields.append(
-      makeField('عنوان پروژه', project.title, value => state.projects[index].title = value),
-      makeField('توضیحات پروژه', project.description, value => state.projects[index].description = value, true)
+      makeField(
+        'عنوان پروژه',
+        project.title,
+        value => state.projects[index].title = value
+      ),
+
+      makeField(
+        'توضیحات پروژه',
+        project.description,
+        value => state.projects[index].description = value,
+        true
+      )
     );
 
-    const imageRow = document.createElement('div');
-    imageRow.className = 'image-row';
-    const preview = document.createElement('img');
-    preview.className = 'preview wide';
-    preview.alt = 'تصویر پروژه';
-    preview.src = project.image || '';
+    const imageRow = createImageControls(
+      project,
+      'انتخاب تصویر پروژه',
+      'تصویر پروژه',
+      image => state.projects[index].image = image,
+      () => state.projects[index].image = ''
+    );
 
-    const label = document.createElement('label');
-    label.className = 'file-label';
-    label.append(document.createTextNode('انتخاب تصویر '));
-    const file = document.createElement('input');
-    file.type = 'file';
-    file.accept = 'image/*';
-    file.addEventListener('change', async () => {
-      const selected = file.files && file.files[0];
-      if (!selected) return;
-      try {
-        preview.style.opacity = '.5';
-        const image = await compressImage(selected);
-        state.projects[index].image = image;
-        preview.src = image;
-      } catch (error) {
-        showNotice('#mainNotice', error.message, 'error');
-      } finally {
-        preview.style.opacity = '1';
-        file.value = '';
-      }
-    });
-    label.append(file);
-
-    const removeImage = document.createElement('button');
-    removeImage.type = 'button';
-    removeImage.className = 'btn btn-light btn-small';
-    removeImage.textContent = 'حذف تصویر';
-    removeImage.addEventListener('click', () => {
-      state.projects[index].image = '';
-      preview.removeAttribute('src');
-    });
-
-    imageRow.append(preview, label, removeImage);
     card.append(head, fields, imageRow);
     list.append(card);
   });
 }
 
 $('#addServiceBtn').addEventListener('click', () => {
-  state.services.push({title:'', description:''});
+  state.services.push({
+    title:'',
+    description:'',
+    image:''
+  });
+
   renderServices();
 });
 
 $('#addProjectBtn').addEventListener('click', () => {
-  state.projects.push({title:'', description:'', image:''});
+  state.projects.push({
+    title:'',
+    description:'',
+    image:''
+  });
+
   renderProjects();
 });
 
 function readImage(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
+
     reader.onload = () => resolve(reader.result);
-    reader.onerror = () => reject(new Error('خواندن تصویر ناموفق بود.'));
+    reader.onerror = () => reject(
+      new Error('خواندن تصویر ناموفق بود.')
+    );
+
     reader.readAsDataURL(file);
   });
 }
@@ -618,6 +965,7 @@ async function compressImage(file) {
   if (!file || !file.type.startsWith('image/')) {
     throw new Error('لطفاً یک فایل تصویری انتخاب کن.');
   }
+
   if (file.size > 12 * 1024 * 1024) {
     throw new Error('حجم تصویر اولیه نباید بیشتر از ۱۲ مگابایت باشد.');
   }
@@ -627,22 +975,48 @@ async function compressImage(file) {
 
   await new Promise((resolve, reject) => {
     image.onload = resolve;
-    image.onerror = () => reject(new Error('بازکردن تصویر ناموفق بود.'));
+    image.onerror = () => reject(
+      new Error('بازکردن تصویر ناموفق بود.')
+    );
+
     image.src = dataUrl;
   });
 
   const maxSide = 1100;
-  const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
+
+  const scale = Math.min(
+    1,
+    maxSide / Math.max(image.width, image.height)
+  );
+
   const canvas = document.createElement('canvas');
-  canvas.width = Math.max(1, Math.round(image.width * scale));
-  canvas.height = Math.max(1, Math.round(image.height * scale));
+
+  canvas.width = Math.max(
+    1,
+    Math.round(image.width * scale)
+  );
+
+  canvas.height = Math.max(
+    1,
+    Math.round(image.height * scale)
+  );
 
   const context = canvas.getContext('2d');
-  if (!context) throw new Error('پردازش تصویر در این مرورگر ممکن نیست.');
+
+  if (!context) {
+    throw new Error('پردازش تصویر در این مرورگر ممکن نیست.');
+  }
 
   context.fillStyle = '#ffffff';
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+  context.drawImage(
+    image,
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
 
   let quality = 0.78;
   let output = canvas.toDataURL('image/jpeg', quality);
@@ -653,20 +1027,31 @@ async function compressImage(file) {
   }
 
   if (output.length > 220000) {
-    throw new Error('حجم تصویر پس از فشرده‌سازی هنوز زیاد است. تصویر کوچک‌تری انتخاب کن.');
+    throw new Error(
+      'حجم تصویر پس از فشرده‌سازی هنوز زیاد است. تصویر کوچک‌تری انتخاب کن.'
+    );
   }
+
   return output;
 }
 
 $('#logoFile').addEventListener('change', async event => {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
+
   try {
     state.logoDataUrl = await compressImage(file);
     updatePreviews();
-    showNotice('#mainNotice', 'لوگو انتخاب شد. برای ثبت نهایی، ذخیره تغییرات را بزن.', 'success');
+
+    showNotice(
+      '#mainNotice',
+      'لوگو انتخاب شد. برای ثبت نهایی، ذخیره تغییرات را بزن.',
+      'success'
+    );
+
   } catch (error) {
     showNotice('#mainNotice', error.message, 'error');
+
   } finally {
     event.target.value = '';
   }
@@ -675,12 +1060,20 @@ $('#logoFile').addEventListener('change', async event => {
 $('#ceoFile').addEventListener('change', async event => {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
+
   try {
     state.ceoImageDataUrl = await compressImage(file);
     updatePreviews();
-    showNotice('#mainNotice', 'تصویر مدیرعامل انتخاب شد. برای ثبت نهایی، ذخیره تغییرات را بزن.', 'success');
+
+    showNotice(
+      '#mainNotice',
+      'تصویر مدیرعامل انتخاب شد. برای ثبت نهایی، ذخیره تغییرات را بزن.',
+      'success'
+    );
+
   } catch (error) {
     showNotice('#mainNotice', error.message, 'error');
+
   } finally {
     event.target.value = '';
   }
@@ -705,7 +1098,8 @@ function collectData() {
 
   result.services = state.services.map(item => ({
     title: String(item.title || '').trim(),
-    description: String(item.description || '').trim()
+    description: String(item.description || '').trim(),
+    image: item.image || ''
   }));
 
   result.projects = state.projects.map(item => ({
@@ -727,14 +1121,20 @@ $('#saveBtn').addEventListener('click', async () => {
   const body = JSON.stringify(payload);
 
   if (body.length > 820000) {
-    showNotice('#mainNotice', 'حجم اطلاعات و تصاویر زیاد است. چند تصویر را کوچک‌تر کن و دوباره ذخیره کن.', 'error');
+    showNotice(
+      '#mainNotice',
+      'حجم اطلاعات و تصاویر زیاد است. تعداد تصاویر را کم کن یا تصاویر کوچک‌تری انتخاب کن.',
+      'error'
+    );
     return;
   }
 
   state.saving = true;
+
   const button = $('#saveBtn');
   button.disabled = true;
   button.textContent = 'در حال ذخیره...';
+
   clearNotice('#mainNotice');
 
   try {
@@ -748,9 +1148,20 @@ $('#saveBtn').addEventListener('click', async () => {
     }
 
     state.data = payload;
-    showNotice('#mainNotice', 'تغییرات با موفقیت ذخیره شد.', 'success');
+
+    showNotice(
+      '#mainNotice',
+      'تغییرات با موفقیت ذخیره شد.',
+      'success'
+    );
+
   } catch (error) {
-    showNotice('#mainNotice', error.message || 'ذخیره اطلاعات ناموفق بود.', 'error');
+    showNotice(
+      '#mainNotice',
+      error.message || 'ذخیره اطلاعات ناموفق بود.',
+      'error'
+    );
+
   } finally {
     state.saving = false;
     button.disabled = false;
@@ -759,13 +1170,19 @@ $('#saveBtn').addEventListener('click', async () => {
 });
 
 $('#reloadBtn').addEventListener('click', async () => {
-  if (confirm('تغییرات ذخیره‌نشده کنار گذاشته شوند و اطلاعات دوباره بارگذاری شوند؟')) {
+  if (
+    confirm(
+      'تغییرات ذخیره‌نشده کنار گذاشته شوند و اطلاعات دوباره بارگذاری شوند؟'
+    )
+  ) {
     await loadContent();
   }
 });
 
 checkSession();
+
 })();
 </script>
+
 </body>
 </html>
