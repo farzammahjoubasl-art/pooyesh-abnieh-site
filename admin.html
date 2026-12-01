@@ -1,28 +1,900 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101d2b"><title>پنل مدیریت | پویش ابنیه تبریز</title><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"><style>
-:root{--bg:#0b1521;--panel:#132335;--panel2:#1a2c40;--gold:#d9aa56;--text:#f4f6f8;--muted:#9cabb9;--line:#ffffff18;--red:#f07474;--green:#73d6a0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#1d354a 0,transparent 36%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}button,input,textarea{font:inherit}.hidden{display:none!important}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}.login-card{width:min(430px,100%);background:#132335eF;border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:0 30px 90px #0008}.mark{width:76px;height:76px;border-radius:20px;background:#fff;object-fit:contain;padding:7px;margin:0 auto 18px}.login-card h1{text-align:center;font-size:1.45rem;margin:0}.sub{text-align:center;color:var(--muted);margin:7px 0 25px}.field{display:grid;gap:8px;margin:15px 0}.field label{font-size:.9rem;color:#dce3e9}.field input,.field textarea{width:100%;border:1px solid var(--line);background:#0b1725;color:white;border-radius:12px;padding:12px 14px;outline:none}.field input:focus,.field textarea:focus{border-color:var(--gold)}.field textarea{min-height:110px;resize:vertical}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer}.primary{background:var(--gold);color:#182332}.secondary{background:#263b50;color:white;border:1px solid var(--line)}.danger{background:#542b35;color:#ffd9df}.full{width:100%;margin-top:8px}.error{color:#ffaaaa;min-height:24px;font-size:.85rem}.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.side{background:#101e2d;border-left:1px solid var(--line);padding:24px 18px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;padding:6px 4px 24px;border-bottom:1px solid var(--line)}.brand img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:12px;padding:4px}.brand b{display:block}.brand small{color:var(--muted)}.nav{display:grid;gap:8px;margin-top:24px}.nav button{text-align:right;background:transparent;color:#c5d0da;border:1px solid transparent;padding:12px 14px;border-radius:11px;cursor:pointer}.nav button.active,.nav button:hover{background:#23384d;border-color:var(--line);color:var(--gold)}.side-foot{position:absolute;bottom:22px;right:18px;left:18px;color:var(--muted);font-size:.8rem}.main{padding:30px;max-width:1250px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}.top h1{font-size:1.5rem;margin:0}.top p{color:var(--muted);margin:3px 0}.actions{display:flex;gap:9px;flex-wrap:wrap}.card{background:linear-gradient(145deg,#172b3f,#122235);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}.card h2{font-size:1.08rem;margin:0 0 5px}.hint{color:var(--muted);font-size:.85rem;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.section{display:none}.section.active{display:block}.status{color:var(--green);font-size:.85rem;min-height:22px}.upload{border:1px dashed #ffffff44;border-radius:14px;padding:15px}.upload img{max-width:150px;max-height:90px;object-fit:contain;background:white;padding:5px;border-radius:8px;margin-top:10px}.json-area{min-height:260px;direction:ltr;text-align:left;font-family:monospace}.pill{font-size:.75rem;color:var(--gold);border:1px solid #d9aa5655;padding:4px 9px;border-radius:30px}.mobile-head{display:none}@media(max-width:850px){.layout{grid-template-columns:1fr}.side{height:auto;position:relative;padding:15px}.nav{display:flex;overflow:auto;margin-top:12px}.nav button{white-space:nowrap}.side-foot{display:none}.main{padding:18px}.mobile-head{display:block}.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
-</style></head><body>
-<div id="loginView" class="login-wrap"><form class="login-card" id="loginForm"><img class="mark" src="assets/pooyesh-mark.jpg" alt="لوگوی پویش ابنیه"><h1>ورود مدیر سیستم</h1><p class="sub">پنل اختصاصی مدیریت وب‌سایت پویش ابنیه تبریز</p><div class="field"><label for="username">نام کاربری</label><input id="username" name="username" autocomplete="username" required maxlength="100"></div><div class="field"><label for="password">رمز عبور</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="200"></div><div id="loginError" class="error" role="alert"></div><button class="btn primary full" id="loginBtn">ورود امن به پنل</button><p class="sub" style="font-size:.76rem;margin:18px 0 0">دسترسی این بخش فقط برای مدیر مجاز است.</p></form></div>
-<div id="appView" class="layout hidden"><aside class="side"><div class="brand"><img src="assets/pooyesh-mark.jpg" alt="لوگو"><div><b>پویش ابنیه تبریز</b><small>مدیریت وب‌سایت</small></div></div><nav class="nav"><button class="active" data-tab="overview">نمای کلی</button><button data-tab="brand">هویت و هدر</button><button data-tab="home">صفحه اصلی</button><button data-tab="about">درباره ما</button><button data-tab="contact">اطلاعات تماس</button><button data-tab="services">خدمات</button><button data-tab="projects">پروژه‌ها</button><button data-tab="ceo">مدیرعامل</button></nav><div class="side-foot">نسخه مدیریت امن · نشست ۸ ساعته</div></aside><main class="main"><header class="top"><div><span class="pill">ADMIN CONTROL CENTER</span><h1 id="pageTitle">نمای کلی</h1><p>محتوای وب‌سایت را مدیریت و ذخیره کنید.</p></div><div class="actions"><button class="btn secondary" id="refreshBtn">بارگذاری مجدد</button><button class="btn danger" id="logoutBtn">خروج امن</button></div></header>
-<section class="section active" id="tab-overview"><div class="card"><h2>خوش آمدید</h2><p class="hint">پنل مدیریت مستقل است و در منوی عمومی سایت نمایش داده نمی‌شود. تغییرات پس از ذخیره در فضای امن سایت ثبت می‌شوند.</p><div class="status" id="globalStatus">اتصال پنل برقرار شد.</div></div><div class="grid"><div class="card"><h2>هویت شرکت</h2><p class="hint">نام، عنوان هدر، شعار و لوگوی مستقل</p></div><div class="card"><h2>محتوای سایت</h2><p class="hint">صفحه اصلی، درباره ما، خدمات و پروژه‌ها</p></div></div></section>
-<section class="section" id="tab-brand"><div class="card"><h2>هویت بصری و هدر</h2><p class="hint">لوگو جداگانه ذخیره می‌شود و می‌توانید بعداً آن را تعویض کنید.</p><div class="grid"><div class="field"><label>عنوان هدر</label><input data-key="companyTitle"></div><div class="field"><label>نام شرکت</label><input data-key="brandName"></div><div class="field"><label>شعار زیر نام</label><input data-key="slogan"></div></div><div class="field upload"><label for="logoFile">بارگذاری لوگوی جدید (PNG / JPG / WebP)</label><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp"><img id="logoPreview" class="hidden" alt="پیش‌نمایش لوگو"></div></div></section>
-<section class="section" id="tab-home"><div class="card"><h2>محتوای صفحه اصلی</h2><p class="hint">متن اصلی بخش ابتدایی سایت</p><div class="field"><label>عنوان اصلی</label><input data-key="heroTitle"></div><div class="field"><label>توضیحات</label><textarea data-key="heroDescription"></textarea></div></div></section>
-<section class="section" id="tab-about"><div class="card"><h2>درباره شرکت</h2><div class="field"><label>عنوان بخش</label><input data-key="aboutTitle"></div><div class="field"><label>متن معرفی</label><textarea data-key="aboutText"></textarea></div></div></section>
-<section class="section" id="tab-contact"><div class="card"><h2>اطلاعات تماس</h2><div class="grid"><div class="field"><label>تلفن</label><input data-key="phone" dir="ltr"></div><div class="field"><label>ایمیل</label><input data-key="email" type="email" dir="ltr"></div><div class="field"><label>محدوده / نشانی</label><input data-key="address"></div></div></div></section>
-<section class="section" id="tab-services"><div class="card"><h2>مدیریت خدمات</h2><p class="hint">هر خدمت را به‌صورت آرایه JSON ویرایش کنید؛ عنوان و توضیحات هر مورد را نگه دارید.</p><div class="field"><label>فهرست خدمات (JSON)</label><textarea class="json-area" data-key="services"></textarea></div></div></section>
-<section class="section" id="tab-projects"><div class="card"><h2>مدیریت پروژه‌ها</h2><p class="hint">برای هر پروژه عنوان، توضیحات و آدرس تصویر را در JSON ثبت کنید.</p><div class="field"><label>فهرست پروژه‌ها (JSON)</label><textarea class="json-area" data-key="projects"></textarea></div></div></section>
-<section class="section" id="tab-ceo"><div class="card"><h2>معرفی مدیرعامل</h2><p class="hint">این بخش در پایین سایت و پیش از فوتر نمایش داده می‌شود. تمام اطلاعات و تصویر را هر زمان خواستید از همین قسمت تغییر دهید.</p><div class="grid"><div class="field"><label>نام و نام خانوادگی</label><input data-key="ceoName" placeholder="نام مدیرعامل"></div><div class="field"><label>عنوان شغلی</label><input data-key="ceoRole" placeholder="مدیرعامل شرکت"></div></div><div class="field"><label>متن معرفی یا پیام مدیرعامل</label><textarea data-key="ceoMessage" placeholder="متن معرفی مدیرعامل..."></textarea></div><div class="field upload"><label for="ceoFile">بارگذاری یا تعویض عکس مدیرعامل (PNG / JPG / WebP، حداکثر ۴۰۰ کیلوبایت)</label><input id="ceoFile" type="file" accept="image/png,image/jpeg,image/webp"><img id="ceoPreview" class="hidden" alt="پیش‌نمایش عکس مدیرعامل"><button type="button" class="btn secondary" id="removeCeoPhoto">حذف عکس فعلی</button></div></div></section>
-<div class="actions"><button class="btn primary" id="saveBtn">ذخیره تغییرات</button><span class="status" id="saveStatus" role="status"></span></div></main></div>
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#101d2b">
+<title>پنل مدیریت | پویش ابنیه تبریز</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#0b1521;
+--panel:#132335;
+--panel2:#1a2c40;
+--gold:#d9aa56;
+--text:#f4f6f8;
+--muted:#9cabb9;
+--line:#ffffff18;
+--red:#f07474;
+--green:#73d6a0;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:radial-gradient(circle at 80% 0,#1d354a 0,transparent 36%),var(--bg);
+color:var(--text);
+font-family:Vazirmatn,Tahoma,sans-serif;
+min-height:100vh
+}
+button,input,textarea{font:inherit}
+.hidden{display:none!important}
+.login-wrap{
+min-height:100vh;
+display:grid;
+place-items:center;
+padding:24px
+}
+.login-card{
+width:min(430px,100%);
+background:#132335ef;
+border:1px solid var(--line);
+border-radius:24px;
+padding:34px;
+box-shadow:0 30px 90px #0008
+}
+.mark{
+width:76px;
+height:76px;
+border-radius:20px;
+background:#fff;
+object-fit:contain;
+padding:7px;
+margin:0 auto 18px;
+display:block
+}
+.login-card h1{text-align:center;font-size:1.45rem;margin:0}
+.sub{text-align:center;color:var(--muted);margin:7px 0 25px}
+.field{display:grid;gap:8px;margin:15px 0}
+.field label{font-size:.9rem;color:#dce3e9}
+.field input,.field textarea{
+width:100%;
+border:1px solid var(--line);
+background:#0b1725;
+color:white;
+border-radius:12px;
+padding:12px 14px;
+outline:none
+}
+.field input:focus,.field textarea:focus{border-color:var(--gold)}
+.field textarea{min-height:110px;resize:vertical}
+.btn{
+border:0;
+border-radius:12px;
+padding:12px 18px;
+font-weight:800;
+cursor:pointer
+}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.primary{background:var(--gold);color:#182332}
+.secondary{background:#263b50;color:white;border:1px solid var(--line)}
+.danger{background:#542b35;color:#ffd9df}
+.full{width:100%;margin-top:8px}
+.error{color:#ffaaaa;min-height:24px;font-size:.85rem}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.side{
+background:#101e2d;
+border-left:1px solid var(--line);
+padding:24px 18px;
+position:sticky;
+top:0;
+height:100vh
+}
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+padding:6px 4px 24px;
+border-bottom:1px solid var(--line)
+}
+.brand img{
+width:48px;
+height:48px;
+object-fit:contain;
+background:#fff;
+border-radius:12px;
+padding:4px
+}
+.brand b{display:block}
+.brand small{color:var(--muted)}
+.nav{display:grid;gap:8px;margin-top:24px}
+.nav button{
+text-align:right;
+background:transparent;
+color:#c5d0da;
+border:1px solid transparent;
+padding:12px 14px;
+border-radius:11px;
+cursor:pointer
+}
+.nav button.active,.nav button:hover{
+background:#23384d;
+border-color:var(--line);
+color:var(--gold)
+}
+.side-foot{
+position:absolute;
+bottom:22px;
+right:18px;
+left:18px;
+color:var(--muted);
+font-size:.8rem
+}
+.main{
+padding:30px;
+max-width:1250px;
+width:100%;
+margin:auto
+}
+.top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+margin-bottom:26px
+}
+.top h1{font-size:1.5rem;margin:0}
+.top p{color:var(--muted);margin:3px 0}
+.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.card{
+background:linear-gradient(145deg,#172b3f,#122235);
+border:1px solid var(--line);
+border-radius:18px;
+padding:22px;
+margin-bottom:18px
+}
+.card h2{font-size:1.08rem;margin:0 0 5px}
+.hint{color:var(--muted);font-size:.85rem;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.section{display:none}
+.section.active{display:block}
+.status{color:var(--green);font-size:.85rem;min-height:22px}
+.upload{border:1px dashed #ffffff44;border-radius:14px;padding:15px}
+.upload img{
+max-width:150px;
+max-height:90px;
+object-fit:contain;
+background:white;
+padding:5px;
+border-radius:8px;
+margin-top:10px
+}
+.pill{
+font-size:.75rem;
+color:var(--gold);
+border:1px solid #d9aa5655;
+padding:4px 9px;
+border-radius:30px
+}
+.editor-item{
+background:#0b1725;
+border:1px solid var(--line);
+padding:16px;
+border-radius:15px;
+margin:15px 0
+}
+.editor-item h3{margin:0 0 12px;color:var(--gold);font-size:1rem}
+.editor-item input,.editor-item textarea{
+width:100%;
+background:#132335;
+color:white;
+border:1px solid var(--line);
+border-radius:10px;
+padding:11px;
+margin:5px 0
+}
+.editor-item textarea{min-height:75px}
+.editor-image{
+display:block;
+width:100%;
+max-width:260px;
+max-height:170px;
+object-fit:cover;
+border-radius:10px;
+margin:12px 0;
+background:#263b50
+}
+.editor-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.editor-buttons button{font-size:.82rem}
+.add-button{margin:12px 0}
+.empty-note{color:var(--muted);font-size:.85rem;padding:10px}
+.file-label{display:inline-block;margin-top:8px;cursor:pointer}
+.file-label input{display:none}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr}
+.side{height:auto;position:relative;padding:15px}
+.nav{display:flex;overflow:auto;margin-top:12px}
+.nav button{white-space:nowrap}
+.side-foot{display:none}
+.main{padding:18px}
+.grid{grid-template-columns:1fr}
+.top{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loginView" class="login-wrap">
+<form class="login-card" id="loginForm">
+<img class="mark" src="assets/pooyesh-mark.jpg" alt="لوگوی پویش ابنیه">
+<h1>ورود مدیر سیستم</h1>
+<p class="sub">پنل اختصاصی مدیریت وب‌سایت پویش ابنیه تبریز</p>
+
+<div class="field">
+<label for="username">نام کاربری</label>
+<input id="username" name="username" autocomplete="username" required maxlength="100">
+</div>
+
+<div class="field">
+<label for="password">رمز عبور</label>
+<input id="password" name="password" type="password" autocomplete="current-password" required maxlength="200">
+</div>
+
+<div id="loginError" class="error" role="alert"></div>
+<button class="btn primary full" id="loginBtn">ورود امن به پنل</button>
+<p class="sub" style="font-size:.76rem;margin:18px 0 0">دسترسی این بخش فقط برای مدیر مجاز است.</p>
+</form>
+</div>
+
+<div id="appView" class="layout hidden">
+
+<aside class="side">
+<div class="brand">
+<img src="assets/pooyesh-mark.jpg" alt="لوگو">
+<div>
+<b>پویش ابنیه تبریز</b>
+<small>مدیریت وب‌سایت</small>
+</div>
+</div>
+
+<nav class="nav">
+<button class="active" data-tab="overview">نمای کلی</button>
+<button data-tab="brand">هویت و هدر</button>
+<button data-tab="home">صفحه اصلی</button>
+<button data-tab="about">درباره ما</button>
+<button data-tab="contact">اطلاعات تماس</button>
+<button data-tab="services">خدمات</button>
+<button data-tab="projects">پروژه‌ها</button>
+<button data-tab="ceo">مدیرعامل</button>
+</nav>
+
+<div class="side-foot">نسخه مدیریت امن · نشست ۸ ساعته</div>
+</aside>
+
+<main class="main">
+
+<header class="top">
+<div>
+<span class="pill">ADMIN CONTROL CENTER</span>
+<h1 id="pageTitle">نمای کلی</h1>
+<p>محتوای وب‌سایت را مدیریت و ذخیره کنید.</p>
+</div>
+<div class="actions">
+<button class="btn secondary" id="refreshBtn">بارگذاری مجدد</button>
+<button class="btn danger" id="logoutBtn">خروج امن</button>
+</div>
+</header>
+
+<section class="section active" id="tab-overview">
+<div class="card">
+<h2>خوش آمدید</h2>
+<p class="hint">پنل مدیریت مستقل است و در منوی عمومی سایت نمایش داده نمی‌شود. تغییرات پس از ذخیره در فضای امن سایت ثبت می‌شوند.</p>
+<div class="status" id="globalStatus">اتصال پنل برقرار شد.</div>
+</div>
+<div class="grid">
+<div class="card">
+<h2>هویت شرکت</h2>
+<p class="hint">نام، عنوان هدر، شعار و لوگوی مستقل</p>
+</div>
+<div class="card">
+<h2>محتوای سایت</h2>
+<p class="hint">صفحه اصلی، درباره ما، خدمات و پروژه‌ها</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="tab-brand">
+<div class="card">
+<h2>هویت بصری و هدر</h2>
+<p class="hint">لوگو جداگانه ذخیره می‌شود و می‌توانید بعداً آن را تعویض کنید.</p>
+<div class="grid">
+<div class="field">
+<label>عنوان هدر</label>
+<input data-key="companyTitle">
+</div>
+<div class="field">
+<label>نام شرکت</label>
+<input data-key="brandName">
+</div>
+<div class="field">
+<label>شعار زیر نام</label>
+<input data-key="slogan">
+</div>
+</div>
+<div class="field upload">
+<label for="logoFile">بارگذاری لوگوی جدید (PNG / JPG / WebP)</label>
+<input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp">
+<img id="logoPreview" class="hidden" alt="پیش‌نمایش لوگو">
+</div>
+</div>
+</section>
+
+<section class="section" id="tab-home">
+<div class="card">
+<h2>محتوای صفحه اصلی</h2>
+<p class="hint">متن اصلی بخش ابتدایی سایت</p>
+<div class="field">
+<label>عنوان اصلی</label>
+<input data-key="heroTitle">
+</div>
+<div class="field">
+<label>توضیحات</label>
+<textarea data-key="heroDescription"></textarea>
+</div>
+</div>
+</section>
+
+<section class="section" id="tab-about">
+<div class="card">
+<h2>درباره شرکت</h2>
+<div class="field">
+<label>عنوان بخش</label>
+<input data-key="aboutTitle">
+</div>
+<div class="field">
+<label>متن معرفی</label>
+<textarea data-key="aboutText"></textarea>
+</div>
+</div>
+</section>
+
+<section class="section" id="tab-contact">
+<div class="card">
+<h2>اطلاعات تماس</h2>
+<div class="grid">
+<div class="field">
+<label>تلفن</label>
+<input data-key="phone" dir="ltr">
+</div>
+<div class="field">
+<label>ایمیل</label>
+<input data-key="email" type="email" dir="ltr">
+</div>
+<div class="field">
+<label>محدوده / نشانی</label>
+<input data-key="address">
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="tab-services">
+<div class="card">
+<h2>مدیریت خدمات</h2>
+<p class="hint">عنوان، توضیحات و عکس هر خدمت را از گالری گوشی انتخاب کنید.</p>
+<div id="servicesEditor"></div>
+</div>
+</section>
+
+<section class="section" id="tab-projects">
+<div class="card">
+<h2>مدیریت پروژه‌ها</h2>
+<p class="hint">عنوان، توضیحات و عکس هر پروژه را از گالری گوشی انتخاب کنید.</p>
+<div id="projectsEditor"></div>
+</div>
+</section>
+
+<section class="section" id="tab-ceo">
+<div class="card">
+<h2>معرفی مدیرعامل</h2>
+<p class="hint">این بخش در پایین سایت و پیش از فوتر نمایش داده می‌شود. تمام اطلاعات و تصویر را هر زمان خواستید از همین قسمت تغییر دهید.</p>
+<div class="grid">
+<div class="field">
+<label>نام و نام خانوادگی</label>
+<input data-key="ceoName" placeholder="نام مدیرعامل">
+</div>
+<div class="field">
+<label>عنوان شغلی</label>
+<input data-key="ceoRole" placeholder="مدیرعامل شرکت">
+</div>
+</div>
+<div class="field">
+<label>متن معرفی یا پیام مدیرعامل</label>
+<textarea data-key="ceoMessage" placeholder="متن معرفی مدیرعامل..."></textarea>
+</div>
+<div class="field upload">
+<label for="ceoFile">بارگذاری یا تعویض عکس مدیرعامل (PNG / JPG / WebP)</label>
+<input id="ceoFile" type="file" accept="image/png,image/jpeg,image/webp">
+<img id="ceoPreview" class="hidden" alt="پیش‌نمایش عکس مدیرعامل">
+<button type="button" class="btn secondary" id="removeCeoPhoto">حذف عکس فعلی</button>
+</div>
+</div>
+</section>
+
+<div class="actions">
+<button class="btn primary" id="saveBtn">ذخیره تغییرات</button>
+<span class="status" id="saveStatus" role="status"></span>
+</div>
+
+</main>
+</div>
+
 <script>
-const $=s=>document.querySelector(s);let data={};const keys=['companyTitle','brandName','slogan','heroTitle','heroDescription','aboutTitle','aboutText','phone','email','address','services','projects','ceoName','ceoRole','ceoMessage'];
-function showApp(){ $('#loginView').classList.add('hidden');$('#appView').classList.remove('hidden');loadData(); }
-async function api(url,opts={}){const r=await fetch(url,{credentials:'same-origin',...opts,headers:{'content-type':'application/json',...(opts.headers||{})}});let j={};try{j=await r.json()}catch{}if(!r.ok)throw Error(j.error||'خطا در ارتباط با سرور');return j;}
-async function check(){try{const s=await api('/api/admin/session');if(s.authenticated)showApp();}catch(e){console.warn(e)}}
-$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();$('#loginError').textContent='';$('#loginBtn').disabled=true;try{await api('/api/admin/login',{method:'POST',body:JSON.stringify({username:$('#username').value,password:$('#password').value})});$('#password').value='';showApp()}catch(err){$('#loginError').textContent=err.message}finally{$('#loginBtn').disabled=false}});
-async function loadData(){try{data=await api('/api/admin/content');for(const el of document.querySelectorAll('[data-key]')){const k=el.dataset.key;el.value=typeof data[k]==='object'?JSON.stringify(data[k],null,2):(data[k]||'')}if(data.logoDataUrl){$('#logoPreview').src=data.logoDataUrl;$('#logoPreview').classList.remove('hidden')}if(data.ceoImageDataUrl){$('#ceoPreview').src=data.ceoImageDataUrl;$('#ceoPreview').classList.remove('hidden')}$('#globalStatus').textContent='اطلاعات از سرور بارگذاری شد.'}catch(e){$('#globalStatus').textContent=e.message}}
-$('#logoFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.size>600000){alert('حجم لوگو باید کمتر از ۶۰۰ کیلوبایت باشد.');e.target.value='';return}const rd=new FileReader();rd.onload=()=>{data.logoDataUrl=rd.result;$('#logoPreview').src=rd.result;$('#logoPreview').classList.remove('hidden')};rd.readAsDataURL(f)});
-$('#ceoFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>400*1024){alert('عکس باید PNG، JPG یا WebP و حداکثر ۴۰۰ کیلوبایت باشد.');e.target.value='';return}const rd=new FileReader();rd.onload=()=>{data.ceoImageDataUrl=rd.result;$('#ceoPreview').src=rd.result;$('#ceoPreview').classList.remove('hidden')};rd.readAsDataURL(f)});
-$('#removeCeoPhoto').addEventListener('click',()=>{data.ceoImageDataUrl='';$('#ceoPreview').removeAttribute('src');$('#ceoPreview').classList.add('hidden');$('#ceoFile').value=''});
-$('#saveBtn').addEventListener('click',async()=>{const out={...data};try{for(const el of document.querySelectorAll('[data-key]')){const k=el.dataset.key;if(k==='services'||k==='projects'){out[k]=JSON.parse(el.value||'[]');if(!Array.isArray(out[k]))throw Error('فهرست خدمات و پروژه‌ها باید آرایه JSON باشد.')}else out[k]=el.value.trim()}const res=await api('/api/admin/content',{method:'PUT',body:JSON.stringify(out)});data=out;$('#saveStatus').textContent='تغییرات ذخیره شد · '+new Date(res.savedAt).toLocaleTimeString('fa-IR')}catch(e){$('#saveStatus').textContent=e.message}});
-$('#refreshBtn').onclick=loadData;$('#logoutBtn').onclick=async()=>{try{await api('/api/admin/logout',{method:'POST',body:'{}'})}finally{location.reload()}};
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='tab-'+b.dataset.tab));$('#pageTitle').textContent=b.textContent});check();
-</script></body></html>
+const $=s=>document.querySelector(s);
+let data={};
+
+const textKeys=[
+'companyTitle','brandName','slogan','heroTitle','heroDescription',
+'aboutTitle','aboutText','phone','email','address',
+'ceoName','ceoRole','ceoMessage'
+];
+
+function showApp(){
+$('#loginView').classList.add('hidden');
+$('#appView').classList.remove('hidden');
+loadData();
+}
+
+async function api(url,opts={}){
+const r=await fetch(url,{
+credentials:'same-origin',
+...opts,
+headers:{'content-type':'application/json',...(opts.headers||{})}
+});
+let j={};
+try{j=await r.json()}catch{}
+if(!r.ok)throw Error(j.error||'خطا در ارتباط با سرور');
+return j;
+}
+
+async function check(){
+try{
+const s=await api('/api/admin/session');
+if(s.authenticated)showApp();
+}catch(e){
+console.warn(e);
+}
+}
+
+$('#loginForm').addEventListener('submit',async e=>{
+e.preventDefault();
+$('#loginError').textContent='';
+$('#loginBtn').disabled=true;
+
+try{
+await api('/api/admin/login',{
+method:'POST',
+body:JSON.stringify({
+username:$('#username').value,
+password:$('#password').value
+})
+});
+$('#password').value='';
+showApp();
+}catch(err){
+$('#loginError').textContent=err.message;
+}finally{
+$('#loginBtn').disabled=false;
+}
+});
+
+/* فشرده‌سازی عکس */
+function compressImage(file){
+return new Promise((resolve,reject)=>{
+if(!file.type.startsWith('image/')){
+reject(Error('لطفاً یک فایل تصویری انتخاب کنید.'));
+return;
+}
+
+const url=URL.createObjectURL(file);
+const img=new Image();
+
+img.onload=()=>{
+let w=img.naturalWidth;
+let h=img.naturalHeight;
+const maxSide=1000;
+
+if(w>maxSide||h>maxSide){
+const scale=Math.min(maxSide/w,maxSide/h);
+w=Math.round(w*scale);
+h=Math.round(h*scale);
+}
+
+const canvas=document.createElement('canvas');
+const ctx=canvas.getContext('2d');
+let quality=.78;
+
+function attempt(){
+canvas.width=w;
+canvas.height=h;
+ctx.clearRect(0,0,w,h);
+ctx.drawImage(img,0,0,w,h);
+
+let result=canvas.toDataURL('image/webp',quality);
+if(!result.startsWith('data:image/webp')){
+result=canvas.toDataURL('image/jpeg',quality);
+}
+
+if(result.length<=100000){
+URL.revokeObjectURL(url);
+resolve(result);
+return;
+}
+
+if(quality>.45){
+quality-=.1;
+attempt();
+return;
+}
+
+if(w>400){
+w=Math.round(w*.8);
+h=Math.round(h*.8);
+quality=.65;
+attempt();
+return;
+}
+
+URL.revokeObjectURL(url);
+reject(Error('حجم این عکس زیاد است. لطفاً عکس کوچک‌تری انتخاب کنید.'));
+}
+
+attempt();
+};
+
+img.onerror=()=>{
+URL.revokeObjectURL(url);
+reject(Error('باز کردن تصویر ممکن نشد.'));
+};
+
+img.src=url;
+});
+}
+
+/* ابزارهای خدمات و پروژه‌ها */
+function getList(type){
+return Array.isArray(data[type])?data[type]:[];
+}
+
+function setList(type,list){
+data[type]=list;
+}
+
+function makeEditorItem(type,item,index){
+const card=document.createElement('div');
+card.className='editor-item';
+
+const heading=document.createElement('h3');
+heading.textContent=(type==='projects'?'پروژه ':'خدمت ')+(index+1);
+card.appendChild(heading);
+
+const title=document.createElement('input');
+title.placeholder='عنوان';
+title.value=item.title||'';
+title.setAttribute('aria-label','عنوان');
+card.appendChild(title);
+
+const description=document.createElement('textarea');
+description.placeholder='توضیحات';
+description.value=item.description||'';
+description.setAttribute('aria-label','توضیحات');
+card.appendChild(description);
+
+const preview=document.createElement('img');
+preview.className='editor-image'+(item.image?'':' hidden');
+preview.alt='پیش‌نمایش تصویر';
+if(item.image)preview.src=item.image;
+card.appendChild(preview);
+
+const fileLabel=document.createElement('label');
+fileLabel.className='btn secondary file-label';
+fileLabel.textContent='انتخاب عکس از گالری';
+
+const file=document.createElement('input');
+file.type='file';
+file.accept='image/png,image/jpeg,image/webp';
+fileLabel.appendChild(file);
+card.appendChild(fileLabel);
+
+const buttons=document.createElement('div');
+buttons.className='editor-buttons';
+
+const removeImage=document.createElement('button');
+removeImage.type='button';
+removeImage.className='btn secondary';
+removeImage.textContent='حذف عکس';
+
+const removeItem=document.createElement('button');
+removeItem.type='button';
+removeItem.className='btn danger';
+removeItem.textContent='حذف این مورد';
+
+buttons.append(removeImage,removeItem);
+card.appendChild(buttons);
+
+function updateItem(){
+const list=getList(type);
+if(!list[index])return;
+list[index].title=title.value;
+list[index].description=description.value;
+setList(type,list);
+}
+
+title.addEventListener('input',updateItem);
+description.addEventListener('input',updateItem);
+
+file.addEventListener('change',async()=>{
+const f=file.files&&file.files[0];
+if(!f)return;
+
+try{
+$('#saveStatus').textContent='در حال فشرده‌سازی عکس...';
+const compressed=await compressImage(f);
+
+const list=getList(type);
+if(!list[index])return;
+
+const oldImage=list[index].image||'';
+list[index].image=compressed;
+
+let total=0;
+for(const group of ['services','projects']){
+for(const entry of getList(group)){
+if(typeof entry.image==='string'&&entry.image.startsWith('data:')){
+total+=entry.image.length;
+}
+}
+}
+
+if(total>300000){
+list[index].image=oldImage;
+setList(type,list);
+throw Error('مجموع حجم عکس‌های خدمات و پروژه‌ها زیاد است. عکس‌های کوچک‌تری انتخاب کنید.');
+}
+
+setList(type,list);
+preview.src=compressed;
+preview.classList.remove('hidden');
+$('#saveStatus').textContent='عکس آماده ذخیره است؛ دکمه ذخیره تغییرات را بزنید.';
+}catch(err){
+alert(err.message);
+$('#saveStatus').textContent='';
+}finally{
+file.value='';
+}
+});
+
+removeImage.addEventListener('click',()=>{
+const list=getList(type);
+if(!list[index])return;
+list[index].image='';
+setList(type,list);
+preview.removeAttribute('src');
+preview.classList.add('hidden');
+$('#saveStatus').textContent='عکس حذف شد؛ برای ثبت نهایی ذخیره تغییرات را بزنید.';
+});
+
+removeItem.addEventListener('click',()=>{
+if(!confirm('این مورد حذف شود؟'))return;
+const list=getList(type);
+list.splice(index,1);
+setList(type,list);
+renderEditor(type);
+});
+
+return card;
+}
+
+function renderEditor(type){
+const container=$(`#${type}Editor`);
+const list=getList(type);
+container.replaceChildren();
+
+if(!list.length){
+const note=document.createElement('p');
+note.className='empty-note';
+note.textContent='هنوز موردی اضافه نشده است.';
+container.appendChild(note);
+}
+
+list.forEach((item,index)=>{
+container.appendChild(makeEditorItem(type,item,index));
+});
+
+const add=document.createElement('button');
+add.type='button';
+add.className='btn primary add-button';
+add.textContent=type==='projects'?'افزودن پروژه جدید':'افزودن خدمت جدید';
+
+add.addEventListener('click',()=>{
+const current=getList(type);
+current.push({title:'',description:'',image:''});
+setList(type,current);
+renderEditor(type);
+});
+
+container.appendChild(add);
+}
+
+/* دریافت اطلاعات */
+async function loadData(){
+$('#saveStatus').textContent='در حال دریافت اطلاعات...';
+
+try{
+data=await api('/api/admin/content');
+
+textKeys.forEach(key=>{
+const el=$(`[data-key="${key}"]`);
+if(el)el.value=data[key]??'';
+});
+
+const logoPreview=$('#logoPreview');
+if(logoPreview){
+if(data.logoDataUrl){
+logoPreview.src=data.logoDataUrl;
+logoPreview.classList.remove('hidden');
+}else{
+logoPreview.removeAttribute('src');
+logoPreview.classList.add('hidden');
+}
+}
+
+const ceoPreview=$('#ceoPreview');
+if(ceoPreview){
+if(data.ceoImageDataUrl){
+ceoPreview.src=data.ceoImageDataUrl;
+ceoPreview.classList.remove('hidden');
+}else{
+ceoPreview.removeAttribute('src');
+ceoPreview.classList.add('hidden');
+}
+}
+
+data.services=Array.isArray(data.services)?data.services:[];
+data.projects=Array.isArray(data.projects)?data.projects:[];
+
+renderEditor('services');
+renderEditor('projects');
+
+$('#saveStatus').textContent='اطلاعات با موفقیت دریافت شد.';
+}catch(err){
+$('#saveStatus').textContent=err.message;
+}
+}
+
+/* بارگذاری لوگو و عکس مدیرعامل */
+function handleSingleImage(inputId,key,previewId,maxSize){
+const input=$(inputId);
+if(!input)return;
+
+input.addEventListener('change',async()=>{
+const file=input.files&&input.files[0];
+if(!file)return;
+
+try{
+const result=await compressImage(file);
+
+if(result.length>maxSize){
+throw Error('حجم تصویر بیشتر از حد مجاز است.');
+}
+
+data[key]=result;
+
+const preview=$(previewId);
+if(preview){
+preview.src=result;
+preview.classList.remove('hidden');
+}
+
+$('#saveStatus').textContent='تصویر آماده ذخیره است؛ ذخیره تغییرات را بزنید.';
+}catch(err){
+alert(err.message);
+}finally{
+input.value='';
+}
+});
+}
+
+handleSingleImage('#logoFile','logoDataUrl','#logoPreview',700000);
+handleSingleImage('#ceoFile','ceoImageDataUrl','#ceoPreview',560000);
+
+/* حذف عکس مدیرعامل */
+const removeCeo=$('#removeCeoPhoto');
+if(removeCeo){
+removeCeo.addEventListener('click',()=>{
+data.ceoImageDataUrl='';
+const preview=$('#ceoPreview');
+if(preview){
+preview.removeAttribute('src');
+preview.classList.add('hidden');
+}
+$('#saveStatus').textContent='عکس مدیرعامل حذف شد؛ ذخیره تغییرات را بزنید.';
+});
+}
+
+/* ذخیره اطلاعات */
+$('#saveBtn').addEventListener('click',async()=>{
+const btn=$('#saveBtn');
+btn.disabled=true;
+$('#saveStatus').textContent='در حال ذخیره اطلاعات...';
+
+try{
+const output={...data};
+
+textKeys.forEach(key=>{
+const el=$(`[data-key="${key}"]`);
+if(el)output[key]=el.value;
+});
+
+output.services=getList('services');
+output.projects=getList('projects');
+
+const result=await api('/api/admin/content',{
+method:'PUT',
+body:JSON.stringify(output)
+});
+
+data=output;
+$('#saveStatus').textContent=result.savedAt
+?'تغییرات با موفقیت ذخیره شد.'
+:'ذخیره با موفقیت انجام شد.';
+
+alert('اطلاعات با موفقیت ذخیره شد.');
+}catch(err){
+$('#saveStatus').textContent=err.message;
+alert(err.message);
+}finally{
+btn.disabled=false;
+}
+});
+
+/* بارگذاری مجدد */
+$('#refreshBtn').addEventListener('click',()=>{
+if(confirm('تغییرات ذخیره‌نشده کنار گذاشته شوند و اطلاعات دوباره بارگذاری شوند؟')){
+loadData();
+}
+});
+
+/* خروج امن */
+$('#logoutBtn').addEventListener('click',async()=>{
+try{
+await api('/api/admin/logout',{method:'POST',body:'{}'});
+}catch(e){}
+location.reload();
+});
+
+/* جابه‌جایی بین بخش‌ها */
+document.querySelectorAll('[data-tab]').forEach(button=>{
+button.addEventListener('click',()=>{
+const name=button.dataset.tab;
+
+document.querySelectorAll('[data-tab]').forEach(x=>{
+x.classList.toggle('active',x===button);
+});
+
+document.querySelectorAll('.section').forEach(section=>{
+section.classList.toggle('active',section.id==='tab-'+name);
+});
+
+$('#pageTitle').textContent=button.textContent.trim();
+});
+});
+
+check();
+</script>
+
+</body>
+</html>
