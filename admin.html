@@ -1162,16 +1162,24 @@ function collectData() {
   return result;
 }
 
+/* Save all content */
+
 $('#saveBtn').addEventListener('click', async () => {
   if (state.saving) return;
 
   const payload = collectData();
   const body = JSON.stringify(payload);
 
-  if (body.length > 820000) {
+  // اندازه واقعی درخواست برحسب بایت
+  const bodySize = new TextEncoder().encode(body).length;
+
+  // سقف سمت پنل: ۲۰ مگابایت
+  const maxBodySize = 20 * 1024 * 1024;
+
+  if (bodySize > maxBodySize) {
     showNotice(
       '#mainNotice',
-      'حجم اطلاعات و تصاویر زیاد است. تعداد تصاویر را کم کن یا تصاویر کوچک‌تری انتخاب کن.',
+      'حجم مجموع اطلاعات و تصاویر بیشتر از حد مجاز است. لطفاً تعداد تصاویر را کم کن یا تصاویر کم‌حجم‌تری انتخاب کن.',
       'error'
     );
     return;
