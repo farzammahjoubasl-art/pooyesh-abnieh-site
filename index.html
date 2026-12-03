@@ -506,7 +506,12 @@
     }
     .service-card h3 { margin: 0 0 9px; font-size: 1.16rem; }
     .service-card p { color: #737d85; font-size: .87rem; margin: 0; }
-    .service-card .card-arrow { position: absolute; left: 27px; bottom: 25px; color: #bd914b; font-size: 1.25rem; }
+
+    /* حذف فلش از تمام کارت‌های خدمات، شامل کارت‌های پنل مدیریت */
+    .service-card .card-arrow {
+      display: none !important;
+    }
+
     .service-image {
       display: block;
       width: calc(100% + 60px);
