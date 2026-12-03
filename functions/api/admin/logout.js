@@ -2,21 +2,27 @@
 import {
   json,
   validOrigin,
-  clearSessionCookie
+  clearSessionCookie,
+  revokeSession
 } from "../../_shared.js";
 
-export async function onRequestPost({ request }) {
+export async function onRequestPost({ request, env }) {
   try {
-    // فقط درخواست معتبر از مبدأ خود سایت پذیرفته می‌شود.
+    // بررسی معتبر بودن مبدأ درخواست
     if (!validOrigin(request)) {
       return json(
         { error: "درخواست نامعتبر است." },
         403,
-        { "cache-control": "no-store, private" }
+        {
+          "cache-control": "no-store, private"
+        }
       );
     }
 
-    // پاک کردن کوکی نشست مدیر از مرورگر
+    // ابطال نشست مدیر در KV
+    await revokeSession(request, env);
+
+    // پاک کردن کوکی نشست از مرورگر
     return json(
       { ok: true },
       200,
@@ -25,11 +31,17 @@ export async function onRequestPost({ request }) {
         "cache-control": "no-store, private"
       }
     );
+
   } catch (error) {
+    // در صورت شکست ابطال نشست، خروج موفق اعلام نمی‌شود
     return json(
-      { error: "خروج از پنل مدیریت انجام نشد." },
-      500,
-      { "cache-control": "no-store, private" }
+      {
+        error: "ابطال نشست انجام نشد. لطفاً دوباره تلاش کنید."
+      },
+      503,
+      {
+        "cache-control": "no-store, private"
+      }
     );
   }
 }
