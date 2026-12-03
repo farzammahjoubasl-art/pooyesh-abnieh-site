@@ -6,110 +6,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101d2b">
 <title>پنل مدیریت | پویش ابنیه تبریز</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --navy:#101d2b;
-  --navy2:#172839;
-  --gold:#d9aa56;
-  --gold2:#f0cb83;
-  --paper:#f5f4f0;
-  --white:#fff;
-  --ink:#1d2935;
-  --muted:#75808b;
-  --line:#e4e6e8;
-  --red:#b64040;
-  --green:#287b55
+  --navy:#101d2b;--navy2:#172839;--gold:#d9aa56;
+  --gold2:#f0cb83;--paper:#f5f4f0;--white:#fff;
+  --ink:#1d2935;--muted:#75808b;--line:#e4e6e8;
+  --red:#b64040;--green:#287b55
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:Vazirmatn,Tahoma,sans-serif
-}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
-.topbar{
-  background:var(--navy);
-  color:#fff;
-  padding:18px 22px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap
-}
+.topbar{background:var(--navy);color:#fff;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px}
-.brand-mark{
-  width:42px;height:42px;
-  border:1px solid var(--gold);
-  border-radius:12px;
-  display:grid;place-items:center;
-  color:var(--gold);
-  font-weight:800;font-size:20px
-}
+.brand-mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:20px}
 .brand strong{display:block;font-size:16px}
-.brand small{
-  display:block;color:#c5cbd0;
-  font-size:11px;margin-top:3px
-}
+.brand small{display:block;color:#c5cbd0;font-size:11px;margin-top:3px}
 .top-actions{display:flex;gap:8px;align-items:center}
-.container{
-  width:min(1100px,calc(100% - 28px));
-  margin:26px auto 60px
-}
-.panel{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:22px;
-  margin-bottom:18px;
-  box-shadow:0 5px 22px #1728390a
-}
+.container{width:min(1100px,calc(100% - 28px));margin:26px auto 60px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 5px 22px #1728390a}
 h1,h2,h3,p{margin-top:0}
 h1{font-size:22px;margin-bottom:8px}
 h2{font-size:18px;margin-bottom:18px}
 h3{font-size:15px}
 .muted{color:var(--muted);font-size:13px;line-height:1.9}
-.field-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px
-}
-.field{
-  display:flex;
-  flex-direction:column;
-  gap:7px;
-  min-width:0
-}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
 .field.full{grid-column:1/-1}
 label{font-size:13px;font-weight:600;color:#34414d}
-input,textarea{
-  width:100%;
-  border:1px solid #dfe3e6;
-  border-radius:10px;
-  padding:11px 12px;
-  background:#fff;
-  color:var(--ink);
-  outline:none;
-  min-width:0
-}
-input:focus,textarea:focus{
-  border-color:var(--gold);
-  box-shadow:0 0 0 3px #d9aa5620
-}
+input,textarea{width:100%;border:1px solid #dfe3e6;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);outline:none;min-width:0}
+input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d9aa5620}
 textarea{min-height:100px;resize:vertical;line-height:1.9}
-.btn{
-  border:0;border-radius:10px;
-  padding:10px 16px;
-  font-weight:600;font-size:13px;
-  transition:.2s
-}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:600;font-size:13px;transition:.2s}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn-primary{background:var(--gold);color:var(--navy)}
 .btn-primary:hover{background:var(--gold2)}
@@ -120,125 +52,42 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
 .login-wrap{max-width:430px;margin:55px auto}
 .login-wrap .panel{padding:28px}
 .login-title{text-align:center;margin-bottom:22px}
-.login-title .brand-mark{
-  margin:0 auto 12px;
-  width:55px;height:55px
-}
-.notice{
-  padding:12px 14px;
-  border-radius:10px;
-  font-size:13px;
-  line-height:1.8;
-  margin:12px 0;
-  display:none
-}
+.login-title .brand-mark{margin:0 auto 12px;width:55px;height:55px}
+.notice{padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.8;margin:12px 0;display:none}
 .notice.show{display:block}
 .notice.error{background:#fff0f0;color:#a52e2e}
 .notice.success{background:#eaf7ef;color:#246b47}
 .notice.info{background:#eef4fa;color:#34546f}
-.tabs{
-  display:flex;gap:8px;
-  overflow-x:auto;
-  padding:3px 0 14px;
-  margin-bottom:15px
-}
-.tab{
-  border:1px solid var(--line);
-  background:#fff;color:#53606b;
-  padding:9px 15px;
-  border-radius:10px;
-  white-space:nowrap;font-size:13px
-}
-.tab.active{
-  background:var(--navy);
-  border-color:var(--navy);
-  color:#fff
-}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:3px 0 14px;margin-bottom:15px}
+.tab{border:1px solid var(--line);background:#fff;color:#53606b;padding:9px 15px;border-radius:10px;white-space:nowrap;font-size:13px}
+.tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
 .tab-content{display:none}
 .tab-content.active{display:block}
-.actions{
-  display:flex;gap:9px;
-  flex-wrap:wrap;margin-top:18px
-}
-.item-card{
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:15px;
-  margin-bottom:12px;
-  background:#fff
-}
-.item-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:12px
-}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.item-card{border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:12px;background:#fff}
+.item-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .item-head strong{font-size:14px}
-.item-fields{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px
-}
-.image-row{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  flex-wrap:wrap;
-  margin-top:12px
-}
-.preview{
-  width:100px;height:82px;
-  border:1px dashed #cbd1d6;
-  border-radius:10px;
-  object-fit:contain;
-  background:#f7f8f9
-}
+.item-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.image-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.preview{width:100px;height:82px;border:1px dashed #cbd1d6;border-radius:10px;object-fit:contain;background:#f7f8f9}
 .preview.wide{width:150px;height:100px}
-.file-label{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  background:#eef0f2;
-  color:#34414d;
-  border-radius:9px;
-  padding:9px 13px;
-  font-size:12px;
-  cursor:pointer
-}
+.file-label{display:inline-flex;align-items:center;gap:7px;background:#eef0f2;color:#34414d;border-radius:9px;padding:9px 13px;font-size:12px;cursor:pointer}
 .file-label input{display:none}
-.empty{
-  padding:18px;
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-  background:#f7f8f9;
-  border-radius:10px
-}
+.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px;background:#f7f8f9;border-radius:10px}
 .status{font-size:12px;color:#c8d1d8}
 .hidden{display:none!important}
-.footer-note{
-  text-align:center;
-  color:var(--muted);
-  font-size:11px;
-  margin-top:25px
-}
-.turnstile-wrap{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  min-height:65px;
-  overflow:hidden;
-  direction:ltr
-}
+.footer-note{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
+.turnstile-wrap{display:flex;justify-content:center;align-items:center;min-height:65px;overflow:hidden;direction:ltr}
+.story-preview{width:130px;height:180px;max-width:100%;border:1px solid var(--line);border-radius:12px;object-fit:contain;background:#101d2b}
+.story-card{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.story-info{flex:1;min-width:190px}
+.story-info .field{margin-bottom:10px}
+.story-help{background:#eef4fa;color:#34546f;border-radius:10px;padding:12px;font-size:12px;line-height:1.9;margin:12px 0}
 @media(max-width:650px){
   .field-grid,.item-fields{grid-template-columns:1fr}
   .panel{padding:16px}
   .topbar{padding:15px}
-  .container{
-    width:calc(100% - 20px);
-    margin-top:15px
-  }
+  .container{width:calc(100% - 20px);margin-top:15px}
   .login-wrap{margin:25px auto}
   .top-actions{width:100%}
   .top-actions .btn{flex:1}
@@ -247,7 +96,6 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
 </head>
 
 <body>
-
 <header class="topbar">
   <div class="brand">
     <div class="brand-mark">پ</div>
@@ -263,7 +111,6 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
 </header>
 
 <main class="container">
-
 <section id="loginSection" class="login-wrap hidden">
   <div class="panel">
     <div class="login-title">
@@ -271,27 +118,20 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
       <h1>ورود به مدیریت سایت</h1>
       <p class="muted">برای مدیریت محتوای وب‌سایت وارد شوید.</p>
     </div>
-
     <form id="loginForm">
       <div class="field">
         <label for="username">نام کاربری</label>
         <input id="username" name="username" autocomplete="username" required>
       </div>
-
       <div class="field" style="margin-top:14px">
         <label for="password">رمز عبور</label>
         <input id="password" name="password" type="password" autocomplete="current-password" required>
       </div>
-
       <div class="field" style="margin-top:16px">
         <label>تأیید هویت انسانی</label>
-        <div class="turnstile-wrap">
-          <div id="turnstileWidget"></div>
-        </div>
+        <div class="turnstile-wrap"><div id="turnstileWidget"></div></div>
       </div>
-
       <div id="loginNotice" class="notice" role="alert"></div>
-
       <div class="actions">
         <button class="btn btn-primary" id="loginBtn" type="submit" style="width:100%">ورود به پنل</button>
       </div>
@@ -300,19 +140,17 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
 </section>
 
 <section id="dashboard" class="hidden">
-
   <div class="panel">
     <h1>مدیریت وب‌سایت</h1>
     <p class="muted">اطلاعات را ویرایش کن و در پایان روی دکمه ذخیره تغییرات بزن.</p>
-
     <div id="mainNotice" class="notice"></div>
-
     <div class="tabs">
       <button class="tab active" data-tab="general" type="button">مشخصات و متن‌ها</button>
       <button class="tab" data-tab="services" type="button">خدمات</button>
       <button class="tab" data-tab="projects" type="button">پروژه‌ها</button>
       <button class="tab" data-tab="media" type="button">تصاویر و لوگو</button>
       <button class="tab" data-tab="ceo" type="button">مدیرعامل</button>
+      <button class="tab" data-tab="stories" type="button">استوری‌ها</button>
     </div>
   </div>
 
@@ -320,58 +158,26 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
     <div class="panel">
       <h2>مشخصات شرکت</h2>
       <div class="field-grid">
-        <div class="field">
-          <label for="companyTitle">عنوان شرکت</label>
-          <input id="companyTitle" data-field="companyTitle" placeholder="شرکت راه و ساختمانی">
-        </div>
-        <div class="field">
-          <label for="brandName">نام برند</label>
-          <input id="brandName" data-field="brandName" placeholder="پویش ابنیه تبریز">
-        </div>
-        <div class="field full">
-          <label for="slogan">شعار شرکت</label>
-          <input id="slogan" data-field="slogan" placeholder="مهندسی . ساخت . توسعه">
-        </div>
-        <div class="field">
-          <label for="phone">شماره تماس</label>
-          <input id="phone" data-field="phone" inputmode="tel">
-        </div>
-        <div class="field">
-          <label for="email">ایمیل</label>
-          <input id="email" data-field="email" type="email" dir="ltr">
-        </div>
-        <div class="field full">
-          <label for="address">نشانی</label>
-          <input id="address" data-field="address">
-        </div>
+        <div class="field"><label for="companyTitle">عنوان شرکت</label><input id="companyTitle" data-field="companyTitle" placeholder="شرکت راه و ساختمانی"></div>
+        <div class="field"><label for="brandName">نام برند</label><input id="brandName" data-field="brandName" placeholder="پویش ابنیه تبریز"></div>
+        <div class="field full"><label for="slogan">شعار شرکت</label><input id="slogan" data-field="slogan" placeholder="مهندسی . ساخت . توسعه"></div>
+        <div class="field"><label for="phone">شماره تماس</label><input id="phone" data-field="phone" inputmode="tel"></div>
+        <div class="field"><label for="email">ایمیل</label><input id="email" data-field="email" type="email" dir="ltr"></div>
+        <div class="field full"><label for="address">نشانی</label><input id="address" data-field="address"></div>
       </div>
     </div>
-
     <div class="panel">
       <h2>بخش اصلی صفحه اول</h2>
       <div class="field-grid">
-        <div class="field full">
-          <label for="heroTitle">عنوان اصلی</label>
-          <input id="heroTitle" data-field="heroTitle">
-        </div>
-        <div class="field full">
-          <label for="heroDescription">توضیحات صفحه اول</label>
-          <textarea id="heroDescription" data-field="heroDescription"></textarea>
-        </div>
+        <div class="field full"><label for="heroTitle">عنوان اصلی</label><input id="heroTitle" data-field="heroTitle"></div>
+        <div class="field full"><label for="heroDescription">توضیحات صفحه اول</label><textarea id="heroDescription" data-field="heroDescription"></textarea></div>
       </div>
     </div>
-
     <div class="panel">
       <h2>درباره شرکت</h2>
       <div class="field-grid">
-        <div class="field full">
-          <label for="aboutTitle">عنوان درباره ما</label>
-          <input id="aboutTitle" data-field="aboutTitle">
-        </div>
-        <div class="field full">
-          <label for="aboutText">متن درباره ما</label>
-          <textarea id="aboutText" data-field="aboutText"></textarea>
-        </div>
+        <div class="field full"><label for="aboutTitle">عنوان درباره ما</label><input id="aboutTitle" data-field="aboutTitle"></div>
+        <div class="field full"><label for="aboutText">متن درباره ما</label><textarea id="aboutText" data-field="aboutText"></textarea></div>
       </div>
     </div>
   </section>
@@ -381,9 +187,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
       <h2>مدیریت خدمات</h2>
       <p class="muted">برای هر خدمت عنوان، توضیحات و تصویر انتخاب کن. تصاویر پیش از ذخیره فشرده می‌شوند.</p>
       <div id="servicesList"></div>
-      <div class="actions">
-        <button class="btn btn-dark" id="addServiceBtn" type="button">+ افزودن خدمت جدید</button>
-      </div>
+      <div class="actions"><button class="btn btn-dark" id="addServiceBtn" type="button">+ افزودن خدمت جدید</button></div>
     </div>
   </section>
 
@@ -392,9 +196,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
       <h2>مدیریت پروژه‌ها</h2>
       <p class="muted">برای هر پروژه عنوان، توضیحات و تصویر وارد کن. تصاویر پیش از ذخیره فشرده می‌شوند.</p>
       <div id="projectsList"></div>
-      <div class="actions">
-        <button class="btn btn-dark" id="addProjectBtn" type="button">+ افزودن پروژه جدید</button>
-      </div>
+      <div class="actions"><button class="btn btn-dark" id="addProjectBtn" type="button">+ افزودن پروژه جدید</button></div>
     </div>
   </section>
 
@@ -404,9 +206,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
       <p class="muted">تصویر لوگو را انتخاب کن. تصویر در سایت اصلی و پایین صفحه جایگزین می‌شود.</p>
       <div class="image-row">
         <img id="logoPreview" class="preview" alt="پیش‌نمایش لوگو">
-        <label class="file-label">انتخاب لوگو
-          <input id="logoFile" type="file" accept="image/jpeg,image/png,image/webp">
-        </label>
+        <label class="file-label">انتخاب لوگو<input id="logoFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
         <button class="btn btn-danger btn-small" id="removeLogoBtn" type="button">حذف لوگو</button>
       </div>
     </div>
@@ -416,25 +216,28 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
     <div class="panel">
       <h2>معرفی مدیرعامل</h2>
       <div class="field-grid">
-        <div class="field">
-          <label for="ceoName">نام مدیرعامل</label>
-          <input id="ceoName" data-field="ceoName">
-        </div>
-        <div class="field">
-          <label for="ceoRole">سمت</label>
-          <input id="ceoRole" data-field="ceoRole" placeholder="مدیرعامل شرکت پویش ابنیه تبریز">
-        </div>
-        <div class="field full">
-          <label for="ceoMessage">متن معرفی</label>
-          <textarea id="ceoMessage" data-field="ceoMessage"></textarea>
-        </div>
+        <div class="field"><label for="ceoName">نام مدیرعامل</label><input id="ceoName" data-field="ceoName"></div>
+        <div class="field"><label for="ceoRole">سمت</label><input id="ceoRole" data-field="ceoRole" placeholder="مدیرعامل شرکت پویش ابنیه تبریز"></div>
+        <div class="field full"><label for="ceoMessage">متن معرفی</label><textarea id="ceoMessage" data-field="ceoMessage"></textarea></div>
       </div>
       <div class="image-row">
         <img id="ceoPreview" class="preview wide" alt="پیش‌نمایش تصویر مدیرعامل">
-        <label class="file-label">انتخاب تصویر مدیرعامل
-          <input id="ceoFile" type="file" accept="image/jpeg,image/png,image/webp">
-        </label>
+        <label class="file-label">انتخاب تصویر مدیرعامل<input id="ceoFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
         <button class="btn btn-danger btn-small" id="removeCeoBtn" type="button">حذف تصویر</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab-content" id="tab-stories">
+    <div class="panel">
+      <h2>مدیریت استوری‌ها</h2>
+      <p class="muted">استوری‌ها در صفحه اصلی سایت نمایش داده می‌شوند و تا زمانی که حذف یا جایگزین نکنی باقی می‌مانند.</p>
+      <div class="story-help">
+        حداکثر ۸ استوری قابل ثبت است. عکس‌ها به‌صورت خودکار فشرده می‌شوند. برای ویدئو در این نسخه، فقط MP4 یا WebM با حجم حداکثر ۱ مگابایت انتخاب کن. به دلیل محدودیت فضای ذخیره‌سازی رایگان، فعلاً ویدئوهای حجیم پشتیبانی نمی‌شوند.
+      </div>
+      <div id="storiesList"></div>
+      <div class="actions">
+        <button class="btn btn-dark" id="addStoryBtn" type="button">+ افزودن استوری</button>
       </div>
     </div>
   </section>
@@ -444,11 +247,8 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
       <button class="btn btn-primary" id="saveBtn" type="button">ذخیره همه تغییرات</button>
       <button class="btn btn-light" id="reloadBtn" type="button">بارگذاری دوباره اطلاعات</button>
     </div>
-    <p class="muted" style="margin:12px 0 0">
-      پس از ذخیره موفق، تغییرات در فضای ذخیره‌سازی سایت ثبت می‌شوند.
-    </p>
+    <p class="muted" style="margin:12px 0 0">پس از ذخیره موفق، تغییرات در فضای ذخیره‌سازی سایت ثبت می‌شوند.</p>
   </div>
-
 </section>
 
 <p class="footer-note">پویش ابنیه تبریز | سامانه مدیریت محتوای وب‌سایت</p>
@@ -459,791 +259,683 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
 'use strict';
 
 const API = {
-  session: '/api/admin/session',
-  login: '/api/admin/login',
-  logout: '/api/admin/logout',
-  content: '/api/admin/content'
+  session:'/api/admin/session',
+  login:'/api/admin/login',
+  logout:'/api/admin/logout',
+  content:'/api/admin/content'
 };
 
 const TURNSTILE_SITE_KEY = '0x4AAAAAAGbhibHJKRVZattD';
-
-const $ = (selector, root=document) => root.querySelector(selector);
-const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
+const $ = (selector,root=document) => root.querySelector(selector);
+const $$ = (selector,root=document) => [...root.querySelectorAll(selector)];
 
 const state = {
-  data: {},
-  services: [],
-  projects: [],
-  logoDataUrl: '',
-  ceoImageDataUrl: '',
-  saving: false
+  data:{},
+  services:[],
+  projects:[],
+  stories:[],
+  logoDataUrl:'',
+  ceoImageDataUrl:'',
+  saving:false
 };
 
 let turnstileWidgetId = null;
 
 const defaults = {
-  companyTitle: 'شرکت راه و ساختمانی',
-  brandName: 'پویش ابنیه تبریز',
-  slogan: 'مهندسی . ساخت . توسعه',
-  heroTitle: 'ساختن آینده، با مهندسی امروز.',
-  heroDescription: '',
-  aboutTitle: 'هر پروژه، امضای مهندسی ماست.',
-  aboutText: '',
-  phone: '',
-  email: '',
-  address: 'تبریز و مناطق اطراف',
-  ceoName: '',
-  ceoRole: 'مدیرعامل شرکت پویش ابنیه تبریز',
-  ceoMessage: '',
-  services: [],
-  projects: [],
-  logoDataUrl: '',
-  ceoImageDataUrl: ''
+  companyTitle:'شرکت راه و ساختمانی',
+  brandName:'پویش ابنیه تبریز',
+  slogan:'مهندسی . ساخت . توسعه',
+  heroTitle:'ساختن آینده، با مهندسی امروز.',
+  heroDescription:'',
+  aboutTitle:'هر پروژه، امضای مهندسی ماست.',
+  aboutText:'',
+  phone:'',
+  email:'',
+  address:'تبریز و مناطق اطراف',
+  ceoName:'',
+  ceoRole:'مدیرعامل شرکت پویش ابنیه تبریز',
+  ceoMessage:'',
+  services:[],
+  projects:[],
+  stories:[],
+  logoDataUrl:'',
+  ceoImageDataUrl:''
 };
 
-function showNotice(target, message, type='info') {
-  const el = typeof target === 'string' ? $(target) : target;
-  if (!el) return;
-  el.textContent = message;
-  el.className = 'notice show ' + type;
+function showNotice(target,message,type='info'){
+  const el=typeof target==='string'?$(target):target;
+  if(!el)return;
+  el.textContent=message;
+  el.className='notice show '+type;
+}
+function clearNotice(target){
+  const el=typeof target==='string'?$(target):target;
+  if(!el)return;
+  el.textContent='';
+  el.className='notice';
 }
 
-function clearNotice(target) {
-  const el = typeof target === 'string' ? $(target) : target;
-  if (!el) return;
-  el.textContent = '';
-  el.className = 'notice';
-}
-
-async function request(url, options={}) {
-  const response = await fetch(url, {
-    credentials: 'same-origin',
-    cache: 'no-store',
+async function request(url,options={}){
+  const response=await fetch(url,{
+    credentials:'same-origin',
+    cache:'no-store',
     ...options,
-    headers: {
-      ...(options.body ? {'Content-Type':'application/json'} : {}),
-      ...(options.headers || {})
+    headers:{
+      ...(options.body?{'Content-Type':'application/json'}:{}),
+      ...(options.headers||{})
     }
   });
-
-  const text = await response.text();
-  let result = {};
-
-  try {
-    result = text ? JSON.parse(text) : {};
-  } catch {
-    result = {message:text};
+  const text=await response.text();
+  let result={};
+  try{result=text?JSON.parse(text):{};}
+  catch{result={message:text};}
+  if(!response.ok){
+    throw new Error(result.error||result.message||'ارتباط با سرور ناموفق بود. ('+response.status+')');
   }
-
-  if (!response.ok) {
-    throw new Error(
-      result.error ||
-      result.message ||
-      'ارتباط با سرور ناموفق بود. (' + response.status + ')'
-    );
-  }
-
   return result;
 }
 
-/* Cloudflare Turnstile */
+/* Turnstile */
 
-function renderTurnstile() {
-  const container = $('#turnstileWidget');
+function renderTurnstile(){
+  const container=$('#turnstileWidget');
+  if(!container||!window.turnstile||turnstileWidgetId!==null||
+    $('#loginSection').classList.contains('hidden'))return;
 
-  if (
-    !container ||
-    !window.turnstile ||
-    turnstileWidgetId !== null ||
-    $('#loginSection').classList.contains('hidden')
-  ) {
-    return;
-  }
-
-  try {
-    turnstileWidgetId = window.turnstile.render(container, {
-      sitekey: TURNSTILE_SITE_KEY,
-      theme: 'light',
-      action: 'admin_login',
-      callback: function() {
-        clearNotice('#loginNotice');
+  try{
+    turnstileWidgetId=window.turnstile.render(container,{
+      sitekey:TURNSTILE_SITE_KEY,
+      theme:'light',
+      action:'admin_login',
+      callback:()=>clearNotice('#loginNotice'),
+      'expired-callback':()=>{
+        showNotice('#loginNotice','تأیید امنیتی منقضی شد. لطفاً دوباره تأیید کنید.','error');
       },
-      'expired-callback': function() {
-        showNotice(
-          '#loginNotice',
-          'تأیید امنیتی منقضی شد. لطفاً دوباره تأیید کنید.',
-          'error'
-        );
-      },
-      'error-callback': function() {
-        showNotice(
-          '#loginNotice',
-          'بارگذاری تأیید امنیتی ناموفق بود. صفحه را دوباره بارگذاری کنید.',
-          'error'
-        );
+      'error-callback':()=>{
+        showNotice('#loginNotice','بارگذاری تأیید امنیتی ناموفق بود. صفحه را دوباره بارگذاری کنید.','error');
       }
     });
-  } catch (error) {
-    showNotice(
-      '#loginNotice',
-      'بارگذاری کپچا ناموفق بود. صفحه را دوباره بارگذاری کنید.',
-      'error'
-    );
+  }catch(error){
+    showNotice('#loginNotice','بارگذاری کپچا ناموفق بود. صفحه را دوباره بارگذاری کنید.','error');
   }
 }
 
-window.onTurnstileLoad = function() {
-  renderTurnstile();
-};
+window.onTurnstileLoad=renderTurnstile;
 
-function resetTurnstile() {
-  if (window.turnstile && turnstileWidgetId !== null) {
-    try {
-      window.turnstile.reset(turnstileWidgetId);
-    } catch (error) {
-      turnstileWidgetId = null;
+function resetTurnstile(){
+  if(window.turnstile&&turnstileWidgetId!==null){
+    try{window.turnstile.reset(turnstileWidgetId);}
+    catch(error){
+      turnstileWidgetId=null;
       $('#turnstileWidget').replaceChildren();
       renderTurnstile();
     }
   }
 }
 
-function showLogin() {
+function showLogin(){
   $('#loginSection').classList.remove('hidden');
   $('#dashboard').classList.add('hidden');
   $('#logoutBtn').classList.add('hidden');
-  $('#loginStatus').textContent = 'وارد نشده‌اید';
-
+  $('#loginStatus').textContent='وارد نشده‌اید';
   renderTurnstile();
 }
 
-function showDashboard() {
+function showDashboard(){
   $('#loginSection').classList.add('hidden');
   $('#dashboard').classList.remove('hidden');
   $('#logoutBtn').classList.remove('hidden');
-  $('#loginStatus').textContent = 'مدیر وارد شده است';
+  $('#loginStatus').textContent='مدیر وارد شده است';
 }
 
-async function checkSession() {
-  try {
-    const result = await request(API.session);
-
-    const authenticated =
-      result.authenticated === true ||
-      result.loggedIn === true ||
-      result.isAdmin === true ||
-      result.ok === true;
-
-    if (authenticated) {
+async function checkSession(){
+  try{
+    const result=await request(API.session);
+    const authenticated=result.authenticated===true||
+      result.loggedIn===true||result.isAdmin===true||result.ok===true;
+    if(authenticated){
       showDashboard();
       await loadContent();
-    } else {
-      showLogin();
-    }
-  } catch {
-    showLogin();
-  }
+    }else showLogin();
+  }catch{showLogin();}
 }
 
 /* Login */
 
-$('#loginForm').addEventListener('submit', async event => {
+$('#loginForm').addEventListener('submit',async event=>{
   event.preventDefault();
   clearNotice('#loginNotice');
+  const button=$('#loginBtn');
+  button.disabled=true;
+  button.textContent='در حال ورود...';
 
-  const button = $('#loginBtn');
-  button.disabled = true;
-  button.textContent = 'در حال ورود...';
-
-  try {
-    const username = $('#username').value.trim();
-    const password = $('#password').value;
-
-    if (!window.turnstile || turnstileWidgetId === null) {
+  try{
+    const username=$('#username').value.trim();
+    const password=$('#password').value;
+    if(!window.turnstile||turnstileWidgetId===null){
       throw new Error('کپچا هنوز بارگذاری نشده است. چند لحظه صبر کنید.');
     }
+    const turnstileToken=window.turnstile.getResponse(turnstileWidgetId);
+    if(!turnstileToken)throw new Error('لطفاً تأیید کنید که ربات نیستید.');
 
-    const turnstileToken = window.turnstile.getResponse(turnstileWidgetId);
-
-    if (!turnstileToken) {
-      throw new Error('لطفاً تأیید کنید که ربات نیستید.');
-    }
-
-    const result = await request(API.login, {
-      method: 'POST',
-      body: JSON.stringify({
-        username,
-        password,
-        turnstileToken
-      })
+    const result=await request(API.login,{
+      method:'POST',
+      body:JSON.stringify({username,password,turnstileToken})
     });
-
-    if (result.ok === false || result.authenticated === false) {
-      throw new Error(result.error || 'نام کاربری یا رمز عبور صحیح نیست.');
+    if(result.ok===false||result.authenticated===false){
+      throw new Error(result.error||'نام کاربری یا رمز عبور صحیح نیست.');
     }
-
-    $('#password').value = '';
+    $('#password').value='';
     showDashboard();
     await loadContent();
-
-  } catch (error) {
-    showNotice(
-      '#loginNotice',
-      error.message || 'ورود انجام نشد.',
-      'error'
-    );
-
+  }catch(error){
+    showNotice('#loginNotice',error.message||'ورود انجام نشد.','error');
     resetTurnstile();
-
-  } finally {
-    button.disabled = false;
-    button.textContent = 'ورود به پنل';
+  }finally{
+    button.disabled=false;
+    button.textContent='ورود به پنل';
   }
 });
 
-$('#logoutBtn').addEventListener('click', async () => {
-  try {
-    await request(API.logout, {method:'POST'});
-  } catch (error) {
-    showNotice('#mainNotice', error.message, 'error');
-  }
-
+$('#logoutBtn').addEventListener('click',async()=>{
+  try{await request(API.logout,{method:'POST'});}
+  catch(error){showNotice('#mainNotice',error.message,'error');}
   showLogin();
   resetTurnstile();
 });
 
 /* Tabs */
 
-$$('.tab').forEach(button => {
-  button.addEventListener('click', () => {
-    $$('.tab').forEach(item => {
-      item.classList.toggle('active', item === button);
-    });
-
-    $$('.tab-content').forEach(item => {
-      item.classList.toggle(
-        'active',
-        item.id === 'tab-' + button.dataset.tab
-      );
+$$('.tab').forEach(button=>{
+  button.addEventListener('click',()=>{
+    $$('.tab').forEach(item=>item.classList.toggle('active',item===button));
+    $$('.tab-content').forEach(item=>{
+      item.classList.toggle('active',item.id==='tab-'+button.dataset.tab);
     });
   });
 });
 
-function fillFields(data) {
-  $$('[data-field]').forEach(input => {
-    const key = input.dataset.field;
-    input.value = data[key] == null ? '' : data[key];
+function fillFields(data){
+  $$('[data-field]').forEach(input=>{
+    const key=input.dataset.field;
+    input.value=data[key]==null?'':data[key];
   });
 }
 
-function updatePreviews() {
-  $('#logoPreview').src = state.logoDataUrl || '';
-  $('#ceoPreview').src = state.ceoImageDataUrl || '';
+function updatePreviews(){
+  $('#logoPreview').src=state.logoDataUrl||'';
+  $('#ceoPreview').src=state.ceoImageDataUrl||'';
 }
 
-async function loadContent() {
+async function loadContent(){
   clearNotice('#mainNotice');
-  $('#saveBtn').disabled = true;
-  $('#saveBtn').textContent = 'در حال دریافت اطلاعات...';
+  $('#saveBtn').disabled=true;
+  $('#saveBtn').textContent='در حال دریافت اطلاعات...';
 
-  try {
-    const data = await request(API.content);
-    state.data = {...defaults, ...(data || {})};
+  try{
+    const data=await request(API.content);
+    state.data={...defaults,...(data||{})};
 
-    state.services = Array.isArray(state.data.services)
-      ? state.data.services.map(item => ({
-          ...item,
-          image: item.image || ''
-        }))
-      : [];
+    state.services=Array.isArray(state.data.services)
+      ?state.data.services.map(item=>({...item,image:item.image||''})):[];
+    state.projects=Array.isArray(state.data.projects)
+      ?state.data.projects.map(item=>({...item,image:item.image||''})):[];
+    state.stories=Array.isArray(state.data.stories)
+      ?state.data.stories.map(item=>({...item})):[];
 
-    state.projects = Array.isArray(state.data.projects)
-      ? state.data.projects.map(item => ({
-          ...item,
-          image: item.image || ''
-        }))
-      : [];
-
-    state.logoDataUrl = state.data.logoDataUrl || '';
-    state.ceoImageDataUrl = state.data.ceoImageDataUrl || '';
+    state.logoDataUrl=state.data.logoDataUrl||'';
+    state.ceoImageDataUrl=state.data.ceoImageDataUrl||'';
 
     fillFields(state.data);
     renderServices();
     renderProjects();
+    renderStories();
     updatePreviews();
 
-    showNotice(
-      '#mainNotice',
-      'اطلاعات سایت با موفقیت بارگذاری شد.',
-      'success'
-    );
-
-  } catch (error) {
-    showNotice(
-      '#mainNotice',
-      error.message || 'دریافت اطلاعات ناموفق بود.',
-      'error'
-    );
-
-  } finally {
-    $('#saveBtn').disabled = false;
-    $('#saveBtn').textContent = 'ذخیره همه تغییرات';
+    showNotice('#mainNotice','اطلاعات سایت با موفقیت بارگذاری شد.','success');
+  }catch(error){
+    showNotice('#mainNotice',error.message||'دریافت اطلاعات ناموفق بود.','error');
+  }finally{
+    $('#saveBtn').disabled=false;
+    $('#saveBtn').textContent='ذخیره همه تغییرات';
   }
 }
 
-function makeField(labelText, value, onInput, multiline=false) {
-  const wrapper = document.createElement('div');
-  wrapper.className = 'field';
-
-  const label = document.createElement('label');
-  label.textContent = labelText;
-
-  const input = document.createElement(
-    multiline ? 'textarea' : 'input'
-  );
-
-  input.value = value || '';
-  input.addEventListener('input', () => onInput(input.value));
-
-  wrapper.append(label, input);
+function makeField(labelText,value,onInput,multiline=false){
+  const wrapper=document.createElement('div');
+  wrapper.className='field';
+  const label=document.createElement('label');
+  label.textContent=labelText;
+  const input=document.createElement(multiline?'textarea':'input');
+  input.value=value||'';
+  input.addEventListener('input',()=>onInput(input.value));
+  wrapper.append(label,input);
   return wrapper;
 }
 
-function createImageControls(item, labelText, altText, onChange, onRemove) {
-  const imageRow = document.createElement('div');
-  imageRow.className = 'image-row';
+function createImageControls(item,labelText,altText,onChange,onRemove){
+  const imageRow=document.createElement('div');
+  imageRow.className='image-row';
+  const preview=document.createElement('img');
+  preview.className='preview wide';
+  preview.alt=altText;
+  preview.src=item.image||'';
 
-  const preview = document.createElement('img');
-  preview.className = 'preview wide';
-  preview.alt = altText;
-  preview.src = item.image || '';
+  const label=document.createElement('label');
+  label.className='file-label';
+  label.append(document.createTextNode(labelText+' '));
+  const file=document.createElement('input');
+  file.type='file';
+  file.accept='image/jpeg,image/png,image/webp';
 
-  const label = document.createElement('label');
-  label.className = 'file-label';
-  label.append(document.createTextNode(labelText + ' '));
-
-  const file = document.createElement('input');
-  file.type = 'file';
-  file.accept = 'image/jpeg,image/png,image/webp';
-
-  file.addEventListener('change', async () => {
-    const selected = file.files && file.files[0];
-    if (!selected) return;
-
-    try {
-      preview.style.opacity = '.5';
-      const image = await compressImage(selected);
+  file.addEventListener('change',async()=>{
+    const selected=file.files&&file.files[0];
+    if(!selected)return;
+    try{
+      preview.style.opacity='.5';
+      const image=await compressImage(selected);
       onChange(image);
-      preview.src = image;
-
-      showNotice(
-        '#mainNotice',
-        'تصویر انتخاب شد. برای ثبت نهایی، ذخیره تغییرات را بزن.',
-        'success'
-      );
-    } catch (error) {
-      showNotice('#mainNotice', error.message, 'error');
-    } finally {
-      preview.style.opacity = '1';
-      file.value = '';
-    }
+      preview.src=image;
+      showNotice('#mainNotice','تصویر انتخاب شد. برای ثبت نهایی، ذخیره تغییرات را بزن.','success');
+    }catch(error){showNotice('#mainNotice',error.message,'error');}
+    finally{preview.style.opacity='1';file.value='';}
   });
-
   label.append(file);
 
-  const removeButton = document.createElement('button');
-  removeButton.type = 'button';
-  removeButton.className = 'btn btn-light btn-small';
-  removeButton.textContent = 'حذف تصویر';
-
-  removeButton.addEventListener('click', () => {
+  const removeButton=document.createElement('button');
+  removeButton.type='button';
+  removeButton.className='btn btn-light btn-small';
+  removeButton.textContent='حذف تصویر';
+  removeButton.addEventListener('click',()=>{
     onRemove();
     preview.removeAttribute('src');
-
-    showNotice(
-      '#mainNotice',
-      'تصویر حذف شد. برای ثبت نهایی ذخیره تغییرات را بزن.',
-      'info'
-    );
+    showNotice('#mainNotice','تصویر حذف شد. برای ثبت نهایی ذخیره تغییرات را بزن.','info');
   });
-
-  imageRow.append(preview, label, removeButton);
+  imageRow.append(preview,label,removeButton);
   return imageRow;
 }
 
-function renderServices() {
-  const list = $('#servicesList');
-  list.replaceChildren();
+/* Services */
 
-  if (!state.services.length) {
-    const empty = document.createElement('div');
-    empty.className = 'empty';
-    empty.textContent =
-      'هنوز خدمتی ثبت نشده است. از دکمه افزودن خدمت جدید استفاده کن.';
+function renderServices(){
+  const list=$('#servicesList');
+  list.replaceChildren();
+  if(!state.services.length){
+    const empty=document.createElement('div');
+    empty.className='empty';
+    empty.textContent='هنوز خدمتی ثبت نشده است. از دکمه افزودن خدمت جدید استفاده کن.';
     list.append(empty);
     return;
   }
+  state.services.forEach((service,index)=>{
+    const card=document.createElement('div');
+    card.className='item-card';
+    const head=document.createElement('div');
+    head.className='item-head';
+    const title=document.createElement('strong');
+    title.textContent='خدمت شماره '+(index+1);
+    const remove=document.createElement('button');
+    remove.type='button';
+    remove.className='btn btn-danger btn-small';
+    remove.textContent='حذف خدمت';
+    remove.addEventListener('click',()=>{state.services.splice(index,1);renderServices();});
+    head.append(title,remove);
 
-  state.services.forEach((service, index) => {
-    const card = document.createElement('div');
-    card.className = 'item-card';
-
-    const head = document.createElement('div');
-    head.className = 'item-head';
-
-    const title = document.createElement('strong');
-    title.textContent = 'خدمت شماره ' + (index + 1);
-
-    const remove = document.createElement('button');
-    remove.type = 'button';
-    remove.className = 'btn btn-danger btn-small';
-    remove.textContent = 'حذف خدمت';
-
-    remove.addEventListener('click', () => {
-      state.services.splice(index, 1);
-      renderServices();
-    });
-
-    head.append(title, remove);
-
-    const fields = document.createElement('div');
-    fields.className = 'item-fields';
-
+    const fields=document.createElement('div');
+    fields.className='item-fields';
     fields.append(
-      makeField(
-        'عنوان خدمت',
-        service.title,
-        value => state.services[index].title = value
-      ),
-      makeField(
-        'توضیحات خدمت',
-        service.description,
-        value => state.services[index].description = value,
-        true
-      )
+      makeField('عنوان خدمت',service.title,value=>state.services[index].title=value),
+      makeField('توضیحات خدمت',service.description,value=>state.services[index].description=value,true)
     );
-
-    const imageRow = createImageControls(
-      service,
-      'انتخاب تصویر خدمت',
-      'تصویر خدمت',
-      image => state.services[index].image = image,
-      () => state.services[index].image = ''
-    );
-
-    card.append(head, fields, imageRow);
+    const imageRow=createImageControls(service,'انتخاب تصویر خدمت','تصویر خدمت',
+      image=>state.services[index].image=image,
+      ()=>state.services[index].image='');
+    card.append(head,fields,imageRow);
     list.append(card);
   });
 }
 
-function renderProjects() {
-  const list = $('#projectsList');
-  list.replaceChildren();
+/* Projects */
 
-  if (!state.projects.length) {
-    const empty = document.createElement('div');
-    empty.className = 'empty';
-    empty.textContent =
-      'هنوز پروژه‌ای ثبت نشده است. از دکمه افزودن پروژه جدید استفاده کن.';
+function renderProjects(){
+  const list=$('#projectsList');
+  list.replaceChildren();
+  if(!state.projects.length){
+    const empty=document.createElement('div');
+    empty.className='empty';
+    empty.textContent='هنوز پروژه‌ای ثبت نشده است. از دکمه افزودن پروژه جدید استفاده کن.';
     list.append(empty);
     return;
   }
+  state.projects.forEach((project,index)=>{
+    const card=document.createElement('div');
+    card.className='item-card';
+    const head=document.createElement('div');
+    head.className='item-head';
+    const title=document.createElement('strong');
+    title.textContent='پروژه شماره '+(index+1);
+    const remove=document.createElement('button');
+    remove.type='button';
+    remove.className='btn btn-danger btn-small';
+    remove.textContent='حذف پروژه';
+    remove.addEventListener('click',()=>{state.projects.splice(index,1);renderProjects();});
+    head.append(title,remove);
 
-  state.projects.forEach((project, index) => {
-    const card = document.createElement('div');
-    card.className = 'item-card';
-
-    const head = document.createElement('div');
-    head.className = 'item-head';
-
-    const title = document.createElement('strong');
-    title.textContent = 'پروژه شماره ' + (index + 1);
-
-    const remove = document.createElement('button');
-    remove.type = 'button';
-    remove.className = 'btn btn-danger btn-small';
-    remove.textContent = 'حذف پروژه';
-
-    remove.addEventListener('click', () => {
-      state.projects.splice(index, 1);
-      renderProjects();
-    });
-
-    head.append(title, remove);
-
-    const fields = document.createElement('div');
-    fields.className = 'item-fields';
-
+    const fields=document.createElement('div');
+    fields.className='item-fields';
     fields.append(
-      makeField(
-        'عنوان پروژه',
-        project.title,
-        value => state.projects[index].title = value
-      ),
-      makeField(
-        'توضیحات پروژه',
-        project.description,
-        value => state.projects[index].description = value,
-        true
-      )
+      makeField('عنوان پروژه',project.title,value=>state.projects[index].title=value),
+      makeField('توضیحات پروژه',project.description,value=>state.projects[index].description=value,true)
     );
-
-    const imageRow = createImageControls(
-      project,
-      'انتخاب تصویر پروژه',
-      'تصویر پروژه',
-      image => state.projects[index].image = image,
-      () => state.projects[index].image = ''
-    );
-
-    card.append(head, fields, imageRow);
+    const imageRow=createImageControls(project,'انتخاب تصویر پروژه','تصویر پروژه',
+      image=>state.projects[index].image=image,
+      ()=>state.projects[index].image='');
+    card.append(head,fields,imageRow);
     list.append(card);
   });
 }
 
-$('#addServiceBtn').addEventListener('click', () => {
-  state.services.push({
-    title:'',
-    description:'',
-    image:''
+/* Stories */
+
+function newStoryId(){
+  if(window.crypto&&typeof window.crypto.randomUUID==='function'){
+    return window.crypto.randomUUID().replace(/-/g,'');
+  }
+  return 'story_'+Date.now()+'_'+Math.random().toString(36).slice(2,10);
+}
+
+function renderStories(){
+  const list=$('#storiesList');
+  list.replaceChildren();
+
+  if(!state.stories.length){
+    const empty=document.createElement('div');
+    empty.className='empty';
+    empty.textContent='هنوز استوری‌ای اضافه نشده است.';
+    list.append(empty);
+    return;
+  }
+
+  state.stories.forEach((story,index)=>{
+    const card=document.createElement('div');
+    card.className='item-card';
+
+    const head=document.createElement('div');
+    head.className='item-head';
+    const heading=document.createElement('strong');
+    heading.textContent='استوری شماره '+(index+1);
+    const remove=document.createElement('button');
+    remove.type='button';
+    remove.className='btn btn-danger btn-small';
+    remove.textContent='حذف استوری';
+    remove.addEventListener('click',()=>{
+      if(!confirm('این استوری حذف شود؟'))return;
+      state.stories.splice(index,1);
+      renderStories();
+      showNotice('#mainNotice','استوری حذف شد؛ برای ثبت نهایی ذخیره تغییرات را بزن.','info');
+    });
+    head.append(heading,remove);
+
+    const content=document.createElement('div');
+    content.className='story-card';
+
+    let preview;
+    if(story.type==='video'){
+      preview=document.createElement('video');
+      preview.controls=true;
+      preview.playsInline=true;
+      preview.muted=true;
+    }else{
+      preview=document.createElement('img');
+      preview.alt='پیش‌نمایش استوری';
+    }
+    preview.className='story-preview';
+    if(story.dataUrl)preview.src=story.dataUrl;
+
+    const info=document.createElement('div');
+    info.className='story-info';
+
+    const titleField=makeField('عنوان استوری (اختیاری)',story.title||'',
+      value=>state.stories[index].title=value);
+    info.append(titleField);
+
+    const typeLabel=document.createElement('div');
+    typeLabel.className='muted';
+    typeLabel.textContent=story.type==='video'?'نوع فایل: ویدئو':'نوع فایل: تصویر';
+    info.append(typeLabel);
+
+    const fileLabel=document.createElement('label');
+    fileLabel.className='file-label';
+    fileLabel.append(document.createTextNode(story.dataUrl?'جایگزینی فایل':'انتخاب عکس یا ویدئو'));
+
+    const file=document.createElement('input');
+    file.type='file';
+    file.accept='image/jpeg,image/png,image/webp,video/mp4,video/webm';
+
+    file.addEventListener('change',async()=>{
+      const selected=file.files&&file.files[0];
+      if(!selected)return;
+      try{
+        let dataUrl='';
+        let type='';
+        if(selected.type.startsWith('image/')){
+          dataUrl=await compressImage(selected);
+          type='image';
+        }else if(['video/mp4','video/webm'].includes(selected.type)){
+          if(selected.size>1*1024*1024){
+            throw new Error('حجم ویدئو نباید بیشتر از ۱ مگابایت باشد.');
+          }
+          dataUrl=await readImage(selected);
+          type='video';
+          if(dataUrl.length>2*1024*1024){
+            throw new Error('حجم ویدئو پس از آماده‌سازی بیشتر از حد مجاز است.');
+          }
+        }else{
+          throw new Error('فقط عکس JPG، PNG، WebP یا ویدئوی MP4 و WebM مجاز است.');
+        }
+
+        state.stories[index].dataUrl=dataUrl;
+        state.stories[index].type=type;
+        renderStories();
+        showNotice('#mainNotice','فایل استوری انتخاب شد. برای ثبت نهایی ذخیره تغییرات را بزن.','success');
+      }catch(error){
+        showNotice('#mainNotice',error.message,'error');
+      }finally{
+        file.value='';
+      }
+    });
+
+    fileLabel.append(file);
+    info.append(fileLabel);
+    content.append(preview,info);
+    card.append(head,content);
+    list.append(card);
   });
+}
+
+$('#addServiceBtn').addEventListener('click',()=>{
+  state.services.push({title:'',description:'',image:''});
   renderServices();
 });
 
-$('#addProjectBtn').addEventListener('click', () => {
-  state.projects.push({
-    title:'',
-    description:'',
-    image:''
-  });
+$('#addProjectBtn').addEventListener('click',()=>{
+  state.projects.push({title:'',description:'',image:''});
   renderProjects();
 });
 
-function readImage(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = () => reject(
-      new Error('خواندن تصویر ناموفق بود.')
-    );
+$('#addStoryBtn').addEventListener('click',()=>{
+  if(state.stories.length>=8){
+    showNotice('#mainNotice','حداکثر ۸ استوری می‌توانی اضافه کنی.','error');
+    return;
+  }
+  state.stories.push({
+    id:newStoryId(),
+    title:'',
+    type:'image',
+    dataUrl:''
+  });
+  renderStories();
+});
+
+/* Image and file helpers */
+
+function readImage(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=()=>reject(new Error('خواندن فایل ناموفق بود.'));
     reader.readAsDataURL(file);
   });
 }
 
-async function compressImage(file) {
-  if (!file || !['image/jpeg','image/png','image/webp'].includes(file.type)) {
+async function compressImage(file){
+  if(!file||!['image/jpeg','image/png','image/webp'].includes(file.type)){
     throw new Error('فقط تصاویر JPG، PNG یا WebP مجاز هستند.');
   }
-
-  if (file.size > 12 * 1024 * 1024) {
+  if(file.size>12*1024*1024){
     throw new Error('حجم تصویر اولیه نباید بیشتر از ۱۲ مگابایت باشد.');
   }
 
-  const dataUrl = await readImage(file);
-  const image = new Image();
-
-  await new Promise((resolve, reject) => {
-    image.onload = resolve;
-    image.onerror = () => reject(
-      new Error('بازکردن تصویر ناموفق بود.')
-    );
-    image.src = dataUrl;
+  const dataUrl=await readImage(file);
+  const image=new Image();
+  await new Promise((resolve,reject)=>{
+    image.onload=resolve;
+    image.onerror=()=>reject(new Error('بازکردن تصویر ناموفق بود.'));
+    image.src=dataUrl;
   });
 
-  const maxSide = 1100;
-  const scale = Math.min(
-    1,
-    maxSide / Math.max(image.width, image.height)
-  );
+  const maxSide=1100;
+  const scale=Math.min(1,maxSide/Math.max(image.width,image.height));
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(image.width*scale));
+  canvas.height=Math.max(1,Math.round(image.height*scale));
+  const context=canvas.getContext('2d');
+  if(!context)throw new Error('پردازش تصویر در این مرورگر ممکن نیست.');
 
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.max(1, Math.round(image.width * scale));
-  canvas.height = Math.max(1, Math.round(image.height * scale));
+  context.fillStyle='#ffffff';
+  context.fillRect(0,0,canvas.width,canvas.height);
+  context.drawImage(image,0,0,canvas.width,canvas.height);
 
-  const context = canvas.getContext('2d');
-
-  if (!context) {
-    throw new Error('پردازش تصویر در این مرورگر ممکن نیست.');
+  let quality=.78;
+  let output=canvas.toDataURL('image/jpeg',quality);
+  while(output.length>150000&&quality>.42){
+    quality-=.08;
+    output=canvas.toDataURL('image/jpeg',quality);
   }
-
-  context.fillStyle = '#ffffff';
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  context.drawImage(image, 0, 0, canvas.width, canvas.height);
-
-  let quality = 0.78;
-  let output = canvas.toDataURL('image/jpeg', quality);
-
-  while (output.length > 150000 && quality > 0.42) {
-    quality -= 0.08;
-    output = canvas.toDataURL('image/jpeg', quality);
+  if(output.length>220000){
+    throw new Error('حجم تصویر پس از فشرده‌سازی هنوز زیاد است. تصویر کوچک‌تری انتخاب کن.');
   }
-
-  if (output.length > 220000) {
-    throw new Error(
-      'حجم تصویر پس از فشرده‌سازی هنوز زیاد است. تصویر کوچک‌تری انتخاب کن.'
-    );
-  }
-
   return output;
 }
 
-$('#logoFile').addEventListener('change', async event => {
-  const file = event.target.files && event.target.files[0];
-  if (!file) return;
+/* Logo and CEO image */
 
-  try {
-    state.logoDataUrl = await compressImage(file);
+$('#logoFile').addEventListener('change',async event=>{
+  const file=event.target.files&&event.target.files[0];
+  if(!file)return;
+  try{
+    state.logoDataUrl=await compressImage(file);
     updatePreviews();
-
-    showNotice(
-      '#mainNotice',
-      'لوگو انتخاب شد. برای ثبت نهایی، ذخیره تغییرات را بزن.',
-      'success'
-    );
-  } catch (error) {
-    showNotice('#mainNotice', error.message, 'error');
-  } finally {
-    event.target.value = '';
-  }
+    showNotice('#mainNotice','لوگو انتخاب شد. برای ثبت نهایی، ذخیره تغییرات را بزن.','success');
+  }catch(error){showNotice('#mainNotice',error.message,'error');}
+  finally{event.target.value='';}
 });
 
-$('#ceoFile').addEventListener('change', async event => {
-  const file = event.target.files && event.target.files[0];
-  if (!file) return;
-
-  try {
-    state.ceoImageDataUrl = await compressImage(file);
+$('#ceoFile').addEventListener('change',async event=>{
+  const file=event.target.files&&event.target.files[0];
+  if(!file)return;
+  try{
+    state.ceoImageDataUrl=await compressImage(file);
     updatePreviews();
-
-    showNotice(
-      '#mainNotice',
-      'تصویر مدیرعامل انتخاب شد. برای ثبت نهایی، ذخیره تغییرات را بزن.',
-      'success'
-    );
-  } catch (error) {
-    showNotice('#mainNotice', error.message, 'error');
-  } finally {
-    event.target.value = '';
-  }
+    showNotice('#mainNotice','تصویر مدیرعامل انتخاب شد. برای ثبت نهایی، ذخیره تغییرات را بزن.','success');
+  }catch(error){showNotice('#mainNotice',error.message,'error');}
+  finally{event.target.value='';}
 });
 
-$('#removeLogoBtn').addEventListener('click', () => {
-  state.logoDataUrl = '';
+$('#removeLogoBtn').addEventListener('click',()=>{
+  state.logoDataUrl='';
+  updatePreviews();
+});
+$('#removeCeoBtn').addEventListener('click',()=>{
+  state.ceoImageDataUrl='';
   updatePreviews();
 });
 
-$('#removeCeoBtn').addEventListener('click', () => {
-  state.ceoImageDataUrl = '';
-  updatePreviews();
-});
+/* Collect and save */
 
-function collectData() {
-  const result = {...state.data};
-
-  $$('[data-field]').forEach(input => {
-    result[input.dataset.field] = input.value.trim();
+function collectData(){
+  const result={...state.data};
+  $$('[data-field]').forEach(input=>{
+    result[input.dataset.field]=input.value.trim();
   });
 
-  result.services = state.services.map(item => ({
-    title: String(item.title || '').trim(),
-    description: String(item.description || '').trim(),
-    image: item.image || ''
+  result.services=state.services.map(item=>({
+    title:String(item.title||'').trim(),
+    description:String(item.description||'').trim(),
+    image:item.image||''
   }));
 
-  result.projects = state.projects.map(item => ({
-    title: String(item.title || '').trim(),
-    description: String(item.description || '').trim(),
-    image: item.image || ''
+  result.projects=state.projects.map(item=>({
+    title:String(item.title||'').trim(),
+    description:String(item.description||'').trim(),
+    image:item.image||''
   }));
 
-  result.logoDataUrl = state.logoDataUrl;
-  result.ceoImageDataUrl = state.ceoImageDataUrl;
+  result.stories=state.stories.map(item=>({
+    id:String(item.id||newStoryId()),
+    title:String(item.title||'').trim(),
+    type:item.type==='video'?'video':'image',
+    dataUrl:item.dataUrl||''
+  }));
 
+  result.logoDataUrl=state.logoDataUrl;
+  result.ceoImageDataUrl=state.ceoImageDataUrl;
   return result;
 }
 
-/* Save all content */
+$('#saveBtn').addEventListener('click',async()=>{
+  if(state.saving)return;
 
-$('#saveBtn').addEventListener('click', async () => {
-  if (state.saving) return;
+  const payload=collectData();
+  const body=JSON.stringify(payload);
+  const bodySize=new TextEncoder().encode(body).length;
+  const maxBodySize=20*1024*1024;
 
-  const payload = collectData();
-  const body = JSON.stringify(payload);
-
-  // اندازه واقعی درخواست برحسب بایت
-  const bodySize = new TextEncoder().encode(body).length;
-
-  // سقف سمت پنل: ۲۰ مگابایت
-  const maxBodySize = 20 * 1024 * 1024;
-
-  if (bodySize > maxBodySize) {
-    showNotice(
-      '#mainNotice',
-      'حجم مجموع اطلاعات و تصاویر بیشتر از حد مجاز است. لطفاً تعداد تصاویر را کم کن یا تصاویر کم‌حجم‌تری انتخاب کن.',
-      'error'
-    );
+  if(bodySize>maxBodySize){
+    showNotice('#mainNotice','حجم مجموع اطلاعات و تصاویر بیشتر از حد مجاز است. لطفاً تعداد یا حجم تصاویر را کم کن.','error');
     return;
   }
 
-  state.saving = true;
-
-  const button = $('#saveBtn');
-  button.disabled = true;
-  button.textContent = 'در حال ذخیره...';
+  state.saving=true;
+  const button=$('#saveBtn');
+  button.disabled=true;
+  button.textContent='در حال ذخیره...';
   clearNotice('#mainNotice');
 
-  try {
-    const result = await request(API.content, {
-      method: 'PUT',
-      body
-    });
-
-    if (result.ok === false) {
-      throw new Error(result.error || 'ذخیره اطلاعات انجام نشد.');
-    }
-
-    state.data = payload;
-
-    showNotice(
-      '#mainNotice',
-      'تغییرات با موفقیت ذخیره شد.',
-      'success'
-    );
-
-  } catch (error) {
-    showNotice(
-      '#mainNotice',
-      error.message || 'ذخیره اطلاعات ناموفق بود.',
-      'error'
-    );
-
-  } finally {
-    state.saving = false;
-    button.disabled = false;
-    button.textContent = 'ذخیره همه تغییرات';
+  try{
+    const result=await request(API.content,{method:'PUT',body});
+    if(result.ok===false)throw new Error(result.error||'ذخیره اطلاعات انجام نشد.');
+    state.data=payload;
+    showNotice('#mainNotice','تغییرات با موفقیت ذخیره شد.','success');
+  }catch(error){
+    showNotice('#mainNotice',error.message||'ذخیره اطلاعات ناموفق بود.','error');
+  }finally{
+    state.saving=false;
+    button.disabled=false;
+    button.textContent='ذخیره همه تغییرات';
   }
 });
 
-$('#reloadBtn').addEventListener('click', async () => {
-  if (
-    confirm(
-      'تغییرات ذخیره‌نشده کنار گذاشته شوند و اطلاعات دوباره بارگذاری شوند؟'
-    )
-  ) {
+$('#reloadBtn').addEventListener('click',async()=>{
+  if(confirm('تغییرات ذخیره‌نشده کنار گذاشته شوند و اطلاعات دوباره بارگذاری شوند؟')){
     await loadContent();
   }
 });
 
 checkSession();
-
 })();
 </script>
 
-<script
-  src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad"
-  async
-  defer>
-</script>
-
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
 </body>
 </html>
