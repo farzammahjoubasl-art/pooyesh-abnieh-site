@@ -64,6 +64,7 @@
       letter-spacing: -.04em;
     }
     .section-copy { color: #66717c; max-width: 620px; margin: 0; }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -217,6 +218,180 @@
     .stat b { display: block; font-size: 1.5rem; color: var(--gold2); line-height: 1.2; }
     .stat span { font-size: .72rem; color: #c4cdd5; }
 
+    /* Stories */
+    .stories-section {
+      background: #fff;
+      padding: 25px 0 28px;
+      border-bottom: 1px solid #eeece6;
+    }
+    .stories-section[hidden] { display: none !important; }
+    .stories-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 17px;
+    }
+    .stories-heading h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .stories-heading span {
+      color: #8b9298;
+      font-size: .72rem;
+    }
+    .stories-list {
+      display: flex;
+      align-items: flex-start;
+      gap: 17px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      scrollbar-width: thin;
+      scrollbar-color: #d9aa56 #f1f0eb;
+    }
+    .story-item {
+      flex: 0 0 78px;
+      width: 78px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      color: var(--ink);
+      text-align: center;
+    }
+    .story-ring {
+      display: block;
+      width: 74px;
+      height: 74px;
+      padding: 3px;
+      margin: 0 auto 6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg,#d9aa56,#f0cb83,#b77d2d);
+      box-shadow: 0 3px 12px rgba(16,29,43,.12);
+    }
+    .story-thumb {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 3px solid white;
+      border-radius: 50%;
+      background: #e8e7e2;
+    }
+    .story-play {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      border: 3px solid white;
+      border-radius: 50%;
+      background: #172839;
+      color: var(--gold2);
+      font-size: 1.45rem;
+    }
+    .story-caption {
+      display: block;
+      max-width: 78px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-size: .7rem;
+      font-weight: 700;
+    }
+    .story-item:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+      border-radius: 12px;
+    }
+
+    /* Story viewer */
+    .story-viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(4,10,16,.94);
+      backdrop-filter: blur(10px);
+    }
+    .story-viewer.open { display: flex; }
+    .story-viewer-panel {
+      position: relative;
+      width: min(420px,100%);
+      height: min(780px,calc(100dvh - 36px));
+      min-height: 300px;
+      background: #080e14;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 25px 90px rgba(0,0,0,.45);
+      display: flex;
+      flex-direction: column;
+    }
+    .story-viewer-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #080e14;
+    }
+    .story-viewer-top {
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      right: 0;
+      left: 0;
+      padding: 18px 15px 40px;
+      color: white;
+      background: linear-gradient(180deg,rgba(0,0,0,.65),transparent);
+      pointer-events: none;
+    }
+    .story-viewer-title {
+      font-size: .88rem;
+      font-weight: 800;
+      text-shadow: 0 1px 5px #000;
+    }
+    .story-close {
+      position: absolute;
+      z-index: 5;
+      top: 12px;
+      left: 12px;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 50%;
+      background: rgba(0,0,0,.35);
+      color: white;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .story-nav {
+      position: absolute;
+      z-index: 4;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 58px;
+      border: 0;
+      border-radius: 12px;
+      color: white;
+      background: rgba(0,0,0,.32);
+      font-size: 2rem;
+      cursor: pointer;
+    }
+    .story-prev { right: 10px; }
+    .story-next { left: 10px; }
+    .story-nav:focus-visible,.story-close:focus-visible {
+      outline: 2px solid var(--gold2);
+      outline-offset: 2px;
+    }
+    .story-viewer[aria-hidden="true"] { visibility: hidden; }
+
     /* Trust strip */
     .trust-strip { position: relative; z-index: 2; margin-top: -35px; }
     .trust-inner {
@@ -251,7 +426,7 @@
     .trust-item small { display: block; color: #7a838b; font-size: .75rem; }
 
     /* Sections */
-    section:not(.hero) { padding: 100px 0; }
+    section:not(.hero):not(.stories-section) { padding: 100px 0; }
     .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 75px; align-items: center; }
     .about-visual { position: relative; padding: 0 0 45px 45px; }
     .about-photo { height: 510px; border-radius: 22px; overflow: hidden; background: #d7d9d9; }
@@ -515,7 +690,6 @@
       color: var(--gold2);
     }
 
-    /* Animation: content remains visible even if JavaScript fails */
     .reveal {
       opacity: 1;
       transform: none;
@@ -606,6 +780,14 @@
       .footer-copy { font-size: .68rem; }
       .ceo-card { grid-template-columns: 1fr; max-width: 430px; padding: 20px; }
       .ceo-photo { max-height: 360px; aspect-ratio: 4/3; }
+      .stories-list { gap: 13px; }
+      .story-viewer { padding: 0; }
+      .story-viewer-panel {
+        width: 100%;
+        height: 100dvh;
+        max-height: none;
+        border-radius: 0;
+      }
     }
 
     @media(max-width:420px) {
@@ -683,6 +865,17 @@
             </div>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <!-- استوری‌های شرکت -->
+    <section class="stories-section" id="storiesSection" hidden aria-label="استوری‌های شرکت">
+      <div class="container">
+        <div class="stories-heading">
+          <h2>استوری‌های پویش ابنیه</h2>
+          <span>آخرین رویدادها و فعالیت‌های شرکت</span>
+        </div>
+        <div class="stories-list" id="storiesList"></div>
       </div>
     </section>
 
@@ -832,6 +1025,20 @@
     </section>
   </main>
 
+  <!-- نمایشگر استوری -->
+  <div class="story-viewer" id="storyViewer" role="dialog" aria-modal="true" aria-label="نمایش استوری" aria-hidden="true">
+    <div class="story-viewer-panel" id="storyViewerPanel">
+      <button class="story-close" id="storyClose" type="button" aria-label="بستن استوری">×</button>
+      <div class="story-viewer-top">
+        <span class="story-viewer-title" id="storyViewerTitle"></span>
+      </div>
+      <img class="story-viewer-media" id="storyViewerImage" alt="استوری شرکت" hidden>
+      <video class="story-viewer-media" id="storyViewerVideo" playsinline controls hidden></video>
+      <button class="story-nav story-prev" id="storyPrev" type="button" aria-label="استوری قبلی">‹</button>
+      <button class="story-nav story-next" id="storyNext" type="button" aria-label="استوری بعدی">›</button>
+    </div>
+  </div>
+
   <footer>
     <div class="container footer-inner">
       <div class="footer-identity">
@@ -901,7 +1108,6 @@
       window.addEventListener('scroll', updateScroll, { passive: true });
       updateScroll();
 
-      // همه بخش‌ها از ابتدا قابل مشاهده‌اند؛ این تابع فقط برای سازگاری نگه داشته شده است.
       window.__observeReveal = root => {
         (root || document).querySelectorAll('.reveal').forEach(element => {
           element.classList.add('visible');
@@ -909,7 +1115,7 @@
       };
       window.__observeReveal(document);
 
-      // اعتبارسنجی آدرس تصویر
+      // اعتبارسنجی تصویر
       const validImage = value => {
         if (typeof value !== 'string' || !value.trim()) return false;
         const src = value.trim();
@@ -920,6 +1126,12 @@
           /^\/(?!\/)/.test(src) ||
           /^assets\/[a-zA-Z0-9._/-]+$/i.test(src)
         );
+      };
+
+      // اعتبارسنجی ویدئوی استوری
+      const validVideo = value => {
+        return typeof value === 'string' &&
+          /^data:video\/(mp4|webm);base64,/i.test(value.trim());
       };
 
       const makeImage = (src, alt, className) => {
@@ -935,6 +1147,161 @@
         image.addEventListener('error', () => image.remove(), { once: true });
         return image;
       };
+
+      // مدیریت استوری‌ها
+      let stories = [];
+      let currentStoryIndex = 0;
+      let previousBodyOverflow = '';
+
+      const storyViewer = byId('storyViewer');
+      const storyViewerImage = byId('storyViewerImage');
+      const storyViewerVideo = byId('storyViewerVideo');
+      const storyViewerTitle = byId('storyViewerTitle');
+
+      const stopStoryVideo = () => {
+        if (!storyViewerVideo) return;
+        storyViewerVideo.pause();
+        storyViewerVideo.removeAttribute('src');
+        storyViewerVideo.load();
+        storyViewerVideo.hidden = true;
+      };
+
+      const closeStoryViewer = () => {
+        if (!storyViewer) return;
+
+        storyViewer.classList.remove('open');
+        storyViewer.setAttribute('aria-hidden', 'true');
+        storyViewerImage.hidden = true;
+        storyViewerImage.removeAttribute('src');
+        stopStoryVideo();
+
+        document.body.style.overflow = previousBodyOverflow;
+      };
+
+      const showStory = index => {
+        if (!Array.isArray(stories) || !stories.length) return;
+        if (index < 0 || index >= stories.length) return;
+
+        const story = stories[index];
+        if (!story || typeof story.dataUrl !== 'string') return;
+
+        currentStoryIndex = index;
+        stopStoryVideo();
+        storyViewerImage.hidden = true;
+        storyViewerImage.removeAttribute('src');
+
+        setText('storyViewerTitle', story.title || 'پویش ابنیه تبریز');
+
+        if (story.type === 'video' && validVideo(story.dataUrl)) {
+          storyViewerVideo.hidden = false;
+          storyViewerVideo.src = story.dataUrl;
+          storyViewerVideo.load();
+
+          const playPromise = storyViewerVideo.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              // در صورت محدودیت پخش خودکار، کاربر می‌تواند دکمه پخش را لمس کند.
+            });
+          }
+        } else if (story.type === 'image' && validImage(story.dataUrl)) {
+          storyViewerImage.src = story.dataUrl;
+          storyViewerImage.hidden = false;
+        } else {
+          return;
+        }
+
+        if (!storyViewer.classList.contains('open')) {
+          previousBodyOverflow = document.body.style.overflow;
+        }
+
+        storyViewer.classList.add('open');
+        storyViewer.setAttribute('aria-hidden', 'false');
+      };
+
+      const renderStories = items => {
+        const section = byId('storiesSection');
+        const list = byId('storiesList');
+
+        if (!section || !list) return;
+
+        stories = Array.isArray(items)
+          ? items.filter(story => {
+              if (!story || typeof story !== 'object') return false;
+              if (story.type === 'image') return validImage(story.dataUrl);
+              if (story.type === 'video') return validVideo(story.dataUrl);
+              return false;
+            }).slice(0, 8)
+          : [];
+
+        list.replaceChildren();
+
+        if (!stories.length) {
+          section.hidden = true;
+          closeStoryViewer();
+          return;
+        }
+
+        stories.forEach((story, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'story-item';
+          button.setAttribute('aria-label', 'مشاهده استوری ' + (story.title || (index + 1)));
+
+          const ring = document.createElement('span');
+          ring.className = 'story-ring';
+
+          if (story.type === 'image') {
+            const image = document.createElement('img');
+            image.className = 'story-thumb';
+            image.src = story.dataUrl;
+            image.alt = '';
+            image.loading = 'lazy';
+            ring.appendChild(image);
+          } else {
+            const play = document.createElement('span');
+            play.className = 'story-play';
+            play.textContent = '▶';
+            ring.appendChild(play);
+          }
+
+          const caption = document.createElement('span');
+          caption.className = 'story-caption';
+          caption.textContent = story.title || 'استوری ' + (index + 1);
+
+          button.append(ring, caption);
+          button.addEventListener('click', () => showStory(index));
+          list.appendChild(button);
+        });
+
+        section.hidden = false;
+      };
+
+      // کنترل‌های نمایشگر استوری
+      byId('storyClose').addEventListener('click', closeStoryViewer);
+      byId('storyPrev').addEventListener('click', () => {
+        if (currentStoryIndex > 0) showStory(currentStoryIndex - 1);
+      });
+      byId('storyNext').addEventListener('click', () => {
+        if (currentStoryIndex < stories.length - 1) {
+          showStory(currentStoryIndex + 1);
+        }
+      });
+
+      storyViewer.addEventListener('click', event => {
+        if (event.target === storyViewer) closeStoryViewer();
+      });
+
+      document.addEventListener('keydown', event => {
+        if (!storyViewer.classList.contains('open')) return;
+
+        if (event.key === 'Escape') closeStoryViewer();
+        if (event.key === 'ArrowLeft' && currentStoryIndex < stories.length - 1) {
+          showStory(currentStoryIndex + 1);
+        }
+        if (event.key === 'ArrowRight' && currentStoryIndex > 0) {
+          showStory(currentStoryIndex - 1);
+        }
+      });
 
       // نمایش خدمات
       const renderServices = services => {
@@ -1081,7 +1448,7 @@
         if (data.address) setText('contactAddress', data.address);
       };
 
-      // معرفی مدیرعامل؛ اطلاعات قبلی این بخش حفظ می‌شود.
+      // معرفی مدیرعامل
       const renderCEO = data => {
         const ready = !!(
           data.ceoName ||
@@ -1153,12 +1520,14 @@
           renderContact(data);
           renderCEO(data);
 
+          // دریافت و نمایش استوری‌های ذخیره‌شده
+          renderStories(data.stories);
+
           document.documentElement.dataset.siteContentLoaded = 'true';
           console.info('اطلاعات سایت با موفقیت دریافت شد.');
         } catch (error) {
           document.documentElement.dataset.siteContentLoaded = 'false';
           console.warn('Site content unavailable:', error);
-          // در صورت خطای API، محتوای پیش‌فرض صفحه همچنان نمایش داده می‌شود.
         }
       };
 
