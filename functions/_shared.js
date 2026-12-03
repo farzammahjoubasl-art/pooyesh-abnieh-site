@@ -27,9 +27,8 @@ export function validOrigin(request) {
   }
 }
 
-// تبدیل به Base64 URL-safe
-function base64urlEncode(value) {
-  const bytes = new TextEncoder().encode(value);
+// تبدیل بایت‌ها به Base64 URL-safe
+function base64urlEncodeBytes(bytes) {
   let binary = "";
 
   for (const byte of bytes) {
@@ -42,16 +41,37 @@ function base64urlEncode(value) {
     .replace(/=+$/, "");
 }
 
-// تبدیل از Base64 URL-safe
-function base64urlDecode(value) {
+// تبدیل متن به Base64 URL-safe
+function base64urlEncodeText(value) {
+  return base64urlEncodeBytes(
+    new TextEncoder().encode(value)
+  );
+}
+
+// تبدیل Base64 URL-safe به متن
+function base64urlDecodeText(value) {
+  if (
+    typeof value !== "string" ||
+    !/^[A-Za-z0-9_-]+$/.test(value) ||
+    value.length % 4 === 1
+  ) {
+    throw new Error("Invalid Base64 value");
+  }
+
   const base64 = value
     .replace(/-/g, "+")
     .replace(/_/g, "/");
 
-  const binary = atob(base64);
+  const padded = base64.padEnd(
+    Math.ceil(base64.length / 4) * 4,
+    "="
+  );
+
+  const binary = atob(padded);
+
   const bytes = Uint8Array.from(
     binary,
-    c => c.charCodeAt(0)
+    character => character.charCodeAt(0)
   );
 
   return new TextDecoder().decode(bytes);
@@ -76,32 +96,28 @@ async function sign(value, secret) {
     new TextEncoder().encode(value)
   );
 
-  const bytes = new Uint8Array(signature);
-  let binary = "";
-
-  for (const byte of bytes) {
-    binary += String.fromCharCode(byte);
-  }
-
-  return base64urlEncode(binary);
+  // امضا باید با بایت‌های خام Base64 شود
+  return base64urlEncodeBytes(
+    new Uint8Array(signature)
+  );
 }
 
 // ساخت نشست مدیر
 export async function makeSession(username, env) {
   if (
-    !env.SESSION_SECRET ||
+    typeof env.SESSION_SECRET !== "string" ||
     env.SESSION_SECRET.length < 32
   ) {
     throw new Error("Invalid session secret");
   }
 
-  const payload = base64urlEncode(
+  const issuedAt = Math.floor(Date.now() / 1000);
+
+  const payload = base64urlEncodeText(
     JSON.stringify({
       sub: username,
-      iat: Math.floor(Date.now() / 1000),
-      exp:
-        Math.floor(Date.now() / 1000) +
-        SESSION_DURATION
+      iat: issuedAt,
+      exp: issuedAt + SESSION_DURATION
     })
   );
 
@@ -134,8 +150,8 @@ export function getCookie(request, name) {
 
   const item = cookies
     .split(";")
-    .map(v => v.trim())
-    .find(v => v.startsWith(name + "="));
+    .map(value => value.trim())
+    .find(value => value.startsWith(name + "="));
 
   if (!item) return null;
 
@@ -151,7 +167,7 @@ export function getCookie(request, name) {
 // بررسی اعتبار نشست مدیر
 export async function isAdmin(request, env) {
   if (
-    !env.SESSION_SECRET ||
+    typeof env.SESSION_SECRET !== "string" ||
     env.SESSION_SECRET.length < 32
   ) {
     return false;
@@ -168,7 +184,11 @@ export async function isAdmin(request, env) {
 
   const parts = token.split(".");
 
-  if (parts.length !== 2) {
+  if (
+    parts.length !== 2 ||
+    !parts[0] ||
+    !parts[1]
+  ) {
     return false;
   }
 
@@ -188,22 +208,21 @@ export async function isAdmin(request, env) {
     }
 
     const payload = JSON.parse(
-      base64urlDecode(parts[0])
+      base64urlDecodeText(parts[0])
     );
 
-    const now = Math.floor(
-      Date.now() / 1000
-    );
+    const now = Math.floor(Date.now() / 1000);
 
     return (
       typeof payload.sub === "string" &&
       payload.sub.length > 0 &&
       Number.isFinite(payload.iat) &&
       Number.isFinite(payload.exp) &&
+      payload.iat > 0 &&
       payload.iat <= now &&
+      payload.exp > payload.iat &&
       payload.exp > now &&
-      payload.exp - payload.iat <=
-        SESSION_DURATION
+      payload.exp - payload.iat <= SESSION_DURATION
     );
 
   } catch {
@@ -221,8 +240,8 @@ export async function sha256Hex(value) {
   return Array.from(
     new Uint8Array(digest)
   )
-    .map(b =>
-      b.toString(16).padStart(2, "0")
+    .map(byte =>
+      byte.toString(16).padStart(2, "0")
     )
     .join("");
 }
@@ -237,10 +256,7 @@ export function constantTimeTextEqual(a, b) {
   }
 
   let diff = a.length ^ b.length;
-  const length = Math.max(
-    a.length,
-    b.length
-  );
+  const length = Math.max(a.length, b.length);
 
   for (let i = 0; i < length; i++) {
     diff |=
