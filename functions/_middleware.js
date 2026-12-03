@@ -1,4 +1,35 @@
 
+function applySecurityHeaders(response, url) {
+  const headers = new Headers(response.headers);
+
+  // هدرهای امنیتی عمومی
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("X-Frame-Options", "DENY");
+  headers.set(
+    "Referrer-Policy",
+    "strict-origin-when-cross-origin"
+  );
+  headers.set(
+    "Permissions-Policy",
+    "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  );
+
+  // جلوگیری از ذخیره اطلاعات حساس پنل و API
+  if (
+    url.hostname === "admin.pouyeshabnieh.ir" ||
+    url.pathname.startsWith("/api/")
+  ) {
+    headers.set("Cache-Control", "no-store, private");
+    headers.set("Pragma", "no-cache");
+  }
+
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
+  });
+}
+
 export async function onRequest({ request, next }) {
   const url = new URL(request.url);
 
@@ -9,58 +40,17 @@ export async function onRequest({ request, next }) {
   ) {
     url.pathname = "/admin/";
 
-    return Response.redirect(
+    const redirectResponse = Response.redirect(
       url.toString(),
       302
     );
+
+    return applySecurityHeaders(redirectResponse, url);
   }
 
-  // دریافت پاسخ اصلی
+  // دریافت پاسخ اصلی سایت
   const response = await next();
 
-  // افزودن هدرهای امنیتی
-  const headers = new Headers(response.headers);
-
-  headers.set(
-    "X-Content-Type-Options",
-    "nosniff"
-  );
-
-  headers.set(
-    "X-Frame-Options",
-    "DENY"
-  );
-
-  headers.set(
-    "Referrer-Policy",
-    "strict-origin-when-cross-origin"
-  );
-
-  headers.set(
-    "Permissions-Policy",
-    "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
-  );
-
-  // جلوگیری از کش اطلاعات پنل مدیریت و API
-  if (
-    url.hostname === "admin.pouyeshabnieh.ir" ||
-    url.pathname.startsWith("/api/")
-  ) {
-    headers.set(
-      "Cache-Control",
-      "no-store, private"
-    );
-
-    headers.set(
-      "Pragma",
-      "no-cache"
-    );
-  }
-
-  // جلوگیری از دست‌کاری پاسخ‌های غیرمجاز
-  return new Response(response.body, {
-    status: response.status,
-    statusText: response.statusText,
-    headers
-  });
+  // اعمال هدرهای امنیتی روی پاسخ
+  return applySecurityHeaders(response, url);
 }
