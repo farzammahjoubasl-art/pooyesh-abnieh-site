@@ -18,9 +18,11 @@ const defaults = {
   brandName: "پویش ابنیه تبریز",
   slogan: "مهندسی . ساخت . توسعه",
   heroTitle: "ساختن آینده، با مهندسی امروز.",
-  heroDescription: "از ایده و طراحی تا اجرا و تحویل؛ همراه مطمئن شما در مسیر ساخت فضاهایی ماندگار، ایمن و ارزشمند.",
+  heroDescription:
+    "از ایده و طراحی تا اجرا و تحویل؛ همراه مطمئن شما در مسیر ساخت فضاهایی ماندگار، ایمن و ارزشمند.",
   aboutTitle: "هر پروژه، امضای مهندسی ماست.",
-  aboutText: "در پویش ابنیه تبریز، ساخت‌وساز فقط کنار هم قرار دادن مصالح نیست؛ ترکیبی از دانش فنی، طراحی سنجیده و اجرای مسئولانه.",
+  aboutText:
+    "در پویش ابنیه تبریز، ساخت‌وساز فقط کنار هم قرار دادن مصالح نیست؛ ترکیبی از دانش فنی، طراحی سنجیده و اجرای مسئولانه.",
   phone: "",
   email: "",
   address: "تبریز و مناطق اطراف",
@@ -32,12 +34,14 @@ const defaults = {
   services: [
     {
       title: "طراحی و مشاوره مهندسی",
-      description: "بررسی نیازها، ایده‌پردازی و همراهی در تصمیم‌های فنی و معماری پروژه.",
+      description:
+        "بررسی نیازها، ایده‌پردازی و همراهی در تصمیم‌های فنی و معماری پروژه.",
       image: ""
     },
     {
       title: "اجرای ساختمان",
-      description: "اجرای مراحل ساختمانی با نظارت دقیق بر جزئیات و کیفیت کار.",
+      description:
+        "اجرای مراحل ساختمانی با نظارت دقیق بر جزئیات و کیفیت کار.",
       image: ""
     }
   ],
@@ -70,15 +74,63 @@ const allowedTextFields = [
 function error(message, status = 400) {
   return json(
     { ok: false, error: message },
-    status
+    status,
+    {
+      "cache-control": "no-store, private",
+      "pragma": "no-cache"
+    }
   );
+}
+
+// پاسخ موفق بدون کش
+function success(data, status = 200) {
+  return json(
+    data,
+    status,
+    {
+      "cache-control": "no-store, private",
+      "pragma": "no-cache"
+    }
+  );
+}
+
+// بررسی امن نشست مدیر
+async function checkAdmin(request, env) {
+  try {
+    const authenticated = await isAdmin(request, env);
+
+    if (authenticated === true) {
+      return { ok: true };
+    }
+
+    return {
+      ok: false,
+      response: error(
+        "ابتدا وارد پنل مدیریت شوید.",
+        401
+      )
+    };
+  } catch {
+    return {
+      ok: false,
+      response: error(
+        "بررسی نشست مدیریت ناموفق بود.",
+        503
+      )
+    };
+  }
 }
 
 // خواندن بدنه درخواست با محدودیت واقعی حجم
 async function readLimitedBody(request, maxBytes) {
-  const contentLength = request.headers.get("Content-Length");
+  const contentLength =
+    request.headers.get("Content-Length");
 
   if (contentLength !== null) {
+    if (!/^\d+$/.test(contentLength)) {
+      return null;
+    }
+
     const length = Number(contentLength);
 
     if (
@@ -90,7 +142,9 @@ async function readLimitedBody(request, maxBytes) {
     }
   }
 
-  if (!request.body) return null;
+  if (!request.body) {
+    return null;
+  }
 
   const reader = request.body.getReader();
   const chunks = [];
@@ -100,12 +154,17 @@ async function readLimitedBody(request, maxBytes) {
     while (true) {
       const { done, value } = await reader.read();
 
-      if (done) break;
+      if (done) {
+        break;
+      }
 
       total += value.byteLength;
 
       if (total > maxBytes) {
-        await reader.cancel();
+        try {
+          await reader.cancel();
+        } catch {}
+
         return null;
       }
 
@@ -232,7 +291,10 @@ function validateItems(items, fieldName) {
       Array.isArray(item)
     ) {
       throw new Error(
-        fieldName + " شماره " + (index + 1) + " نامعتبر است."
+        fieldName +
+        " شماره " +
+        (index + 1) +
+        " نامعتبر است."
       );
     }
 
@@ -244,7 +306,9 @@ function validateItems(items, fieldName) {
       title.length > 1000
     ) {
       throw new Error(
-        "عنوان یکی از موارد " + fieldName + " نامعتبر است."
+        "عنوان یکی از موارد " +
+        fieldName +
+        " نامعتبر است."
       );
     }
 
@@ -253,7 +317,9 @@ function validateItems(items, fieldName) {
       description.length > 12000
     ) {
       throw new Error(
-        "توضیحات یکی از موارد " + fieldName + " نامعتبر است."
+        "توضیحات یکی از موارد " +
+        fieldName +
+        " نامعتبر است."
       );
     }
 
@@ -288,7 +354,9 @@ function validateStories(stories) {
       Array.isArray(story)
     ) {
       throw new Error(
-        "ساختار استوری شماره " + (index + 1) + " نامعتبر است."
+        "ساختار استوری شماره " +
+        (index + 1) +
+        " نامعتبر است."
       );
     }
 
@@ -337,13 +405,17 @@ function sanitizeContent(data) {
     typeof data !== "object" ||
     Array.isArray(data)
   ) {
-    throw new Error("ساختار محتوا نامعتبر است.");
+    throw new Error(
+      "ساختار محتوا نامعتبر است."
+    );
   }
 
   const clean = {};
 
   for (const key of allowedTextFields) {
-    if (data[key] === undefined) continue;
+    if (data[key] === undefined) {
+      continue;
+    }
 
     if (
       typeof data[key] !== "string" ||
@@ -420,13 +492,22 @@ function validateTotalMedia(data) {
   }
 }
 
+// بررسی نوع درخواست JSON
+function isJsonRequest(request) {
+  const contentType =
+    request.headers.get("Content-Type") || "";
+
+  return /^application\/json(?:\s*;|$)/i.test(
+    contentType.trim()
+  );
+}
+
 // GET: دریافت محتوا برای پنل مدیریت
 export async function onRequestGet({ request, env }) {
-  if (!await isAdmin(request, env)) {
-    return error(
-      "ابتدا وارد پنل مدیریت شوید.",
-      401
-    );
+  const auth = await checkAdmin(request, env);
+
+  if (!auth.ok) {
+    return auth.response;
   }
 
   if (!env.POOYESH_KV) {
@@ -453,7 +534,7 @@ export async function onRequestGet({ request, env }) {
 
     validateTotalMedia(result);
 
-    return json(result);
+    return success(result);
 
   } catch {
     return error(
@@ -465,11 +546,10 @@ export async function onRequestGet({ request, env }) {
 
 // PUT: ذخیره محتوای سایت
 export async function onRequestPut({ request, env }) {
-  if (!await isAdmin(request, env)) {
-    return error(
-      "ابتدا وارد پنل مدیریت شوید.",
-      401
-    );
+  const auth = await checkAdmin(request, env);
+
+  if (!auth.ok) {
+    return auth.response;
   }
 
   if (!validOrigin(request)) {
@@ -487,12 +567,7 @@ export async function onRequestPut({ request, env }) {
   }
 
   // بررسی نوع درخواست
-  const contentType =
-    request.headers.get("Content-Type") || "";
-
-  if (
-    !contentType.toLowerCase().includes("application/json")
-  ) {
+  if (!isJsonRequest(request)) {
     return error(
       "نوع درخواست معتبر نیست.",
       415
@@ -580,10 +655,11 @@ export async function onRequestPut({ request, env }) {
 
   const finalJSON = JSON.stringify(finalData);
 
-  if (
-    new TextEncoder().encode(finalJSON).byteLength >
-    MAX_BODY_BYTES
-  ) {
+  const finalSize = new TextEncoder().encode(
+    finalJSON
+  ).byteLength;
+
+  if (finalSize > MAX_BODY_BYTES) {
     return error(
       "حجم نهایی اطلاعات برای ذخیره در KV بیش از حد مجاز است.",
       413
@@ -597,7 +673,7 @@ export async function onRequestPut({ request, env }) {
       finalJSON
     );
 
-    return json({
+    return success({
       ok: true,
       message: "اطلاعات با موفقیت ذخیره شد.",
       savedAt: new Date().toISOString()
