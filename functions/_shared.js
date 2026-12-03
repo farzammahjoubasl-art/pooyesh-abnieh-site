@@ -1,7 +1,8 @@
 
 const COOKIE_NAME = "pooyesh_admin_session";
 const SESSION_DURATION = 2 * 60 * 60;
-const REVOKED_SESSION_PREFIX = "revoked-session:";
+const MAX_TOKEN_LENGTH = 4096;
+const MAX_CLOCK_SKEW = 30;
 
 // پاسخ JSON
 export function json(data, status = 200, headers = {}) {
@@ -19,10 +20,12 @@ export function json(data, status = 200, headers = {}) {
 // بررسی مبدأ درخواست
 export function validOrigin(request) {
   const origin = request.headers.get("Origin");
+
   if (!origin) return false;
 
   try {
-    return new URL(origin).origin === new URL(request.url).origin;
+    const requestOrigin = new URL(request.url).origin;
+    return new URL(origin).origin === requestOrigin;
   } catch {
     return false;
   }
@@ -75,7 +78,9 @@ function base64urlDecodeText(value) {
     character => character.charCodeAt(0)
   );
 
-  return new TextDecoder().decode(bytes);
+  return new TextDecoder("utf-8", {
+    fatal: true
+  }).decode(bytes);
 }
 
 // امضای HMAC-SHA256
@@ -102,74 +107,6 @@ async function sign(value, secret) {
   );
 }
 
-// بررسی ساختار و امضای نشست
-async function verifySessionToken(token, env) {
-  if (
-    typeof env.SESSION_SECRET !== "string" ||
-    env.SESSION_SECRET.length < 32
-  ) {
-    return null;
-  }
-
-  if (
-    typeof token !== "string" ||
-    !token ||
-    token.length > 4096
-  ) {
-    return null;
-  }
-
-  const parts = token.split(".");
-
-  if (
-    parts.length !== 2 ||
-    !parts[0] ||
-    !parts[1]
-  ) {
-    return null;
-  }
-
-  try {
-    const expected = await sign(
-      parts[0],
-      env.SESSION_SECRET
-    );
-
-    if (
-      !constantTimeTextEqual(
-        parts[1],
-        expected
-      )
-    ) {
-      return null;
-    }
-
-    const payload = JSON.parse(
-      base64urlDecodeText(parts[0])
-    );
-
-    const now = Math.floor(Date.now() / 1000);
-
-    if (
-      typeof payload.sub !== "string" ||
-      payload.sub.length === 0 ||
-      !Number.isFinite(payload.iat) ||
-      !Number.isFinite(payload.exp) ||
-      payload.iat <= 0 ||
-      payload.iat > now ||
-      payload.exp <= payload.iat ||
-      payload.exp - payload.iat > SESSION_DURATION
-    ) {
-      return null;
-    }
-
-    return payload;
-
-  } catch {
-    return null;
-  }
-}
-
 // ساخت نشست مدیر
 export async function makeSession(username, env) {
   if (
@@ -181,7 +118,8 @@ export async function makeSession(username, env) {
 
   if (
     typeof username !== "string" ||
-    !username.trim()
+    username.length < 1 ||
+    username.length > 128
   ) {
     throw new Error("Invalid username");
   }
@@ -206,6 +144,14 @@ export async function makeSession(username, env) {
 
 // تنظیم کوکی امن
 export function sessionCookie(token) {
+  if (
+    typeof token !== "string" ||
+    token.length > MAX_TOKEN_LENGTH ||
+    !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)
+  ) {
+    throw new Error("Invalid session token");
+  }
+
   return (
     `${COOKIE_NAME}=${token}; ` +
     "HttpOnly; Secure; SameSite=Strict; " +
@@ -239,112 +185,81 @@ export function getCookie(request, name) {
   }
 }
 
-// تولید کلید ابطال نشست
-async function getRevokedSessionKey(token) {
-  const tokenHash = await sha256Hex(token);
-
-  return REVOKED_SESSION_PREFIX + tokenHash;
-}
-
-// بررسی اینکه نشست قبلاً باطل شده است
-async function isSessionRevoked(token, env) {
-  if (
-    !env.POOYESH_KV ||
-    typeof env.POOYESH_KV.get !== "function"
-  ) {
-    throw new Error("Session storage unavailable");
-  }
-
-  const key = await getRevokedSessionKey(token);
-
-  const revoked = await env.POOYESH_KV.get(key);
-
-  return revoked !== null;
-}
-
-// ابطال نشست فعلی مدیر
-export async function revokeSession(request, env) {
-  const token = getCookie(
-    request,
-    COOKIE_NAME
-  );
-
-  // اگر کوکی وجود ندارد، نشست فعالی برای ابطال نیست.
-  if (!token) {
-    return true;
-  }
-
-  const payload = await verifySessionToken(
-    token,
-    env
-  );
-
-  // توکن نامعتبر یا منقضی دیگر اعتبار ندارد.
-  if (!payload) {
-    return true;
-  }
-
-  const now = Math.floor(Date.now() / 1000);
-  const remaining = payload.exp - now;
-
-  if (remaining <= 0) {
-    return true;
-  }
-
-  if (
-    !env.POOYESH_KV ||
-    typeof env.POOYESH_KV.put !== "function"
-  ) {
-    throw new Error("Session storage unavailable");
-  }
-
-  const key = await getRevokedSessionKey(token);
-
-  // حداقل TTL مجاز KV برابر ۶۰ ثانیه است.
-  const expirationTtl = Math.max(
-    60,
-    Math.ceil(remaining)
-  );
-
-  await env.POOYESH_KV.put(
-    key,
-    "1",
-    {
-      expirationTtl
-    }
-  );
-
-  return true;
-}
-
 // بررسی اعتبار نشست مدیر
 export async function isAdmin(request, env) {
+  if (
+    typeof env.SESSION_SECRET !== "string" ||
+    env.SESSION_SECRET.length < 32
+  ) {
+    return false;
+  }
+
   const token = getCookie(
     request,
     COOKIE_NAME
   );
 
-  if (!token) {
+  if (
+    !token ||
+    token.length > MAX_TOKEN_LENGTH
+  ) {
+    return false;
+  }
+
+  const parts = token.split(".");
+
+  if (
+    parts.length !== 2 ||
+    !parts[0] ||
+    !parts[1] ||
+    parts[1].length !== 43
+  ) {
     return false;
   }
 
   try {
-    const payload = await verifySessionToken(
-      token,
-      env
+    const expected = await sign(
+      parts[0],
+      env.SESSION_SECRET
     );
 
-    if (!payload) {
+    if (
+      !constantTimeTextEqual(
+        parts[1],
+        expected
+      )
+    ) {
       return false;
     }
 
-    // در صورت نبود KV یا خطای خواندن، دسترسی رد می‌شود.
-    const revoked = await isSessionRevoked(
-      token,
-      env
+    const payload = JSON.parse(
+      base64urlDecodeText(parts[0])
     );
 
-    return revoked === false;
+    const now = Math.floor(Date.now() / 1000);
+
+    if (
+      !payload ||
+      typeof payload.sub !== "string" ||
+      payload.sub.length < 1 ||
+      payload.sub.length > 128 ||
+      !Number.isSafeInteger(payload.iat) ||
+      !Number.isSafeInteger(payload.exp)
+    ) {
+      return false;
+    }
+
+    if (
+      payload.iat <= 0 ||
+      payload.iat > now + MAX_CLOCK_SKEW ||
+      payload.exp <= payload.iat ||
+      payload.exp <= now ||
+      payload.exp - payload.iat > SESSION_DURATION
+    ) {
+      return false;
+    }
+
+    return true;
 
   } catch {
     return false;
