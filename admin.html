@@ -185,7 +185,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
   <section class="tab-content" id="tab-services">
     <div class="panel">
       <h2>مدیریت خدمات</h2>
-      <p class="muted">برای هر خدمت عنوان، توضیحات و تصویر انتخاب کن. تصاویر پیش از ذخیره فشرده می‌شوند.</p>
+      <p class="muted">تصاویر خدمات با ابعاد ۱۲۰۰×۸۰۰ و نسبت ۳:۲ آماده می‌شوند.</p>
       <div id="servicesList"></div>
       <div class="actions"><button class="btn btn-dark" id="addServiceBtn" type="button">+ افزودن خدمت جدید</button></div>
     </div>
@@ -194,7 +194,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
   <section class="tab-content" id="tab-projects">
     <div class="panel">
       <h2>مدیریت پروژه‌ها</h2>
-      <p class="muted">برای هر پروژه عنوان، توضیحات و تصویر وارد کن. تصاویر پیش از ذخیره فشرده می‌شوند.</p>
+      <p class="muted">تصاویر پروژه‌ها با ابعاد ۱۲۰۰×۸۰۰ و نسبت ۳:۲ آماده می‌شوند.</p>
       <div id="projectsList"></div>
       <div class="actions"><button class="btn btn-dark" id="addProjectBtn" type="button">+ افزودن پروژه جدید</button></div>
     </div>
@@ -356,7 +356,7 @@ function renderTurnstile(){
       }
     });
   }catch(error){
-    showNotice('#loginNotice','بارگذاری کپچا ناموفق بود. صفحه را دوباره بارگذاری کنید.','error');
+    showNotice('#loginNotice','بارگذاری تأیید امنیتی ناموفق بود. صفحه را دوباره بارگذاری کنید.','error');
   }
 }
 
@@ -533,7 +533,10 @@ function createImageControls(item,labelText,altText,onChange,onRemove){
     if(!selected)return;
     try{
       preview.style.opacity='.5';
-      const image=await compressImage(selected);
+
+      // تصویر خدمات و پروژه‌ها با ابعاد ثابت ۱۲۰۰ در ۸۰۰
+      const image=await compressProjectServiceImage(selected);
+
       onChange(image);
       preview.src=image;
       showNotice('#mainNotice','تصویر انتخاب شد. برای ثبت نهایی، ذخیره تغییرات را بزن.','success');
@@ -788,6 +791,8 @@ function readImage(file){
   });
 }
 
+/* فشرده‌سازی عمومی برای لوگو، مدیرعامل و استوری‌ها */
+
 async function compressImage(file){
   if(!file||!['image/jpeg','image/png','image/webp'].includes(file.type)){
     throw new Error('فقط تصاویر JPG، PNG یا WebP مجاز هستند.');
@@ -825,6 +830,76 @@ async function compressImage(file){
   if(output.length>220000){
     throw new Error('حجم تصویر پس از فشرده‌سازی هنوز زیاد است. تصویر کوچک‌تری انتخاب کن.');
   }
+  return output;
+}
+
+/* فشرده‌سازی اختصاصی تصاویر خدمات و پروژه‌ها: ۱۲۰۰×۸۰۰ */
+
+async function compressProjectServiceImage(file){
+  if(!file||!['image/jpeg','image/png','image/webp'].includes(file.type)){
+    throw new Error('فقط تصاویر JPG، PNG یا WebP مجاز هستند.');
+  }
+
+  if(file.size>12*1024*1024){
+    throw new Error('حجم تصویر اولیه نباید بیشتر از ۱۲ مگابایت باشد.');
+  }
+
+  const dataUrl=await readImage(file);
+  const image=new Image();
+
+  await new Promise((resolve,reject)=>{
+    image.onload=resolve;
+    image.onerror=()=>reject(new Error('بازکردن تصویر ناموفق بود.'));
+    image.src=dataUrl;
+  });
+
+  const canvas=document.createElement('canvas');
+  canvas.width=1200;
+  canvas.height=800;
+
+  const context=canvas.getContext('2d');
+  if(!context)throw new Error('پردازش تصویر ممکن نیست.');
+
+  context.fillStyle='#ffffff';
+  context.fillRect(0,0,1200,800);
+
+  const sourceRatio=image.width/image.height;
+  const targetRatio=1200/800;
+
+  let sx=0;
+  let sy=0;
+  let sw=image.width;
+  let sh=image.height;
+
+  if(sourceRatio>targetRatio){
+    sw=image.height*targetRatio;
+    sx=(image.width-sw)/2;
+  }else{
+    sh=image.width/targetRatio;
+    sy=(image.height-sh)/2;
+  }
+
+  context.imageSmoothingEnabled=true;
+  context.imageSmoothingQuality='high';
+
+  context.drawImage(
+    image,
+    sx,sy,sw,sh,
+    0,0,1200,800
+  );
+
+  let quality=0.82;
+  let output=canvas.toDataURL('image/jpeg',quality);
+
+  while(output.length>180000&&quality>0.46){
+    quality-=0.06;
+    output=canvas.toDataURL('image/jpeg',quality);
+  }
+
+  if(output.length>220000){
+    throw new Error('حجم تصویر هنوز زیاد است. لطفاً تصویر دیگری انتخاب کن.');
+  }
+
   return output;
 }
 
