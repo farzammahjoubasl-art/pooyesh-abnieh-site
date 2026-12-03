@@ -18,15 +18,20 @@ const MAX_BODY_SIZE = 4096;
 const MAX_ATTEMPTS = 8;
 const WINDOW_MS = 15 * 60 * 1000;
 const WINDOW_TTL = 960;
+const VERIFY_TIMEOUT = 8000;
 
-// خواندن بدنه درخواست با محدودیت واقعی حجم
+// خواندن بدنه درخواست با محدودیت حجم
 async function readLimitedBody(request, maxBytes) {
   const contentLength = request.headers.get("Content-Length");
 
   if (contentLength !== null) {
     const length = Number(contentLength);
 
-    if (!Number.isSafeInteger(length) || length < 0 || length > maxBytes) {
+    if (
+      !Number.isSafeInteger(length) ||
+      length < 0 ||
+      length > maxBytes
+    ) {
       return null;
     }
   }
@@ -77,7 +82,7 @@ async function readLimitedBody(request, maxBytes) {
   }
 }
 
-// خواندن شمارنده تلاش‌ها از KV
+// خواندن شمارنده تلاش‌ها
 async function readAttempts(kv, key) {
   let data;
 
@@ -96,7 +101,7 @@ async function readAttempts(kv, key) {
 
   if (
     !data ||
-    !Number.isFinite(data.start) ||
+    !Number.isSafeInteger(data.start) ||
     !Number.isSafeInteger(data.count) ||
     data.start <= 0 ||
     data.count < 0 ||
@@ -124,14 +129,19 @@ async function readAttempts(kv, key) {
 async function saveFailedAttempt(kv, key, attempts) {
   const updated = {
     start: attempts.start,
-    count: attempts.count + 1
+    count: Math.min(
+      attempts.count + 1,
+      MAX_ATTEMPTS
+    )
   };
 
   try {
     await kv.put(
       key,
       JSON.stringify(updated),
-      { expirationTtl: WINDOW_TTL }
+      {
+        expirationTtl: WINDOW_TTL
+      }
     );
   } catch {
     throw new Error("KV_WRITE_FAILED");
@@ -140,28 +150,77 @@ async function saveFailedAttempt(kv, key, attempts) {
   return updated;
 }
 
+// بررسی پاسخ Turnstile
+function validTurnstileResponse(result) {
+  if (
+    !result ||
+    typeof result !== "object" ||
+    result.success !== true ||
+    result.hostname !== EXPECTED_HOSTNAME ||
+    result.action !== EXPECTED_ACTION
+  ) {
+    return false;
+  }
+
+  const challengeTime = Date.parse(
+    result.challenge_ts
+  );
+
+  if (!Number.isFinite(challengeTime)) {
+    return false;
+  }
+
+  const now = Date.now();
+
+  return (
+    challengeTime <= now + 30000 &&
+    now - challengeTime <= 5 * 60 * 1000
+  );
+}
+
+// پاسخ خطای عمومی
+function errorResponse(message, status) {
+  return json(
+    { error: message },
+    status
+  );
+}
+
 export async function onRequestPost({ request, env }) {
-  // بررسی مبدأ درخواست
+  // بررسی مبدأ
   if (!validOrigin(request)) {
-    return json({
-      error: "درخواست نامعتبر است."
-    }, 403);
+    return errorResponse(
+      "درخواست نامعتبر است.",
+      403
+    );
   }
 
-  // بررسی نوع درخواست
-  const contentType = request.headers.get("Content-Type") || "";
+  // بررسی نوع محتوا
+  const contentType = (
+    request.headers.get("Content-Type") || ""
+  )
+    .split(";")[0]
+    .trim()
+    .toLowerCase();
 
-  if (!contentType.toLowerCase().includes("application/json")) {
-    return json({
-      error: "نوع درخواست معتبر نیست."
-    }, 415);
+  if (contentType !== "application/json") {
+    return errorResponse(
+      "نوع درخواست معتبر نیست.",
+      415
+    );
   }
 
-  // بررسی KV
-  if (!env.POOYESH_KV) {
-    return json({
-      error: "فضای ذخیره‌سازی امنیتی تنظیم نشده است."
-    }, 503);
+  // بررسی فضای ذخیره‌سازی
+  if (
+    !env.POOYESH_KV ||
+    typeof env.POOYESH_KV.get !== "function" ||
+    typeof env.POOYESH_KV.put !== "function" ||
+    typeof env.POOYESH_KV.delete !== "function"
+  ) {
+    return errorResponse(
+      "فضای ذخیره‌سازی امنیتی تنظیم نشده است.",
+      503
+    );
   }
 
   const {
@@ -174,29 +233,33 @@ export async function onRequestPost({ request, env }) {
   // بررسی تنظیمات محرمانه
   if (
     typeof ADMIN_USERNAME !== "string" ||
-    !ADMIN_USERNAME ||
+    ADMIN_USERNAME.length < 1 ||
+    ADMIN_USERNAME.length > 128 ||
     typeof ADMIN_PASSWORD !== "string" ||
     ADMIN_PASSWORD.length < 14 ||
+    ADMIN_PASSWORD.length > 200 ||
     typeof SESSION_SECRET !== "string" ||
     SESSION_SECRET.length < 32 ||
     typeof TURNSTILE_SECRET_KEY !== "string" ||
     !TURNSTILE_SECRET_KEY
   ) {
-    return json({
-      error: "تنظیمات امنیتی مدیر در Cloudflare کامل نیست."
-    }, 503);
+    return errorResponse(
+      "تنظیمات امنیتی مدیر در Cloudflare کامل نیست.",
+      503
+    );
   }
 
-  // خواندن محدودشده بدنه درخواست
+  // دریافت بدنه محدودشده
   const raw = await readLimitedBody(
     request,
     MAX_BODY_SIZE
   );
 
   if (raw === null) {
-    return json({
-      error: "درخواست نامعتبر یا بیش از حد بزرگ است."
-    }, 413);
+    return errorResponse(
+      "درخواست نامعتبر یا بیش از حد بزرگ است.",
+      413
+    );
   }
 
   // تجزیه JSON
@@ -205,9 +268,10 @@ export async function onRequestPost({ request, env }) {
   try {
     body = JSON.parse(raw);
   } catch {
-    return json({
-      error: "اطلاعات ورود نامعتبر است."
-    }, 400);
+    return errorResponse(
+      "اطلاعات ورود نامعتبر است.",
+      400
+    );
   }
 
   if (
@@ -215,20 +279,22 @@ export async function onRequestPost({ request, env }) {
     typeof body !== "object" ||
     Array.isArray(body)
   ) {
-    return json({
-      error: "ساختار اطلاعات ورود نامعتبر است."
-    }, 400);
+    return errorResponse(
+      "ساختار اطلاعات ورود نامعتبر است.",
+      400
+    );
   }
 
-  // بررسی فیلدهای ورودی
+  // بررسی ورودی‌ها
   if (
     typeof body.username !== "string" ||
     typeof body.password !== "string" ||
     typeof body.turnstileToken !== "string"
   ) {
-    return json({
-      error: "اطلاعات ورود نامعتبر است."
-    }, 400);
+    return errorResponse(
+      "اطلاعات ورود نامعتبر است.",
+      400
+    );
   }
 
   const username = body.username;
@@ -236,26 +302,51 @@ export async function onRequestPost({ request, env }) {
   const turnstileToken = body.turnstileToken;
 
   if (
-    !username ||
-    username.length > 100 ||
-    !password ||
+    username.length < 1 ||
+    username.length > 128 ||
+    password.length < 1 ||
     password.length > 200 ||
-    !turnstileToken ||
+    turnstileToken.length < 1 ||
     turnstileToken.length > 2048
   ) {
-    return json({
-      error: "نام کاربری، رمز عبور و تأیید امنیتی الزامی هستند."
-    }, 400);
+    return errorResponse(
+      "نام کاربری، رمز عبور و تأیید امنیتی الزامی هستند.",
+      400
+    );
   }
 
-  // شناسایی IP
-  const ip =
-    request.headers.get("CF-Connecting-IP") || "unknown";
+  // دریافت IP معتبر از Cloudflare
+  const ip = request.headers.get(
+    "CF-Connecting-IP"
+  );
 
-  const key =
-    "login-attempts:" + await sha256Hex(ip);
+  if (
+    !ip ||
+    ip.length > 64 ||
+    ip.includes(",")
+  ) {
+    return errorResponse(
+      "شناسایی درخواست امکان‌پذیر نیست.",
+      503
+    );
+  }
 
-  // خواندن شمارنده؛ در صورت خرابی KV ورود متوقف می‌شود
+  // ساخت کلید محدودیت تلاش با کلید محرمانه
+  let key;
+
+  try {
+    key = "login-attempts:" +
+      await sha256Hex(
+        SESSION_SECRET + ":" + ip
+      );
+  } catch {
+    return errorResponse(
+      "بررسی امنیتی موقتاً در دسترس نیست.",
+      503
+    );
+  }
+
+  // خواندن شمارنده تلاش‌ها
   let attempts;
 
   try {
@@ -264,45 +355,60 @@ export async function onRequestPost({ request, env }) {
       key
     );
   } catch {
-    return json({
-      error: "بررسی امنیتی موقتاً در دسترس نیست."
-    }, 503);
+    return errorResponse(
+      "بررسی امنیتی موقتاً در دسترس نیست.",
+      503
+    );
   }
 
   // محدودیت تلاش ورود
   if (attempts.count >= MAX_ATTEMPTS) {
-    return json({
-      error: "تعداد تلاش‌ها زیاد است. ۱۵ دقیقه دیگر دوباره امتحان کنید."
-    }, 429, {
-      "Retry-After": "900"
-    });
+    return json(
+      {
+        error: "تعداد تلاش‌ها زیاد است. ۱۵ دقیقه دیگر دوباره امتحان کنید."
+      },
+      429,
+      {
+        "Retry-After": "900"
+      }
+    );
   }
 
-  // اعتبارسنجی سمت سرور Cloudflare Turnstile
+  // اعتبارسنجی سمت سرور Turnstile
   let verification;
 
   const controller = new AbortController();
+
   const timeout = setTimeout(
     () => controller.abort(),
-    8000
+    VERIFY_TIMEOUT
   );
 
   try {
     const formData = new URLSearchParams();
 
-    formData.set("secret", TURNSTILE_SECRET_KEY);
-    formData.set("response", turnstileToken);
+    formData.set(
+      "secret",
+      TURNSTILE_SECRET_KEY
+    );
 
-    if (ip !== "unknown") {
-      formData.set("remoteip", ip);
-    }
+    formData.set(
+      "response",
+      turnstileToken
+    );
+
+    formData.set(
+      "remoteip",
+      ip
+    );
 
     const verifyResponse = await fetch(
       TURNSTILE_VERIFY_URL,
       {
         method: "POST",
         headers: {
-          "Content-Type": "application/x-www-form-urlencoded"
+          "Content-Type":
+            "application/x-www-form-urlencoded"
         },
         body: formData.toString(),
         signal: controller.signal
@@ -310,30 +416,26 @@ export async function onRequestPost({ request, env }) {
     );
 
     if (!verifyResponse.ok) {
-      return json({
-        error: "سرویس امنیتی Cloudflare موقتاً در دسترس نیست."
-      }, 503);
+      return errorResponse(
+        "سرویس امنیتی Cloudflare موقتاً در دسترس نیست.",
+        503
+      );
     }
 
     verification = await verifyResponse.json();
 
   } catch {
-    return json({
-      error: "بررسی امنیتی موقتاً در دسترس نیست. دوباره تلاش کنید."
-    }, 503);
+    return errorResponse(
+      "بررسی امنیتی موقتاً در دسترس نیست. دوباره تلاش کنید.",
+      503
+    );
 
   } finally {
     clearTimeout(timeout);
   }
 
   // بررسی نتیجه کپچا
-  const captchaValid =
-    verification &&
-    verification.success === true &&
-    verification.hostname === EXPECTED_HOSTNAME &&
-    verification.action === EXPECTED_ACTION;
-
-  if (!captchaValid) {
+  if (!validTurnstileResponse(verification)) {
     try {
       await saveFailedAttempt(
         env.POOYESH_KV,
@@ -341,14 +443,16 @@ export async function onRequestPost({ request, env }) {
         attempts
       );
     } catch {
-      return json({
-        error: "ثبت وضعیت امنیتی ناموفق بود. دوباره تلاش کنید."
-      }, 503);
+      return errorResponse(
+        "ثبت وضعیت امنیتی ناموفق بود.",
+        503
+      );
     }
 
-    return json({
-      error: "تأیید امنیتی معتبر نیست. لطفاً دوباره کپچا را انجام دهید."
-    }, 403);
+    return errorResponse(
+      "تأیید امنیتی معتبر نیست. لطفاً دوباره کپچا را انجام دهید.",
+      403
+    );
   }
 
   // بررسی نام کاربری و رمز عبور
@@ -370,42 +474,56 @@ export async function onRequestPost({ request, env }) {
         attempts
       );
     } catch {
-      return json({
-        error: "ثبت وضعیت امنیتی ناموفق بود. دوباره تلاش کنید."
-      }, 503);
+      return errorResponse(
+        "ثبت وضعیت امنیتی ناموفق بود.",
+        503
+      );
     }
 
-    return json({
-      error: "نام کاربری یا رمز عبور اشتباه است."
-    }, 401);
+    return errorResponse(
+      "نام کاربری یا رمز عبور اشتباه است.",
+      401
+    );
   }
 
-  // ساخت نشست مدیر
+  // ساخت نشست امن
   let token;
 
   try {
-    token = await makeSession(username, env);
+    token = await makeSession(
+      username,
+      env
+    );
   } catch {
-    return json({
-      error: "ساخت نشست امن امکان‌پذیر نیست."
-    }, 503);
+    return errorResponse(
+      "ساخت نشست امن امکان‌پذیر نیست.",
+      503
+    );
   }
 
   // پاک‌کردن شمارنده پس از ورود موفق
   try {
     await env.POOYESH_KV.delete(key);
   } catch {
-    return json({
-      error: "ورود موقتاً امکان‌پذیر نیست. دوباره تلاش کنید."
-    }, 503);
+    return errorResponse(
+      "ورود موقتاً امکان‌پذیر نیست. دوباره تلاش کنید.",
+      503
+    );
   }
 
   // ارسال کوکی امن
-  return json(
-    { ok: true },
-    200,
-    {
-      "set-cookie": sessionCookie(token)
-    }
-  );
+  try {
+    return json(
+      { ok: true },
+      200,
+      {
+        "set-cookie": sessionCookie(token)
+      }
+    );
+  } catch {
+    return errorResponse(
+      "ایجاد نشست امن امکان‌پذیر نیست.",
+      503
+    );
+  }
 }
