@@ -3,6 +3,7 @@ const COOKIE_NAME = "pooyesh_admin_session";
 const SESSION_DURATION = 2 * 60 * 60;
 const MAX_TOKEN_LENGTH = 4096;
 const MAX_CLOCK_SKEW = 30;
+const SESSION_KEY_PREFIX = "admin-session:";
 
 // پاسخ JSON
 export function json(data, status = 200, headers = {}) {
@@ -24,8 +25,8 @@ export function validOrigin(request) {
   if (!origin) return false;
 
   try {
-    const requestOrigin = new URL(request.url).origin;
-    return new URL(origin).origin === requestOrigin;
+    return new URL(origin).origin ===
+      new URL(request.url).origin;
   } catch {
     return false;
   }
@@ -107,13 +108,97 @@ async function sign(value, secret) {
   );
 }
 
-// ساخت نشست مدیر
-export async function makeSession(username, env) {
+// ساخت کلید نشست در KV
+function sessionKey(sessionId) {
+  return SESSION_KEY_PREFIX + sessionId;
+}
+
+// اعتبارسنجی تنظیمات نشست
+function validSessionEnvironment(env) {
+  return (
+    typeof env?.SESSION_SECRET === "string" &&
+    env.SESSION_SECRET.length >= 32 &&
+    env.POOYESH_KV &&
+    typeof env.POOYESH_KV.put === "function" &&
+    typeof env.POOYESH_KV.get === "function" &&
+    typeof env.POOYESH_KV.delete === "function"
+  );
+}
+
+// اعتبارسنجی ساختار اطلاعات نشست
+function validSessionPayload(payload) {
+  const now = Math.floor(Date.now() / 1000);
+
+  return (
+    payload &&
+    typeof payload.sub === "string" &&
+    payload.sub.length >= 1 &&
+    payload.sub.length <= 128 &&
+    typeof payload.sid === "string" &&
+    /^[0-9a-f-]{36}$/i.test(payload.sid) &&
+    Number.isSafeInteger(payload.iat) &&
+    Number.isSafeInteger(payload.exp) &&
+    payload.iat > 0 &&
+    payload.iat <= now + MAX_CLOCK_SKEW &&
+    payload.exp > payload.iat &&
+    payload.exp > now &&
+    payload.exp - payload.iat <= SESSION_DURATION
+  );
+}
+
+// بررسی امضا و محتوای توکن
+async function verifySessionToken(token, env) {
   if (
-    typeof env.SESSION_SECRET !== "string" ||
-    env.SESSION_SECRET.length < 32
+    typeof token !== "string" ||
+    token.length > MAX_TOKEN_LENGTH
   ) {
-    throw new Error("Invalid session secret");
+    return null;
+  }
+
+  const parts = token.split(".");
+
+  if (
+    parts.length !== 2 ||
+    !parts[0] ||
+    !parts[1] ||
+    parts[1].length !== 43
+  ) {
+    return null;
+  }
+
+  try {
+    const expected = await sign(
+      parts[0],
+      env.SESSION_SECRET
+    );
+
+    if (
+      !constantTimeTextEqual(
+        parts[1],
+        expected
+      )
+    ) {
+      return null;
+    }
+
+    const payload = JSON.parse(
+      base64urlDecodeText(parts[0])
+    );
+
+    if (!validSessionPayload(payload)) {
+      return null;
+    }
+
+    return payload;
+  } catch {
+    return null;
+  }
+}
+
+// ساخت نشست مدیر و ثبت آن در KV
+export async function makeSession(username, env) {
+  if (!validSessionEnvironment(env)) {
+    throw new Error("Invalid session environment");
   }
 
   if (
@@ -125,13 +210,17 @@ export async function makeSession(username, env) {
   }
 
   const issuedAt = Math.floor(Date.now() / 1000);
+  const sessionId = crypto.randomUUID();
+
+  const payloadObject = {
+    sub: username,
+    sid: sessionId,
+    iat: issuedAt,
+    exp: issuedAt + SESSION_DURATION
+  };
 
   const payload = base64urlEncodeText(
-    JSON.stringify({
-      sub: username,
-      iat: issuedAt,
-      exp: issuedAt + SESSION_DURATION
-    })
+    JSON.stringify(payloadObject)
   );
 
   const signature = await sign(
@@ -139,7 +228,23 @@ export async function makeSession(username, env) {
     env.SESSION_SECRET
   );
 
-  return `${payload}.${signature}`;
+  const token = `${payload}.${signature}`;
+
+  // ثبت نشست در فضای ذخیره‌سازی
+  await env.POOYESH_KV.put(
+    sessionKey(sessionId),
+    JSON.stringify({
+      sub: username,
+      sid: sessionId,
+      exp: payloadObject.exp,
+      revoked: false
+    }),
+    {
+      expirationTtl: SESSION_DURATION
+    }
+  );
+
+  return token;
 }
 
 // تنظیم کوکی امن
@@ -185,12 +290,9 @@ export function getCookie(request, name) {
   }
 }
 
-// بررسی اعتبار نشست مدیر
+// بررسی اعتبار نشست مدیر با کنترل KV
 export async function isAdmin(request, env) {
-  if (
-    typeof env.SESSION_SECRET !== "string" ||
-    env.SESSION_SECRET.length < 32
-  ) {
+  if (!validSessionEnvironment(env)) {
     return false;
   }
 
@@ -199,71 +301,84 @@ export async function isAdmin(request, env) {
     COOKIE_NAME
   );
 
-  if (
-    !token ||
-    token.length > MAX_TOKEN_LENGTH
-  ) {
-    return false;
-  }
+  if (!token) return false;
 
-  const parts = token.split(".");
+  const payload = await verifySessionToken(
+    token,
+    env
+  );
 
-  if (
-    parts.length !== 2 ||
-    !parts[0] ||
-    !parts[1] ||
-    parts[1].length !== 43
-  ) {
-    return false;
-  }
+  if (!payload) return false;
 
   try {
-    const expected = await sign(
-      parts[0],
-      env.SESSION_SECRET
+    const stored = await env.POOYESH_KV.get(
+      sessionKey(payload.sid),
+      "json"
     );
 
     if (
-      !constantTimeTextEqual(
-        parts[1],
-        expected
-      )
-    ) {
-      return false;
-    }
-
-    const payload = JSON.parse(
-      base64urlDecodeText(parts[0])
-    );
-
-    const now = Math.floor(Date.now() / 1000);
-
-    if (
-      !payload ||
-      typeof payload.sub !== "string" ||
-      payload.sub.length < 1 ||
-      payload.sub.length > 128 ||
-      !Number.isSafeInteger(payload.iat) ||
-      !Number.isSafeInteger(payload.exp)
-    ) {
-      return false;
-    }
-
-    if (
-      payload.iat <= 0 ||
-      payload.iat > now + MAX_CLOCK_SKEW ||
-      payload.exp <= payload.iat ||
-      payload.exp <= now ||
-      payload.exp - payload.iat > SESSION_DURATION
+      !stored ||
+      stored.revoked !== false ||
+      stored.sid !== payload.sid ||
+      stored.sub !== payload.sub ||
+      stored.exp !== payload.exp
     ) {
       return false;
     }
 
     return true;
-
   } catch {
+    // در صورت خرابی KV دسترسی مدیر رد می‌شود
     return false;
   }
+}
+
+// ابطال نشست مدیر در KV
+export async function revokeSession(request, env) {
+  if (!validSessionEnvironment(env)) {
+    throw new Error("Invalid session environment");
+  }
+
+  const token = getCookie(
+    request,
+    COOKIE_NAME
+  );
+
+  if (!token) {
+    return true;
+  }
+
+  const payload = await verifySessionToken(
+    token,
+    env
+  );
+
+  // توکن نامعتبر اجازه دسترسی ندارد
+  if (!payload) {
+    return true;
+  }
+
+  const key = sessionKey(payload.sid);
+
+  const stored = await env.POOYESH_KV.get(
+    key,
+    "json"
+  );
+
+  if (!stored) {
+    return true;
+  }
+
+  if (
+    stored.sid !== payload.sid ||
+    stored.sub !== payload.sub
+  ) {
+    throw new Error("Session record mismatch");
+  }
+
+  await env.POOYESH_KV.delete(key);
+
+  return true;
 }
 
 // SHA-256
