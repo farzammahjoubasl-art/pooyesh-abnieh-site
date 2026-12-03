@@ -3,7 +3,10 @@ import { json, isAdmin } from "../../_shared.js";
 
 export async function onRequestGet({ request, env }) {
   try {
-    const authenticated = await isAdmin(request, env);
+    const authenticated = await isAdmin(
+      request,
+      env
+    );
 
     return json(
       {
@@ -11,17 +14,22 @@ export async function onRequestGet({ request, env }) {
       },
       200,
       {
-        "cache-control": "no-store, private"
+        "cache-control": "no-store, private",
+        "pragma": "no-cache",
+        "vary": "Cookie"
       }
     );
-  } catch (error) {
+
+  } catch {
     return json(
       {
         authenticated: false
       },
-      401,
+      200,
       {
-        "cache-control": "no-store, private"
+        "cache-control": "no-store, private",
+        "pragma": "no-cache",
+        "vary": "Cookie"
       }
     );
   }
