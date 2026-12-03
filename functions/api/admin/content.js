@@ -3,11 +3,11 @@ import { json, isAdmin, validOrigin } from "../../_shared.js";
 
 const KEY = "site-content";
 
-// Cloudflare KV maximum value is 25 MiB.
-// Keep a safety margin below that limit.
 const MAX_BODY_BYTES = 24 * 1024 * 1024;
 const MAX_IMAGE_CHARS = 2 * 1024 * 1024;
-const MAX_TOTAL_IMAGE_CHARS = 23 * 1024 * 1024;
+const MAX_STORY_CHARS = 2 * 1024 * 1024;
+const MAX_TOTAL_MEDIA_CHARS = 23 * 1024 * 1024;
+const MAX_STORIES = 8;
 
 const defaults = {
   companyTitle: "شرکت راه و ساختمانی",
@@ -43,23 +43,16 @@ const defaults = {
       description: "دقت در جزئیات، از پی تا سقف",
       image: ""
     }
-  ]
+  ],
+  stories: []
 };
 
 const allowedTextFields = [
-  "companyTitle",
-  "brandName",
-  "slogan",
-  "heroTitle",
-  "heroDescription",
-  "aboutTitle",
-  "aboutText",
-  "phone",
-  "email",
-  "address",
-  "ceoName",
-  "ceoRole",
-  "ceoMessage"
+  "companyTitle", "brandName", "slogan",
+  "heroTitle", "heroDescription",
+  "aboutTitle", "aboutText",
+  "phone", "email", "address",
+  "ceoName", "ceoRole", "ceoMessage"
 ];
 
 function error(message, status = 400) {
@@ -71,12 +64,8 @@ function validateImage(value, fieldName) {
     return "";
   }
 
-  if (typeof value !== "string") {
-    throw new Error(fieldName + ": ساختار تصویر نامعتبر است.");
-  }
-
-  if (value.length > MAX_IMAGE_CHARS) {
-    throw new Error(fieldName + ": حجم تصویر بیش از حد مجاز است.");
+  if (typeof value !== "string" || value.length > MAX_IMAGE_CHARS) {
+    throw new Error(fieldName + ": حجم یا ساختار تصویر نامعتبر است.");
   }
 
   const pattern =
@@ -89,45 +78,95 @@ function validateImage(value, fieldName) {
   return value;
 }
 
+function validateMedia(value, type, fieldName) {
+  if (typeof value !== "string" || value.length > MAX_STORY_CHARS) {
+    throw new Error(fieldName + ": حجم فایل بیش از حد مجاز است.");
+  }
+
+  const imagePattern =
+    /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/;
+
+  const videoPattern =
+    /^data:video\/(mp4|webm);base64,([A-Za-z0-9+/]+={0,2})$/;
+
+  if (type === "image" && !imagePattern.test(value)) {
+    throw new Error(fieldName + ": فرمت عکس معتبر نیست.");
+  }
+
+  if (type === "video" && !videoPattern.test(value)) {
+    throw new Error(fieldName + ": فقط ویدئوی MP4 یا WebM مجاز است.");
+  }
+
+  if (type !== "image" && type !== "video") {
+    throw new Error(fieldName + ": نوع استوری معتبر نیست.");
+  }
+
+  return value;
+}
+
 function validateItems(items, fieldName) {
   if (!Array.isArray(items) || items.length > 100) {
     throw new Error("فهرست " + fieldName + " نامعتبر است.");
   }
 
   return items.map((item, index) => {
-    if (
-      !item ||
-      typeof item !== "object" ||
-      Array.isArray(item)
-    ) {
-      throw new Error(
-        fieldName + " شماره " + (index + 1) + " نامعتبر است."
-      );
+    if (!item || typeof item !== "object" || Array.isArray(item)) {
+      throw new Error(fieldName + " شماره " + (index + 1) + " نامعتبر است.");
     }
 
     const title = item.title ?? "";
     const description = item.description ?? "";
 
-    if (
-      typeof title !== "string" ||
-      title.length > 1000
-    ) {
+    if (typeof title !== "string" || title.length > 1000) {
       throw new Error("عنوان یکی از موارد " + fieldName + " نامعتبر است.");
     }
 
-    if (
-      typeof description !== "string" ||
-      description.length > 12000
-    ) {
+    if (typeof description !== "string" || description.length > 12000) {
       throw new Error("توضیحات یکی از موارد " + fieldName + " نامعتبر است.");
     }
 
     return {
       title: title.trim(),
       description: description.trim(),
-      image: validateImage(
-        item.image,
-        fieldName + " شماره " + (index + 1)
+      image: validateImage(item.image, fieldName + " شماره " + (index + 1))
+    };
+  });
+}
+
+function validateStories(stories) {
+  if (!Array.isArray(stories) || stories.length > MAX_STORIES) {
+    throw new Error("حداکثر ۸ استوری می‌توان ثبت کرد.");
+  }
+
+  return stories.map((story, index) => {
+    if (!story || typeof story !== "object" || Array.isArray(story)) {
+      throw new Error("ساختار استوری شماره " + (index + 1) + " نامعتبر است.");
+    }
+
+    const id = story.id;
+    const title = story.title ?? "";
+    const type = story.type;
+    const dataUrl = story.dataUrl;
+
+    if (
+      typeof id !== "string" ||
+      !/^[a-zA-Z0-9_-]{1,80}$/.test(id)
+    ) {
+      throw new Error("شناسه استوری معتبر نیست.");
+    }
+
+    if (typeof title !== "string" || title.length > 120) {
+      throw new Error("عنوان استوری نامعتبر است.");
+    }
+
+    return {
+      id,
+      title: title.trim(),
+      type,
+      dataUrl: validateMedia(
+        dataUrl,
+        type,
+        "استوری شماره " + (index + 1)
       )
     };
   });
@@ -148,10 +187,10 @@ export async function onRequestGet({ request, env }) {
 
     return json({
       ...defaults,
-      ...(data || {})
+      ...(data || {}),
+      stories: Array.isArray(data?.stories) ? data.stories : []
     });
-
-  } catch (e) {
+  } catch {
     return error("خواندن اطلاعات از فضای ذخیره‌سازی ناموفق بود.", 503);
   }
 }
@@ -170,9 +209,7 @@ export async function onRequestPut({ request, env }) {
     return error("اتصال POOYESH_KV تنظیم نشده است.", 503);
   }
 
-  const contentLength = Number(
-    request.headers.get("content-length") || 0
-  );
+  const contentLength = Number(request.headers.get("content-length") || 0);
 
   if (contentLength > MAX_BODY_BYTES) {
     return error("حجم اطلاعات بیش از حد مجاز است.", 413);
@@ -182,13 +219,11 @@ export async function onRequestPut({ request, env }) {
 
   try {
     raw = await request.text();
-  } catch (e) {
+  } catch {
     return error("دریافت اطلاعات ناموفق بود.", 400);
   }
 
-  const bodySize = new TextEncoder().encode(raw).byteLength;
-
-  if (bodySize > MAX_BODY_BYTES) {
+  if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) {
     return error("حجم اطلاعات بیش از حد مجاز است.", 413);
   }
 
@@ -196,99 +231,56 @@ export async function onRequestPut({ request, env }) {
 
   try {
     data = JSON.parse(raw || "{}");
-  } catch (e) {
+  } catch {
     return error("ساختار اطلاعات نامعتبر است.", 400);
   }
 
-  if (
-    !data ||
-    typeof data !== "object" ||
-    Array.isArray(data)
-  ) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
     return error("ساختار اطلاعات نامعتبر است.", 400);
   }
 
   const clean = {};
 
   try {
-    // Validate text fields.
     for (const key of allowedTextFields) {
       if (data[key] === undefined) continue;
 
-      if (
-        typeof data[key] !== "string" ||
-        data[key].length > 12000
-      ) {
-        throw new Error(
-          "فیلد متنی " + key + " نامعتبر یا بیش از حد طولانی است."
-        );
+      if (typeof data[key] !== "string" || data[key].length > 12000) {
+        throw new Error("فیلد متنی " + key + " نامعتبر است.");
       }
 
       clean[key] = data[key].trim();
     }
 
-    // Validate company logo.
     if (data.logoDataUrl !== undefined) {
-      clean.logoDataUrl = validateImage(
-        data.logoDataUrl,
-        "لوگوی شرکت"
-      );
+      clean.logoDataUrl = validateImage(data.logoDataUrl, "لوگوی شرکت");
     }
 
-    // Validate CEO image.
     if (data.ceoImageDataUrl !== undefined) {
-      clean.ceoImageDataUrl = validateImage(
-        data.ceoImageDataUrl,
-        "تصویر مدیرعامل"
-      );
+      clean.ceoImageDataUrl = validateImage(data.ceoImageDataUrl, "تصویر مدیرعامل");
     }
 
-    // Validate service images and information.
     if (data.services !== undefined) {
-      clean.services = validateItems(
-        data.services,
-        "خدمات"
-      );
+      clean.services = validateItems(data.services, "خدمات");
     }
 
-    // Validate project images and information.
     if (data.projects !== undefined) {
-      clean.projects = validateItems(
-        data.projects,
-        "پروژه‌ها"
-      );
+      clean.projects = validateItems(data.projects, "پروژه‌ها");
     }
 
-    // Check total image data size.
-    let totalImages = 0;
-
-    totalImages += (clean.logoDataUrl || "").length;
-    totalImages += (clean.ceoImageDataUrl || "").length;
-
-    for (const item of clean.services || []) {
-      totalImages += item.image.length;
-    }
-
-    for (const item of clean.projects || []) {
-      totalImages += item.image.length;
-    }
-
-    if (totalImages > MAX_TOTAL_IMAGE_CHARS) {
-      throw new Error(
-        "حجم مجموع تصاویر بیش از ظرفیت مجاز است. تصاویر را کوچک‌تر انتخاب کنید."
-      );
+    if (data.stories !== undefined) {
+      clean.stories = validateStories(data.stories);
     }
 
   } catch (e) {
     return error(e.message || "اطلاعات ارسالی نامعتبر است.", 400);
   }
 
-  // Read previous content before updating.
   let previous;
 
   try {
     previous = await env.POOYESH_KV.get(KEY, "json");
-  } catch (e) {
+  } catch {
     return error("خواندن اطلاعات قبلی ناموفق بود؛ اطلاعات قبلی حفظ شده‌اند.", 503);
   }
 
@@ -298,17 +290,33 @@ export async function onRequestPut({ request, env }) {
     ...clean
   };
 
-  const finalJSON = JSON.stringify(finalData);
-  const finalSize = new TextEncoder().encode(finalJSON).byteLength;
+  let totalMedia = 0;
 
-  if (finalSize > MAX_BODY_BYTES) {
-    return error(
-      "حجم نهایی اطلاعات برای ذخیره در KV بیش از حد مجاز است.",
-      413
-    );
+  totalMedia += (finalData.logoDataUrl || "").length;
+  totalMedia += (finalData.ceoImageDataUrl || "").length;
+
+  for (const item of finalData.services || []) {
+    totalMedia += (item.image || "").length;
   }
 
-  // Save to Cloudflare KV.
+  for (const item of finalData.projects || []) {
+    totalMedia += (item.image || "").length;
+  }
+
+  for (const story of finalData.stories || []) {
+    totalMedia += (story.dataUrl || "").length;
+  }
+
+  if (totalMedia > MAX_TOTAL_MEDIA_CHARS) {
+    return error("حجم مجموع تصاویر و استوری‌ها بیش از ظرفیت مجاز است.", 413);
+  }
+
+  const finalJSON = JSON.stringify(finalData);
+
+  if (new TextEncoder().encode(finalJSON).byteLength > MAX_BODY_BYTES) {
+    return error("حجم نهایی اطلاعات برای ذخیره در KV بیش از حد مجاز است.", 413);
+  }
+
   try {
     await env.POOYESH_KV.put(KEY, finalJSON);
 
@@ -317,11 +325,7 @@ export async function onRequestPut({ request, env }) {
       message: "اطلاعات با موفقیت ذخیره شد.",
       savedAt: new Date().toISOString()
     });
-
-  } catch (e) {
-    return error(
-      "ذخیره‌سازی در Cloudflare KV ناموفق بود. اطلاعات قبلی تغییر نکرده‌اند.",
-      500
-    );
+  } catch {
+    return error("ذخیره‌سازی در Cloudflare KV ناموفق بود.", 500);
   }
 }
