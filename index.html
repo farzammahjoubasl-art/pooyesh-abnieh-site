@@ -877,6 +877,84 @@
         animation: none !important;
       }
     }
+
+    /* بهبود خوانایی و تراز بخش «درباره ما» */
+    #about .about-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: clamp(32px, 5vw, 64px);
+    }
+    #about .about-text {
+      min-width: 0;
+      max-width: 590px;
+      justify-self: end;
+      text-align: right;
+    }
+    #about .about-text .section-title {
+      max-width: 100%;
+      font-size: clamp(2rem, 3.25vw, 2.8rem);
+      line-height: 1.5;
+      letter-spacing: -.025em;
+      margin: 12px 0 22px;
+      text-align: right;
+      text-wrap: balance;
+    }
+    #about .about-text .section-copy {
+      max-width: 100%;
+      margin: 0 0 24px;
+      font-size: .98rem;
+      line-height: 2.15;
+      text-align: right;
+      text-align-last: right;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+    #about .feature-list {
+      gap: 14px 22px;
+      margin: 24px 0 30px;
+    }
+    #about .feature {
+      min-width: 0;
+      line-height: 1.9;
+      font-size: .86rem;
+    }
+    #about .about-text > .btn {
+      margin-top: 2px;
+    }
+
+    @media(max-width:760px) {
+      #about .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 32px;
+      }
+      #about .about-text {
+        max-width: none;
+        width: 100%;
+      }
+      #about .about-text .section-title {
+        font-size: clamp(1.85rem, 7.5vw, 2.35rem);
+        line-height: 1.55;
+        margin-bottom: 16px;
+      }
+      #about .about-text .section-copy {
+        font-size: .94rem;
+        line-height: 2.05;
+        margin-bottom: 22px;
+      }
+      #about .feature-list {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px 14px;
+      }
+      #about .feature {
+        font-size: .8rem;
+      }
+    }
+
+    @media(max-width:420px) {
+      #about .feature-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+      }
+    }
   
     /* اصلاح چیدمان مدیرعامل فقط در نمایشگرهای دسکتاپ */
     @media (min-width:761px) {
