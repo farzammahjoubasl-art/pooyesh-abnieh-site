@@ -525,11 +525,12 @@
     .service-image {
       display: block;
       width: calc(100% + 60px);
-      height: 175px;
-      object-fit: cover;
+      height: 210px;
+      object-fit: contain;
+      object-position: center;
       margin: -30px -30px 22px;
       border-radius: 18px 18px 0 0;
-      background: #e8e7e2;
+      background: #f5f4f0;
     }
     .service-card.has-image { padding-top: 30px; }
     .service-card.has-image .service-number { display: block; }
@@ -545,8 +546,18 @@
       color: white;
     }
     .project:first-child { min-height: 490px; grid-row: span 2; }
-    .project img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; transition: transform .7s; }
-    .project:hover img { transform: scale(1.06); }
+    .project img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      object-fit: contain;
+      object-position: center;
+      background: #e8e7e2;
+      transition: opacity .35s;
+    }
+    .project:hover img { opacity: .96; }
     .project:after {
       content: '';
       position: absolute;
@@ -806,7 +817,11 @@
       .feature-list { gap: 12px; }
       .services-grid { grid-template-columns: 1fr; }
       .service-card { min-height: 235px; }
-      .service-image { height: 190px; }
+      .service-image {
+        height: 210px;
+        object-fit: contain;
+        object-position: center;
+      }
       .projects-grid { grid-template-columns: 1fr; }
       .project,.project:first-child { min-height: 340px; }
       .process-grid { grid-template-columns: 1fr 1fr; gap: 30px 18px; }
