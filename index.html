@@ -862,6 +862,55 @@
         animation: none !important;
       }
     }
+  
+    /* اصلاح چیدمان مدیرعامل فقط در نمایشگرهای دسکتاپ */
+    @media (min-width:761px) {
+      .ceo-section > .container > .eyebrow,
+      .ceo-section > .container > .section-title {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .ceo-card {
+        grid-template-columns: minmax(0,1fr);
+        justify-items: center;
+        text-align: center;
+      }
+
+      .ceo-photo {
+        width: min(100%,380px);
+        height: auto;
+        max-height: 520px;
+        object-fit: contain;
+        object-position: center;
+        margin: 0 auto;
+      }
+
+      .ceo-card > div:last-child {
+        width: 100%;
+        text-align: center;
+      }
+
+      .ceo-role {
+        text-align: center;
+      }
+
+      .ceo-name {
+        white-space: nowrap;
+        text-align: center;
+      }
+
+      .ceo-message {
+        max-width: 760px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .ceo-placeholder {
+        justify-self: center;
+      }
+    }
+
   </style>
 </head>
 
