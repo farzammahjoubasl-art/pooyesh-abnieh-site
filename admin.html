@@ -388,7 +388,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.9}
   <section class="tab-content" id="tab-projects">
     <div class="panel">
       <h2>مدیریت پروژه‌ها</h2>
-      <p class="muted">تصاویر پروژه‌ها با ابعاد ۱۲۰۰×۸۰۰ و نسبت ۳:۲ آماده می‌شوند.</p>
+      <p class="muted">تصاویر پروژه‌ها بدون برش و با حفظ نسبت اصلی ذخیره می‌شوند.</p>
       <div id="projectsList"></div>
       <div class="actions">
         <button class="btn btn-dark" id="addProjectBtn" type="button">+ افزودن پروژه جدید</button>
@@ -887,7 +887,8 @@ function createImageControls(
   labelText,
   altText,
   onChange,
-  onRemove
+  onRemove,
+  imageProcessor=compressProjectServiceImage
 ){
   const imageRow=document.createElement('div');
   imageRow.className='image-row';
@@ -912,7 +913,7 @@ function createImageControls(
     try{
       preview.style.opacity='.5';
 
-      const image=await compressProjectServiceImage(selected);
+      const image=await imageProcessor(selected);
 
       onChange(image);
       preview.src=image;
@@ -1078,7 +1079,8 @@ function renderProjects(){
       'انتخاب تصویر پروژه',
       'تصویر پروژه',
       image=>state.projects[index].image=image,
-      ()=>state.projects[index].image=''
+      ()=>state.projects[index].image='',
+      compressProjectImage
     );
 
     card.append(head,fields,imageRow);
@@ -1436,6 +1438,65 @@ async function compressProjectServiceImage(file){
   );
 
   let quality=.82;
+  let output=canvas.toDataURL('image/jpeg',quality);
+
+  while(output.length>180000 && quality>.46){
+    quality-=.06;
+    output=canvas.toDataURL('image/jpeg',quality);
+  }
+
+  if(output.length>220000){
+    throw new Error('حجم تصویر هنوز زیاد است. لطفاً تصویر دیگری انتخاب کن.');
+  }
+
+  return output;
+}
+
+
+/* Project images: preserve the complete photo without cropping */
+
+async function compressProjectImage(file){
+  if(
+    !file ||
+    !['image/jpeg','image/png','image/webp'].includes(file.type)
+  ){
+    throw new Error('فقط تصاویر JPG، PNG یا WebP مجاز هستند.');
+  }
+
+  if(file.size>12*1024*1024){
+    throw new Error('حجم تصویر اولیه نباید بیشتر از ۱۲ مگابایت باشد.');
+  }
+
+  const dataUrl=await readImage(file);
+  const image=new Image();
+
+  await new Promise((resolve,reject)=>{
+    image.onload=resolve;
+    image.onerror=()=>reject(new Error('بازکردن تصویر ناموفق بود.'));
+    image.src=dataUrl;
+  });
+
+  const maxSide=1600;
+  const scale=Math.min(1,maxSide/Math.max(image.width,image.height));
+  const width=Math.max(1,Math.round(image.width*scale));
+  const height=Math.max(1,Math.round(image.height*scale));
+
+  const canvas=document.createElement('canvas');
+  canvas.width=width;
+  canvas.height=height;
+
+  const context=canvas.getContext('2d');
+  if(!context){
+    throw new Error('پردازش تصویر ممکن نیست.');
+  }
+
+  context.fillStyle='#ffffff';
+  context.fillRect(0,0,width,height);
+  context.imageSmoothingEnabled=true;
+  context.imageSmoothingQuality='high';
+  context.drawImage(image,0,0,width,height);
+
+  let quality=.84;
   let output=canvas.toDataURL('image/jpeg',quality);
 
   while(output.length>180000 && quality>.46){
