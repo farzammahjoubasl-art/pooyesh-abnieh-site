@@ -552,9 +552,10 @@
       height: 100%;
       position: absolute;
       inset: 0;
-      object-fit: cover;
+      /* نمایش کامل تصویر پروژه بدون برش */
+      object-fit: contain;
       object-position: center;
-      background: transparent;
+      background: #172839;
       transition: opacity .35s;
     }
     .project:hover img { opacity: .96; }
@@ -823,7 +824,10 @@
         object-position: center;
       }
       .projects-grid { grid-template-columns: 1fr; }
-      .project,.project:first-child { min-height: 340px; }
+      .project,.project:first-child {
+        min-height: 0;
+        aspect-ratio: 4 / 5;
+      }
       .process-grid { grid-template-columns: 1fr 1fr; gap: 30px 18px; }
       .contact-wrap { grid-template-columns: 1fr; }
       .contact-card,.contact-form { padding: 26px; }
