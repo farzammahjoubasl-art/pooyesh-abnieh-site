@@ -865,6 +865,15 @@
     @media(max-width:420px) {
       .brand-name { font-size: .9rem; }
       .brand-mark { width: 40px; height: 40px; }
+      /* لوگوی سربرگ موبایل: بزرگ‌نمایی ملایم داخل قاب، بدون کشیدگی */
+      .topbar .brand-mark img {
+        width: 124%;
+        height: 124%;
+        max-width: none;
+        padding: 0;
+        object-fit: contain;
+        object-position: center;
+      }
       .trust-inner { grid-template-columns: 1fr 1fr; }
       .trust-item { gap: 8px; }
       .trust-item b { font-size: .75rem; }
