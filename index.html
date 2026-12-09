@@ -1075,10 +1075,108 @@
       }
     }
 
+
+    /* صفحه انتظار اولیه با لوگوی رسمی شرکت */
+    #siteLoader {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at 50% 38%, rgba(217,170,86,.12), transparent 42%),
+        linear-gradient(145deg, #101d2b, #172839);
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .45s ease, visibility .45s ease;
+    }
+    #siteLoader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .site-loader-inner {
+      width: min(390px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 17px;
+    }
+    .site-loader-logo-wrap {
+      width: min(300px, 82vw);
+      padding: 13px;
+      overflow: hidden;
+      border: 1px solid rgba(217,170,86,.65);
+      border-radius: 20px;
+      background: #f5f4f0;
+      box-shadow: 0 18px 60px rgba(0,0,0,.28), 0 0 35px rgba(217,170,86,.09);
+    }
+    .site-loader-logo {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 230px;
+      object-fit: contain;
+    }
+    .site-loader-title {
+      margin: 3px 0 0;
+      color: #f5f4f0;
+      font-size: clamp(1.05rem, 4vw, 1.28rem);
+      font-weight: 800;
+    }
+    .site-loader-message {
+      margin: -10px 0 0;
+      color: #d7dfe6;
+      font-size: .88rem;
+    }
+    .site-loader-track {
+      width: min(245px, 75vw);
+      height: 4px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: rgba(255,255,255,.16);
+    }
+    .site-loader-track span {
+      display: block;
+      width: 38%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #d9aa56, #f0cb83);
+      animation: siteLoaderProgress 1.35s ease-in-out infinite;
+    }
+    .site-loader-caption {
+      margin: -8px 0 0;
+      color: #d9aa56;
+      font-size: .76rem;
+      letter-spacing: .02em;
+    }
+    @keyframes siteLoaderProgress {
+      0% { transform: translateX(260%); }
+      100% { transform: translateX(-260%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #siteLoader { transition: none; }
+      .site-loader-track span { animation: none; width: 65%; }
+    }
+
   </style>
 </head>
 
 <body>
+  <div id="siteLoader" role="status" aria-live="polite" aria-label="در حال بارگذاری وب‌سایت">
+    <div class="site-loader-inner">
+      <div class="site-loader-logo-wrap">
+        <img class="site-loader-logo" src="assets/pooyesh-mark.jpg" alt="لوگوی رسمی شرکت پویش ابنیه تبریز" fetchpriority="high">
+      </div>
+      <h1 class="site-loader-title">پویش ابنیه تبریز</h1>
+      <p class="site-loader-message">لطفاً کمی صبر کنید</p>
+      <div class="site-loader-track" aria-hidden="true"><span></span></div>
+      <p class="site-loader-caption">در حال آماده‌سازی وب‌سایت...</p>
+    </div>
+  </div>
   <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
 
   <header class="topbar">
@@ -1797,7 +1895,37 @@
         }
       };
 
-      loadSiteContent();
+      // نگه‌داشتن صفحه انتظار تا بارگذاری صفحه، فونت‌ها و اطلاعات اصلی سایت
+      window.__siteContentPromise = loadSiteContent();
+
+      const hideSiteLoader = () => {
+        const loader = byId('siteLoader');
+        if (!loader || loader.classList.contains('is-hidden')) return;
+        loader.classList.add('is-hidden');
+        window.setTimeout(() => loader.remove(), 550);
+      };
+
+      const pageLoadPromise = new Promise(resolve => {
+        if (document.readyState === 'complete') {
+          resolve();
+        } else {
+          window.addEventListener('load', resolve, { once: true });
+        }
+      });
+
+      Promise.allSettled([
+        pageLoadPromise,
+        window.__siteContentPromise,
+        document.fonts && document.fonts.ready
+          ? document.fonts.ready
+          : Promise.resolve()
+      ]).then(() => {
+        // یک مکث کوتاه برای انتقال نرم از صفحه انتظار به سایت
+        window.setTimeout(hideSiteLoader, 250);
+      });
+
+      // اگر سرویس یا شبکه پاسخ نداد، بازدیدکننده پشت صفحه انتظار نماند
+      window.setTimeout(hideSiteLoader, 12000);
 
       // آماده‌سازی پیام تماس
       const form = byId('contactForm');
