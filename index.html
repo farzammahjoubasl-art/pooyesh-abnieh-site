@@ -1896,8 +1896,96 @@
         }
       };
 
-      // نگه‌داشتن صفحه انتظار تا بارگذاری صفحه، فونت‌ها و اطلاعات اصلی سایت
+      // انتظار تا آماده‌شدن واقعی تصاویر صفحه، محتوای پنل و فونت‌ها
       window.__siteContentPromise = loadSiteContent();
+
+      const waitForImage = image => {
+        if (!image || !image.getAttribute('src')) return Promise.resolve();
+
+        // تصاویر بخش‌های پایین صفحه نیز قبل از برداشتن لایه انتظار بارگذاری شوند.
+        image.loading = 'eager';
+        image.decoding = 'async';
+
+        const decodeIfPossible = () => {
+          if (typeof image.decode === 'function') {
+            return image.decode().catch(() => undefined);
+          }
+          return Promise.resolve();
+        };
+
+        if (image.complete) {
+          return image.naturalWidth > 0
+            ? decodeIfPossible()
+            : Promise.resolve();
+        }
+
+        return new Promise(resolve => {
+          let finished = false;
+          const finish = () => {
+            if (finished) return;
+            finished = true;
+            image.removeEventListener('load', onLoad);
+            image.removeEventListener('error', onError);
+            resolve();
+          };
+          const onLoad = () => {
+            decodeIfPossible().finally(finish);
+          };
+          const onError = () => finish();
+
+          image.addEventListener('load', onLoad, { once: true });
+          image.addEventListener('error', onError, { once: true });
+
+          // جلوگیری از جا ماندن رویداد بارگذاری بین بررسی و ثبت listener
+          if (image.complete) {
+            if (image.naturalWidth > 0) onLoad();
+            else onError();
+          }
+        });
+      };
+
+      const waitForHeroBackground = () => {
+        const hero = document.querySelector('.hero-bg');
+        if (!hero) return Promise.resolve();
+
+        const background = getComputedStyle(hero).backgroundImage;
+        const match = background.match(/url\\(["']?(.*?)["']?\\)/i);
+        if (!match || !match[1]) return Promise.resolve();
+
+        return new Promise(resolve => {
+          const backgroundImage = new Image();
+          backgroundImage.onload = () => {
+            if (typeof backgroundImage.decode === 'function') {
+              backgroundImage.decode().catch(() => undefined).finally(resolve);
+            } else {
+              resolve();
+            }
+          };
+          backgroundImage.onerror = resolve;
+          backgroundImage.src = match[1];
+          if (backgroundImage.complete) resolve();
+        });
+      };
+
+      const waitForAllSiteImages = async () => {
+        // محتوای API ابتدا باید در صفحه قرار گرفته باشد تا تصاویر داینامیک هم شناسایی شوند.
+        await Promise.allSettled([
+          window.__siteContentPromise,
+          pageLoadPromise,
+          document.fonts && document.fonts.ready
+            ? document.fonts.ready
+            : Promise.resolve()
+        ]);
+
+        // دو بار بررسی می‌کنیم تا تصاویر اضافه‌شده توسط رندر محتوا نیز از قلم نیفتند.
+        for (let pass = 0; pass < 2; pass++) {
+          const images = Array.from(document.images);
+          await Promise.allSettled([
+            ...images.map(waitForImage),
+            waitForHeroBackground()
+          ]);
+        }
+      };
 
       const hideSiteLoader = () => {
         const loader = byId('siteLoader');
@@ -1914,19 +2002,20 @@
         }
       });
 
-      Promise.allSettled([
-        pageLoadPromise,
-        window.__siteContentPromise,
-        document.fonts && document.fonts.ready
-          ? document.fonts.ready
-          : Promise.resolve()
-      ]).then(() => {
-        // یک مکث کوتاه برای انتقال نرم از صفحه انتظار به سایت
+      // صفحه انتظار فقط پس از پایان بارگذاری/رمزگشایی تصاویر کنار می‌رود.
+      waitForAllSiteImages().then(() => {
         window.setTimeout(hideSiteLoader, 250);
+      }).catch(error => {
+        console.warn('Image readiness check:', error);
+        hideSiteLoader();
       });
 
-      // اگر سرویس یا شبکه پاسخ نداد، بازدیدکننده پشت صفحه انتظار نماند
-      window.setTimeout(hideSiteLoader, 12000);
+      // مهلت اضطراری برای شبکه یا منبع تصویری که هیچ پاسخی نمی‌دهد.
+      // در حالت عادی این زمان‌بندی اجرا نمی‌شود.
+      window.setTimeout(() => {
+        console.warn('مهلت بارگذاری تصاویر به پایان رسید؛ نمایش سایت برای جلوگیری از انتظار بی‌پایان.');
+        hideSiteLoader();
+      }, 45000);
 
       // آماده‌سازی پیام تماس
       const form = byId('contactForm');
