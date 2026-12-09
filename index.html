@@ -22,8 +22,6 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-  <link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;w=2000&amp;q=85">
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
@@ -1509,7 +1507,6 @@
         image.alt = alt || '';
         image.loading = 'lazy';
         image.decoding = 'async';
-        image.fetchPriority = 'auto';
         if (className) image.className = className;
 
         image.addEventListener('error', () => image.remove(), { once: true });
@@ -1899,17 +1896,26 @@
         }
       };
 
-      // انتظار هوشمند: ابتدا تصاویر قابل‌مشاهده و تصویر اصلی صفحه آماده شوند.
-      // تصاویر پایین صفحه به‌صورت lazy هنگام نزدیک‌شدن کاربر بارگذاری می‌شوند.
-      window.__siteContentPromise = window.__siteContentPromise || Promise.resolve();
+      // انتظار تا آماده‌شدن واقعی تصاویر صفحه، محتوای پنل و فونت‌ها
+      window.__siteContentPromise = loadSiteContent();
 
       const waitForImage = image => {
         if (!image || !image.getAttribute('src')) return Promise.resolve();
 
+        // تصاویر بخش‌های پایین صفحه نیز قبل از برداشتن لایه انتظار بارگذاری شوند.
+        image.loading = 'eager';
         image.decoding = 'async';
-        if (typeof image.decode === 'function' && image.complete) {
+
+        const decodeIfPossible = () => {
+          if (typeof image.decode === 'function') {
+            return image.decode().catch(() => undefined);
+          }
+          return Promise.resolve();
+        };
+
+        if (image.complete) {
           return image.naturalWidth > 0
-            ? image.decode().catch(() => undefined)
+            ? decodeIfPossible()
             : Promise.resolve();
         }
 
@@ -1923,16 +1929,18 @@
             resolve();
           };
           const onLoad = () => {
-            if (typeof image.decode === 'function') {
-              image.decode().catch(() => undefined).finally(finish);
-            } else {
-              finish();
-            }
+            decodeIfPossible().finally(finish);
           };
           const onError = () => finish();
+
           image.addEventListener('load', onLoad, { once: true });
           image.addEventListener('error', onError, { once: true });
-          if (image.complete) onLoad();
+
+          // جلوگیری از جا ماندن رویداد بارگذاری بین بررسی و ثبت listener
+          if (image.complete) {
+            if (image.naturalWidth > 0) onLoad();
+            else onError();
+          }
         });
       };
 
@@ -1941,54 +1949,42 @@
         if (!hero) return Promise.resolve();
 
         const background = getComputedStyle(hero).backgroundImage;
-        const match = background.match(/url\([\"']?(.*?)[\"']?\)/i);
+        const match = background.match(/url\\(["']?(.*?)["']?\\)/i);
         if (!match || !match[1]) return Promise.resolve();
 
         return new Promise(resolve => {
           const backgroundImage = new Image();
-          backgroundImage.fetchPriority = 'high';
-          let finished = false;
-          const finish = () => {
-            if (finished) return;
-            finished = true;
-            resolve();
-          };
           backgroundImage.onload = () => {
             if (typeof backgroundImage.decode === 'function') {
-              backgroundImage.decode().catch(() => undefined).finally(finish);
+              backgroundImage.decode().catch(() => undefined).finally(resolve);
             } else {
-              finish();
+              resolve();
             }
           };
-          backgroundImage.onerror = finish;
+          backgroundImage.onerror = resolve;
           backgroundImage.src = match[1];
-          if (backgroundImage.complete) finish();
+          if (backgroundImage.complete) resolve();
         });
-      };
-
-      const isInitiallyVisible = image => {
-        const rect = image.getBoundingClientRect();
-        return rect.bottom > 0 && rect.top < window.innerHeight * 1.35;
       };
 
       const waitForAllSiteImages = async () => {
-        // ابتدا محتوای پنل دریافت می‌شود تا تصاویر پویا نیز در صفحه قرار بگیرند.
-        await Promise.resolve(window.__siteContentPromise);
-
-        // تصاویر قابل‌مشاهده با اولویت بالا بارگذاری می‌شوند؛ تصاویر پایین صفحه lazy می‌مانند.
-        const images = Array.from(document.images).filter(image => {
-          if (image.loading !== 'lazy' || isInitiallyVisible(image)) {
-            image.loading = 'eager';
-            image.fetchPriority = 'high';
-            return true;
-          }
-          return false;
-        });
-
+        // محتوای API ابتدا باید در صفحه قرار گرفته باشد تا تصاویر داینامیک هم شناسایی شوند.
         await Promise.allSettled([
-          ...images.map(waitForImage),
-          waitForHeroBackground()
+          window.__siteContentPromise,
+          pageLoadPromise,
+          document.fonts && document.fonts.ready
+            ? document.fonts.ready
+            : Promise.resolve()
         ]);
+
+        // دو بار بررسی می‌کنیم تا تصاویر اضافه‌شده توسط رندر محتوا نیز از قلم نیفتند.
+        for (let pass = 0; pass < 2; pass++) {
+          const images = Array.from(document.images);
+          await Promise.allSettled([
+            ...images.map(waitForImage),
+            waitForHeroBackground()
+          ]);
+        }
       };
 
       const hideSiteLoader = () => {
@@ -1998,18 +1994,28 @@
         window.setTimeout(() => loader.remove(), 550);
       };
 
+      const pageLoadPromise = new Promise(resolve => {
+        if (document.readyState === 'complete') {
+          resolve();
+        } else {
+          window.addEventListener('load', resolve, { once: true });
+        }
+      });
+
+      // صفحه انتظار فقط پس از پایان بارگذاری/رمزگشایی تصاویر کنار می‌رود.
       waitForAllSiteImages().then(() => {
-        window.setTimeout(hideSiteLoader, 100);
+        window.setTimeout(hideSiteLoader, 250);
       }).catch(error => {
         console.warn('Image readiness check:', error);
         hideSiteLoader();
       });
 
-      // اگر منبعی پاسخ نداد، بازدیدکننده پشت صفحه انتظار نمی‌ماند.
+      // مهلت اضطراری برای شبکه یا منبع تصویری که هیچ پاسخی نمی‌دهد.
+      // در حالت عادی این زمان‌بندی اجرا نمی‌شود.
       window.setTimeout(() => {
-        console.warn('بارگذاری برخی تصاویر طولانی شد؛ نمایش سایت ادامه می‌یابد.');
+        console.warn('مهلت بارگذاری تصاویر به پایان رسید؛ نمایش سایت برای جلوگیری از انتظار بی‌پایان.');
         hideSiteLoader();
-      }, 20000);
+      }, 45000);
 
       // آماده‌سازی پیام تماس
       const form = byId('contactForm');
