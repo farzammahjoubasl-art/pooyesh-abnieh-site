@@ -908,8 +908,9 @@
       margin: 0 0 24px;
       font-size: .98rem;
       line-height: 2.15;
-      text-align: right;
+      text-align: justify;
       text-align-last: right;
+      text-justify: inter-word;
       word-break: normal;
       overflow-wrap: break-word;
     }
@@ -944,6 +945,9 @@
         font-size: .94rem;
         line-height: 2.05;
         margin-bottom: 22px;
+        text-align: justify;
+        text-align-last: right;
+        text-justify: inter-word;
       }
       #about .feature-list {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1163,6 +1167,19 @@
       .site-loader-track span { animation: none; width: 65%; }
     }
 
+  </style>
+
+  <style>
+    /* تراز دوطرفه متن پیام مدیرعامل در موبایل و دسکتاپ */
+    .ceo-section .ceo-card .ceo-message {
+      direction: rtl;
+      text-align: justify !important;
+      text-align-last: right;
+      text-justify: inter-word;
+      line-height: 2.05;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
   </style>
 </head>
 
