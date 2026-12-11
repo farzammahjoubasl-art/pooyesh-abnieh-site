@@ -1214,7 +1214,7 @@
           <p class="hero-desc" id="heroDescription">از ایده و طراحی تا اجرا و تحویل؛ همراه مطمئن شما در مسیر ساخت فضاهایی ماندگار، ایمن و ارزشمند.</p>
           <div class="hero-actions">
             <a class="btn btn-gold" href="#projects">مشاهده پروژه‌ها <span class="arrow">←</span></a>
-            <a class="btn btn-outline" href="#about">با پویش ابنیه آشنا شوید</a>
+            <a class="btn btn-outline" href="#about">با پویش ابنیه تبریز آشنا شوید</a>
           </div>
         </div>
 
@@ -1237,7 +1237,7 @@
     <section class="stories-section" id="storiesSection" hidden aria-label="استوری‌های شرکت">
       <div class="container">
         <div class="stories-heading">
-          <h2>استوری‌های پویش ابنیه</h2>
+          <h2>استوری‌های پویش ابنیه تبریز</h2>
           <span>آخرین رویدادها و فعالیت‌های شرکت</span>
         </div>
         <div class="stories-list" id="storiesList"></div>
@@ -1264,7 +1264,7 @@
         </div>
 
         <div class="about-text reveal">
-          <div class="eyebrow">درباره پویش ابنیه</div>
+          <div class="eyebrow">درباره پویش ابنیه تبریز</div>
           <h2 class="section-title" id="aboutTitle">هر پروژه، امضای مهندسی ماست.</h2>
           <p class="section-copy" id="aboutText">در پویش ابنیه تبریز، ساخت‌وساز فقط کنار هم قرار دادن مصالح نیست؛ ترکیبی از دانش فنی، طراحی سنجیده و اجرای مسئولانه است. هدف ما خلق فضاهایی است که امروز زیبا و فردا همچنان ارزشمند باشند.</p>
           <div class="feature-list">
@@ -1765,7 +1765,7 @@
       const renderBrand = data => {
         document.querySelectorAll('.brand-name').forEach(element => {
           const small = element.querySelector('small');
-          const name = data.brandName || 'پویش ابنیه تبریز';
+          const name = 'پویش ابنیه تبریز';
           element.textContent = name;
 
           if (small) {
@@ -1780,7 +1780,7 @@
           });
         }
 
-        setText('contactBrand', data.brandName || 'پویش ابنیه تبریز');
+        setText('contactBrand', 'پویش ابنیه تبریز');
         setText('contactSlogan', data.heroTitle || 'ساختن آینده، با مهندسی امروز.');
       };
 
@@ -2038,7 +2038,7 @@
             `توضیحات: ${data.get('message')}`;
 
           window.location.href =
-            `mailto:${email}?subject=${encodeURIComponent('درخواست مشاوره از سایت پویش ابنیه')}&body=${encodeURIComponent(body)}`;
+            `mailto:${email}?subject=${encodeURIComponent('درخواست مشاوره از سایت پویش ابنیه تبریز')}&body=${encodeURIComponent(body)}`;
         });
       }
     })();
